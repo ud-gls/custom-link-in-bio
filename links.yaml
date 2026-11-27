@@ -1,19 +1,24 @@
 seo:
   title: "Creator Hub — AI, Tech Tutorials & Moto Lifestyle"
-  description: "Official links, YouTube tutorials, AI engineering guides, and curated riding gear."
-  keywords: "AI tutorials, developer tools, software engineering, motorcycle gear, content creator"
+  description: "Official social channels, SQL & AI guides, and curated creator gear."
+  keywords: "AI tutorials, SQL coding, developer tools, motorcycle gear, content creator"
   canonicalUrl: "https://yourusername.github.io"
   ogImage: "https://unavatar.io/github/torvalds"
-  twitterHandle: "@ujasveil"
+  twitterHandle: "@yourhandle"
   robots: "index, follow"
 
+# Optional: Auto-append UTM parameters to outbound links (set enabled: false to turn off)
+utm:
+  enabled: true
+  source: "biohub"
+  medium: "social"
+
 profile:
-  name: "Ujas Veil"
-  handle: "@ujasveil"
+  name: "Your Name"
+  handle: "@yourhandle"
   bio: "Tech Lead, AI Educator & Motorcycle Enthusiast"
-  # Live Avatar Fetching: Choose "github", "instagram", "youtube", "x", or "custom"
-  avatarSource: "github"
-  avatarHandle: "torvalds" # Replace with your GitHub username or social handle (without @)
+  avatarSource: "github" # Options: github, instagram, youtube, x, custom
+  avatarHandle: "torvalds" # Replace with your actual username (without @)
   avatarFallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
   verified: true
   location: "India"
@@ -23,7 +28,7 @@ profile:
 theme: "cyberpunk" # Options: cyberpunk, sunset, minimal
 
 analytics:
-  enabled: false
+  enabled: false # Set true after pasting your Firebase config
   firebaseConfig:
     apiKey: ""
     authDomain: ""
@@ -40,22 +45,20 @@ featured:
   youtubeId: "dQw4w9WgXcQ"
   url: "https://youtube.com"
 
-# Top icon row (Also injected into Google Schema.org 'sameAs' SEO graph)
 socials:
   - platform: "youtube"
-    url: "https://youtube.com/@ujasveil"
+    url: "https://youtube.com/@yourchannel"
     label: "YouTube"
   - platform: "instagram"
-    url: "https://instagram.com/ujasveil"
+    url: "https://instagram.com/yourhandle"
     label: "Instagram"
   - platform: "facebook"
-    url: "https://facebook.com/ujasveil"
+    url: "https://facebook.com/yourpage"
     label: "Facebook"
   - platform: "github"
     url: "https://github.com/yourusername"
     label: "GitHub"
 
-# Ordered with Socials FIRST. Any category with 0 items in 'links' is automatically hidden!
 categories:
   - id: "all"
     label: "All"
@@ -67,7 +70,6 @@ categories:
     label: "Blogs & Guides ✍️"
 
 links:
-  # --- SOCIAL LINKS (Displayed First) ---
   - id: "yt-tech"
     title: "YouTube — AI & Developer Tutorials"
     subtitle: "Deep-dive coding guides, LLM workflows & system architecture"
@@ -95,3 +97,42 @@ links:
     size: "medium"
     icon: "compass"
     accent: "#06b6d4"
+
+  - id: "gear-mic"
+    title: "Studio Condenser Microphone Kit"
+    subtitle: "Crisp voiceover audio for reels & YouTube tutorials"
+    url: "https://amazon.in"
+    category: "affiliate"
+    size: "medium"
+    icon: "mic"
+    accent: "#f97316"
+    badge: "TOP PICK"
+    price: "₹8,499"
+    coupon: "CREATOR10"
+    skipUtm: true # Keeps affiliate tracking URLs untouched
+
+  - id: "gear-flash-deal"
+    title: "4K Action Cam + Helmet Mount Bundle"
+    subtitle: "Limited-time festive discount — auto-hides after expiry"
+    url: "https://amazon.in"
+    category: "affiliate"
+    size: "medium"
+    icon: "camera"
+    accent: "#eab308"
+    badge: "LIMITED DEAL"
+    price: "₹24,990"
+    startsAt: "2026-11-01"
+    expiresAt: "2027-01-31"
+    skipUtm: true
+
+  - id: "blog-sql-series"
+    title: "45-Day SQL Coding Challenge & Cheat Sheet"
+    subtitle: "Master real-world queries and database optimization from scratch"
+    url: "https://github.com"
+    category: "blog"
+    size: "large"
+    icon: "terminal"
+    accent: "#10b981"
+    badge: "FREE ROADMAP"
+    readTime: "8 min read"
+    date: "Nov 2026"

@@ -4,40 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO Meta Tags (Dynamically updated via links.yaml) -->
+  <!-- STATIC SEO TAGS (Update these 5 values once for WhatsApp/Instagram/X scrapers) -->
   <title id="meta-title">Creator Hub — Official Links & Resources</title>
-  <meta id="meta-desc" name="description" content="Official social channels, technical guides, and curated gear." />
+  <meta id="meta-desc" name="description" content="Official social channels, technical guides, and curated creator gear." />
   <meta id="meta-keywords" name="keywords" content="creator hub, links, tutorials, social media, tech" />
   <meta id="meta-robots" name="robots" content="index, follow" />
-  <link id="meta-canonical" rel="canonical" href="https://github.io" />
+  <link id="meta-canonical" rel="canonical" href="https://yourusername.github.io/" />
 
-  <!-- OpenGraph / Facebook / Instagram Preview Meta Tags -->
   <meta property="og:type" content="profile" />
   <meta id="og-title" property="og:title" content="Creator Hub — Official Links" />
-  <meta id="og-desc" property="og:description" content="Official social channels, technical guides, and curated gear." />
-  <meta id="og-image" property="og:image" content="" />
-  <meta id="og-url" property="og:url" content="" />
+  <meta id="og-desc" property="og:description" content="Official social channels, technical guides, and curated creator gear." />
+  <meta id="og-image" property="og:image" content="https://unavatar.io/github/torvalds" />
+  <meta id="og-url" property="og:url" content="https://yourusername.github.io/" />
 
-  <!-- Twitter / X Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="tw-site" name="twitter:site" content="" />
+  <meta id="tw-site" name="twitter:site" content="@yourhandle" />
   <meta id="tw-title" name="twitter:title" content="Creator Hub — Official Links" />
-  <meta id="tw-desc" name="twitter:description" content="Official social channels, technical guides, and curated gear." />
-  <meta id="tw-image" name="twitter:image" content="" />
+  <meta id="tw-desc" name="twitter:description" content="Official social channels, technical guides, and curated creator gear." />
+  <meta id="tw-image" name="twitter:image" content="https://unavatar.io/github/torvalds" />
 
-  <!-- Google Rich Snippet Schema.org JSON-LD (Dynamically populated) -->
+  <!-- Google Rich Snippet Schema.org JSON-LD -->
   <script id="schema-jsonld" type="application/ld+json">{}</script>
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS, Lucide Icons, js-yaml -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- js-yaml for parsing external links.yaml -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,7 +38,7 @@
   <style>
     :root {
       --bg-primary: #06070a;
-      --card-bg: rgba(18, 21, 30, 0.65);
+      --card-bg: rgba(18, 21, 30, 0.68);
       --card-border: rgba(255, 255, 255, 0.09);
       --orb-1: #06b6d4;
       --orb-2: #a855f7;
@@ -54,8 +47,8 @@
 
     [data-theme="sunset"] {
       --bg-primary: #0f070a;
-      --card-bg: rgba(31, 16, 22, 0.68);
-      --card-border: rgba(251, 146, 60, 0.14);
+      --card-bg: rgba(31, 16, 22, 0.72);
+      --card-border: rgba(251, 146, 60, 0.16);
       --orb-1: #f97316;
       --orb-2: #ec4899;
       --orb-3: #eab308;
@@ -63,7 +56,7 @@
 
     [data-theme="minimal"] {
       --bg-primary: #09090b;
-      --card-bg: rgba(24, 24, 27, 0.78);
+      --card-bg: rgba(24, 24, 27, 0.82);
       --card-border: rgba(255, 255, 255, 0.12);
       --orb-1: #52525b;
       --orb-2: #3f3f46;
@@ -78,51 +71,22 @@
       transition: background-color 0.4s ease;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
 
     .aurora-orb {
       position: fixed;
       border-radius: 9999px;
       filter: blur(110px);
-      opacity: 0.25;
+      opacity: 0.24;
       pointer-events: none;
       z-index: 0;
       transition: background 0.6s ease;
     }
 
-    .orb-1 {
-      width: 380px;
-      height: 380px;
-      background: var(--orb-1);
-      top: -80px;
-      left: -80px;
-      animation: floatOrb 14s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 420px;
-      height: 420px;
-      background: var(--orb-2);
-      bottom: -100px;
-      right: -80px;
-      animation: floatOrb 18s ease-in-out infinite alternate-reverse;
-    }
-
-    .orb-3 {
-      width: 280px;
-      height: 280px;
-      background: var(--orb-3);
-      top: 40%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: floatOrb 16s ease-in-out infinite alternate;
-    }
+    .orb-1 { width: 380px; height: 380px; background: var(--orb-1); top: -80px; left: -80px; animation: floatOrb 14s ease-in-out infinite alternate; }
+    .orb-2 { width: 420px; height: 420px; background: var(--orb-2); bottom: -100px; right: -80px; animation: floatOrb 18s ease-in-out infinite alternate-reverse; }
+    .orb-3 { width: 280px; height: 280px; background: var(--orb-3); top: 40%; left: 50%; transform: translate(-50%, -50%); animation: floatOrb 16s ease-in-out infinite alternate; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
@@ -134,25 +98,32 @@
       border: 1px solid var(--card-border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
       transform-style: preserve-3d;
       position: relative;
       overflow: hidden;
+      will-change: transform;
     }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--card-glow, rgba(6, 182, 212, 0.14)), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover::before { opacity: 1; }
 
     .bento-card:hover {
       border-color: var(--card-accent, rgba(255, 255, 255, 0.28));
       box-shadow: 0 18px 40px -15px var(--card-glow, rgba(6, 182, 212, 0.25));
-      transform: translateY(-2px);
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-cyan-500 selection:text-black">
@@ -162,29 +133,45 @@
   <div class="aurora-orb orb-2"></div>
   <div class="aurora-orb orb-3"></div>
 
-  <!-- Top Utility Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/30 border-b border-white/10">
-    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
-      <div class="flex items-center gap-2">
-        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="source-indicator" class="font-mono-code text-slate-300">Loading config...</span>
-      </div>
+  <!-- In-App Browser Escape Banner (Auto-shown only inside Instagram/Facebook/LinkedIn WebViews) -->
+  <div id="inapp-banner" class="hidden relative z-40 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-200 backdrop-blur-md">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <span class="text-left">Using an in-app browser? Tap <strong>•••</strong> and choose <strong>Open in Browser</strong> for smoother links & discounts.</span>
+      <button id="dismiss-inapp" class="p-1 rounded hover:bg-white/10 text-amber-300 shrink-0" aria-label="Dismiss">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="cycleTheme()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Switch Theme">
-          <i data-lucide="palette" class="w-3.5 h-3.5 text-cyan-400"></i>
+  <!-- Top Utility Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/35 border-b border-white/10">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
+      <!-- Triple-click this status badge to unlock Stealth Admin YAML Editor -->
+      <button id="admin-secret-trigger" type="button" class="flex items-center gap-2 text-left cursor-default select-none" title="Hub Status">
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="source-indicator" class="font-mono-code text-slate-300">Connecting...</span>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-share" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Share & QR Code">
+          <i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+
+        <button id="btn-theme" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Switch Theme">
+          <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-400"></i>
           <span id="theme-label" class="capitalize hidden sm:inline">Cyberpunk</span>
         </button>
 
-        <button onclick="openModal('analytics-modal')" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition">
+        <button id="btn-analytics" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="View Live Stats">
           <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-purple-400"></i>
           <span id="top-visitor-count" class="font-mono-code">1</span>
-          <span class="hidden sm:inline text-slate-400">Visitors</span>
         </button>
 
-        <button onclick="openModal('config-modal')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 flex items-center gap-1.5 font-medium transition">
+        <!-- Hidden by default for public visitors; shown with ?admin=1 or triple-click -->
+        <button id="btn-config" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 flex items-center gap-1.5 font-medium transition">
           <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
-          <span>links.yaml</span>
+          <span>YAML</span>
         </button>
       </div>
     </div>
@@ -192,17 +179,11 @@
 
   <!-- Main Content -->
   <main class="relative z-10 max-w-2xl mx-auto px-4 pt-8 pb-20">
-
-    <!-- Profile Header (With Live Social Avatar Sync) -->
     <section id="profile-section" class="text-center mb-7"></section>
-
-    <!-- Quick Social Pill Row -->
     <section id="socials-section" class="flex flex-wrap items-center justify-center gap-2.5 mb-7"></section>
-
-    <!-- Featured YouTube Highlight -->
     <section id="featured-section" class="mb-7 hidden"></section>
 
-    <!-- Search & Smart Conditional Category Filter Tabs -->
+    <!-- Search & Smart Conditional Category Tabs -->
     <section class="mb-6 space-y-3">
       <div id="category-tabs-wrapper" class="flex items-center justify-start gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
@@ -212,24 +193,24 @@
           id="search-input"
           type="text"
           placeholder="Search channels, gear, blogs, or coupon codes..."
-          oninput="handleSearch(this.value)"
-          class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white placeholder-slate-400 backdrop-blur-md transition"
+          class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white placeholder-slate-400 backdrop-blur-md transition"
         />
+        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="Clear search">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
     </section>
 
     <!-- Dynamic Bento Grid -->
     <section id="bento-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></section>
 
-    <!-- Footer & Automatic Affiliate Disclosure -->
+    <!-- Footer & Conditional Affiliate Disclosure -->
     <footer class="mt-12 pt-6 border-t border-white/10 text-center space-y-3">
-      <!-- Automatically hidden when zero affiliate links exist -->
       <div id="disclosure-box" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 max-w-lg mx-auto">
         <p id="disclosure-text" class="text-xs text-amber-200/80 leading-relaxed"></p>
       </div>
-
       <p class="text-[11px] text-slate-500 font-mono-code">
-        Powered by <span class="text-slate-300">links.yaml</span> • SEO & Schema.org Enabled
+        Dynamic Bio Hub • GitHub Pages
       </p>
     </footer>
   </main>
@@ -237,18 +218,50 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-xs text-cyan-200 shadow-2xl flex items-center gap-2 backdrop-blur-md">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
-    <span id="toast-message">Copied to clipboard!</span>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+  <!-- Share & QR Code Modal -->
+  <div id="share-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-display font-bold text-base flex items-center gap-2">
+          <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
+          <span>Share This Hub</span>
+        </h3>
+        <button data-close-modal="share-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="bg-white p-3 rounded-xl inline-block mx-auto shadow-inner">
+        <img id="qr-image" src="" alt="QR Code" class="w-44 h-44" />
+      </div>
+
+      <p id="share-url-display" class="text-xs font-mono-code text-slate-400 truncate px-2"></p>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button id="btn-copy-page-url" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>Copy Link</span>
+        </button>
+        <button id="btn-native-share" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Analytics Modal -->
-  <div id="analytics-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="analytics-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div class="flex items-center gap-2">
           <i data-lucide="activity" class="w-5 h-5 text-purple-400"></i>
           <h3 class="font-display font-bold text-lg">Visitor & Click Analytics</h3>
         </div>
-        <button onclick="closeModal('analytics-modal')" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+        <button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -260,11 +273,11 @@
         </div>
         <div class="p-3 rounded-xl bg-white/5 border border-white/10">
           <div id="stat-clicks" class="font-display text-2xl font-bold text-purple-400">0</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Button Clicks</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Total Clicks</div>
         </div>
         <div class="p-3 rounded-xl bg-white/5 border border-white/10">
           <div id="stat-ctr" class="font-display text-2xl font-bold text-emerald-400">0%</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Click Rate (CTR)</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Click Rate</div>
         </div>
       </div>
 
@@ -278,18 +291,18 @@
     </div>
   </div>
 
-  <!-- Live YAML Config Viewer / Editor Modal -->
-  <div id="config-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- Admin YAML Editor Modal -->
+  <div id="config-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
         <div>
           <h3 class="font-display font-bold text-lg flex items-center gap-2">
             <i data-lucide="file-code" class="w-5 h-5 text-cyan-400"></i>
-            <span>Live links.yaml Configuration</span>
+            <span>Admin YAML Sandbox</span>
           </h3>
-          <p class="text-xs text-slate-400 mt-0.5">Test removing affiliate or blog items below—empty tabs and the FTC notice hide automatically.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Test changes live here, then copy and commit into <code class="text-cyan-300">links.yaml</code> on GitHub.</p>
         </div>
-        <button onclick="closeModal('config-modal')" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+        <button data-close-modal="config-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -303,12 +316,12 @@
       <div id="yaml-error" class="hidden mt-2 text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2 font-mono-code"></div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-white/10">
-        <button onclick="copyYamlToClipboard()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center gap-1.5 transition">
+        <button id="btn-copy-yaml" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center gap-1.5 transition">
           <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
           <span>Copy links.yaml</span>
         </button>
 
-        <button onclick="applyEditorConfig()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center gap-1.5 transition">
+        <button id="btn-apply-yaml" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center gap-1.5 transition">
           <i data-lucide="play" class="w-3.5 h-3.5"></i>
           <span>Apply Live Preview</span>
         </button>
@@ -316,22 +329,12 @@
     </div>
   </div>
 
-  <!-- Application Script -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { getFirestore, doc, getDoc, setDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
-    const DEFAULT_YAML = `seo:
-  title: "Creator Hub — AI, Tech Tutorials & Moto Lifestyle"
-  description: "Official links, YouTube tutorials, AI engineering guides, and curated riding gear."
-  keywords: "AI tutorials, developer tools, software engineering, motorcycle gear, content creator"
-  canonicalUrl: "https://yourusername.github.io"
-  ogImage: "https://unavatar.io/github/torvalds"
-  twitterHandle: "@yourhandle"
-  robots: "index, follow"
-
-profile:
+    const DEFAULT_YAML = `profile:
   name: "Your Name"
   handle: "@yourhandle"
   bio: "Tech Lead, AI Educator & Motorcycle Enthusiast"
@@ -340,154 +343,135 @@ profile:
   avatarFallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
   verified: true
   location: "India"
-  status: "New AI tutorial & night ride reel out now!"
-  disclosure: "FTC Disclosure: Some links on this page are affiliate links. I may earn a small commission at no extra cost to you."
-
+  status: "Create links.yaml in your repo to customize!"
 theme: "cyberpunk"
-
-analytics:
-  enabled: false
-  firebaseConfig:
-    apiKey: ""
-    authDomain: ""
-    projectId: ""
-    storageBucket: ""
-    messagingSenderId: ""
-    appId: ""
-
-featured:
-  enabled: true
-  badge: "LATEST VIDEO"
-  title: "Building an Automated Multi-Agent AI Content Workflow"
-  subtitle: "Watch the full architecture breakdown on YouTube"
-  youtubeId: "dQw4w9WgXcQ"
-  url: "https://youtube.com"
-
-socials:
-  - platform: "youtube"
-    url: "https://youtube.com/@yourchannel"
-    label: "YouTube"
-  - platform: "instagram"
-    url: "https://instagram.com/yourhandle"
-    label: "Instagram"
-  - platform: "facebook"
-    url: "https://facebook.com/yourpage"
-    label: "Facebook"
-  - platform: "github"
-    url: "https://github.com/yourusername"
-    label: "GitHub"
-
 categories:
   - id: "all"
     label: "All"
   - id: "socials"
     label: "Social Channels 🌐"
-  - id: "affiliate"
-    label: "Affiliate Gear 🛒"
-  - id: "blog"
-    label: "Blogs & Guides ✍️"
-
 links:
-  - id: "yt-tech"
-    title: "YouTube — AI & Developer Tutorials"
-    subtitle: "Deep-dive coding guides, LLM workflows & system architecture"
+  - id: "yt-main"
+    title: "Subscribe on YouTube"
+    subtitle: "Add your links.yaml file to populate your hub"
     url: "https://youtube.com"
     category: "socials"
     size: "large"
     icon: "youtube"
-    accent: "#ef4444"
-    badge: "SUBSCRIBE"
-
-  - id: "ig-psych"
-    title: "Instagram — Human Psychology & Behavior"
-    subtitle: "Short-form visual breakdowns on mindset and decision making"
-    url: "https://instagram.com"
-    category: "socials"
-    size: "medium"
-    icon: "instagram"
-    accent: "#ec4899"
-
-  - id: "ig-moto"
-    title: "Instagram — Late-Night City Rides"
-    subtitle: "Road stories, exhaust notes & machine aesthetics"
-    url: "https://instagram.com"
-    category: "socials"
-    size: "medium"
-    icon: "compass"
-    accent: "#06b6d4"
-
-  - id: "gear-mic"
-    title: "Studio Condenser Microphone Kit"
-    subtitle: "Crisp voiceover audio for reels & YouTube tutorials"
-    url: "https://amazon.in"
-    category: "affiliate"
-    size: "medium"
-    icon: "mic"
-    accent: "#f97316"
-    badge: "TOP PICK"
-    price: "₹8,499"
-    coupon: "CREATOR10"
-
-  - id: "gear-helmet-cam"
-    title: "4K Action Cam for Night Rides"
-    subtitle: "Ultra-wide stabilization & helmet chin mount setup"
-    url: "https://amazon.in"
-    category: "affiliate"
-    size: "medium"
-    icon: "camera"
-    accent: "#eab308"
-    price: "₹24,990"
-
-  - id: "blog-sql-series"
-    title: "45-Day SQL Coding Challenge & Cheat Sheet"
-    subtitle: "Master real-world queries and database optimization from scratch"
-    url: "https://github.com"
-    category: "blog"
-    size: "large"
-    icon: "terminal"
-    accent: "#10b981"
-    badge: "FREE ROADMAP"
-    readTime: "8 min read"
-    date: "Nov 2026"`;
+    accent: "#ef4444"`;
 
     let appConfig = {};
     let activeCategory = "all";
     let searchQuery = "";
-    let statsData = {
-      uniqueVisitors: 1,
-      clicks: {}
-    };
+    let statsData = { uniqueVisitors: 1, clicks: {} };
     let firestoreDb = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
 
-    // Resolve live social profile image URL based on avatarSource & avatarHandle
+    // Safe HTML escaper to prevent XSS or broken DOM attributes
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Safe Clipboard helper (Works in Instagram/Facebook WebViews where navigator.clipboard fails)
+    async function safeCopy(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Copy blocked by browser — please copy manually.");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    // Detect Instagram / Facebook / LinkedIn in-app browsers
+    function detectInAppBrowser() {
+      const ua = navigator.userAgent || "";
+      if (/Instagram|FBAN|FBAV|LinkedInApp/i.test(ua)) {
+        document.getElementById("inapp-banner").classList.remove("hidden");
+      }
+    }
+
+    // Check if scheduled link is currently active
+    function isLinkActiveNow(item) {
+      const now = Date.now();
+      if (item.startsAt) {
+        const start = Date.parse(item.startsAt);
+        if (!Number.isNaN(start) && now < start) return false;
+      }
+      if (item.expiresAt) {
+        const end = Date.parse(item.expiresAt + "T23:59:59");
+        if (!Number.isNaN(end) && now > end) return false;
+      }
+      return true;
+    }
+
+    // Safe URL normalizer + optional UTM builder
+    function buildOutboundUrl(rawUrl, item) {
+      if (!rawUrl) return "#";
+      let normalized = rawUrl.trim();
+      if (!/^https?:\/\//i.test(normalized) && !normalized.startsWith("mailto:")) {
+        normalized = "https://" + normalized;
+      }
+      const utm = appConfig.utm;
+      if (utm?.enabled && !item.skipUtm && /^https?:\/\//i.test(normalized)) {
+        try {
+          const u = new URL(normalized);
+          if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", utm.source || "biohub");
+          if (!u.searchParams.has("utm_medium")) u.searchParams.set("utm_medium", utm.medium || "social");
+          if (!u.searchParams.has("utm_campaign") && item.id) u.searchParams.set("utm_campaign", item.id);
+          return u.toString();
+        } catch (e) {}
+      }
+      return normalized;
+    }
+
     function resolveLiveAvatarUrl(profile = {}) {
       const source = (profile.avatarSource || "custom").toLowerCase().trim();
       const handle = (profile.avatarHandle || "").replace(/^@/, "").trim();
       const fallback = profile.avatarFallback || profile.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
-
-      if (!handle || source === "custom") {
-        return fallback;
-      }
-      if (source === "github") {
-        return `https://github.com/${encodeURIComponent(handle)}.png?size=300`;
-      }
-      // unavatar.io supports youtube, instagram, x, twitter,substack, etc.
+      if (!handle || source === "custom") return fallback;
+      if (source === "github") return `https://github.com/${encodeURIComponent(handle)}.png?size=300`;
       return `https://unavatar.io/${encodeURIComponent(source)}/${encodeURIComponent(handle)}?fallback=${encodeURIComponent(fallback)}`;
     }
 
-    // Dynamic SEO & Schema.org JSON-LD Head Updater
     function applySEOConfig() {
       const seo = appConfig.seo || {};
       const profile = appConfig.profile || {};
       const socials = appConfig.socials || [];
       const liveAvatar = resolveLiveAvatarUrl(profile);
 
-      const pageTitle = seo.title || `${profile.name || 'Creator'} (${profile.handle || ''}) — Official Links`;
-      const pageDesc = seo.description || profile.bio || "Official links, channels, and resources.";
-      const pageKeywords = seo.keywords || "links, creator, social channels, blog, affiliate gear";
+      const pageTitle = seo.title || `${profile.name || "Creator"} — Official Links`;
+      const pageDesc = seo.description || profile.bio || "Official links and resources.";
       const canonical = seo.canonicalUrl || window.location.origin + window.location.pathname;
       const ogImage = seo.ogImage || liveAvatar;
-      const robots = seo.robots || "index, follow";
 
       document.title = pageTitle;
       const setMeta = (id, attr, val) => {
@@ -496,22 +480,18 @@ links:
       };
 
       setMeta("meta-desc", "content", pageDesc);
-      setMeta("meta-keywords", "content", pageKeywords);
-      setMeta("meta-robots", "content", robots);
+      setMeta("meta-keywords", "content", seo.keywords || "");
+      setMeta("meta-robots", "content", seo.robots || "index, follow");
       setMeta("meta-canonical", "href", canonical);
-
       setMeta("og-title", "content", pageTitle);
       setMeta("og-desc", "content", pageDesc);
       setMeta("og-image", "content", ogImage);
       setMeta("og-url", "content", canonical);
-
       setMeta("tw-site", "content", seo.twitterHandle || profile.handle || "");
       setMeta("tw-title", "content", pageTitle);
       setMeta("tw-desc", "content", pageDesc);
       setMeta("tw-image", "content", ogImage);
 
-      // Build Schema.org ProfilePage + Person structured data for Google Search reach
-      const sameAsUrls = socials.map(s => s.url).filter(Boolean);
       const schemaPayload = {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
@@ -525,41 +505,33 @@ links:
           "description": profile.bio || "",
           "image": liveAvatar,
           "url": canonical,
-          "sameAs": sameAsUrls
+          "sameAs": socials.map(s => s.url).filter(Boolean)
         }
       };
-
-      const schemaEl = document.getElementById("schema-jsonld");
-      if (schemaEl) {
-        schemaEl.textContent = JSON.stringify(schemaPayload, null, 2);
-      }
+      document.getElementById("schema-jsonld").textContent = JSON.stringify(schemaPayload, null, 2);
     }
 
     function loadLocalStats() {
-      const saved = localStorage.getItem("bento_hub_stats_v1");
-      if (saved) {
-        try {
-          statsData = JSON.parse(saved);
-        } catch (e) {}
-      }
-      if (!localStorage.getItem("bento_visitor_counted")) {
-        localStorage.setItem("bento_visitor_counted", "true");
-      }
+      try {
+        const saved = localStorage.getItem("bento_hub_stats_v2");
+        if (saved) statsData = JSON.parse(saved);
+      } catch (e) {}
       updateStatsUI();
     }
 
     function saveLocalStats() {
-      localStorage.setItem("bento_hub_stats_v1", JSON.stringify(statsData));
+      try {
+        localStorage.setItem("bento_hub_stats_v2", JSON.stringify(statsData));
+      } catch (e) {}
       updateStatsUI();
     }
 
     async function initFirebaseIfConfigured(analyticsCfg) {
       const badge = document.getElementById("analytics-mode-badge");
-      if (!analyticsCfg || !analyticsCfg.enabled || !analyticsCfg.firebaseConfig?.projectId) {
+      if (!analyticsCfg?.enabled || !analyticsCfg.firebaseConfig?.projectId) {
         badge.textContent = "Local Storage Mode";
         return;
       }
-
       try {
         const app = initializeApp(analyticsCfg.firebaseConfig);
         const auth = getAuth(app);
@@ -570,7 +542,6 @@ links:
 
         const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
         const visitorRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
-
         const visitorSnap = await getDoc(visitorRef);
         if (!visitorSnap.exists()) {
           await setDoc(visitorRef, { firstSeen: Date.now() });
@@ -587,72 +558,330 @@ links:
           }
         });
       } catch (err) {
-        console.warn("Firebase fallback to local storage:", err.message);
+        console.warn("Firebase fallback:", err.message);
       }
     }
 
-    window.recordClick = async function(linkId) {
+    function recordClick(linkId) {
+      if (!linkId) return;
       statsData.clicks[linkId] = (statsData.clicks[linkId] || 0) + 1;
       saveLocalStats();
       renderBentoGrid();
 
       if (firestoreDb) {
-        try {
-          const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
-          await setDoc(statsRef, {
-            clicks: { [linkId]: increment(1) }
-          }, { merge: true });
-        } catch (e) {}
+        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
+        setDoc(statsRef, { clicks: { [linkId]: increment(1) } }, { merge: true }).catch(() => {});
       }
-    };
-
-    window.copyCoupon = function(event, code) {
-      event.preventDefault();
-      event.stopPropagation();
-      navigator.clipboard.writeText(code);
-      showToast(`Coupon "${code}" copied!`);
-    };
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toast-message").textContent = msg;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 2400);
     }
 
-    async function loadExternalConfig() {
-      const indicator = document.getElementById("source-indicator");
-      loadLocalStats();
+    function getActiveLinks() {
+      return (appConfig.links || []).filter(l => l && l.title && l.url && isLinkActiveNow(l));
+    }
 
-      try {
-        const res = await fetch(`./links.yaml?t=${Date.now()}`);
-        if (res.ok) {
-          const yamlText = await res.text();
-          appConfig = jsyaml.load(yamlText);
-          document.getElementById("yaml-editor").value = yamlText;
-          indicator.textContent = "links.yaml (Live)";
-          renderAll();
-          initFirebaseIfConfigured(appConfig.analytics);
-          return;
-        }
-      } catch (e) {}
+    function applyTheme(themeName) {
+      document.documentElement.setAttribute("data-theme", themeName);
+      document.getElementById("theme-label").textContent = themeName;
+    }
 
-      try {
-        const resJson = await fetch(`./links.json?t=${Date.now()}`);
-        if (resJson.ok) {
-          appConfig = await resJson.json();
-          document.getElementById("yaml-editor").value = jsyaml.dump(appConfig);
-          indicator.textContent = "links.json (Live)";
-          renderAll();
-          initFirebaseIfConfigured(appConfig.analytics);
-          return;
-        }
-      } catch (e) {}
+    function renderProfile() {
+      const p = appConfig.profile || {};
+      const liveAvatar = resolveLiveAvatarUrl(p);
+      const fallback = p.avatarFallback || p.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
 
-      appConfig = jsyaml.load(DEFAULT_YAML);
-      document.getElementById("yaml-editor").value = DEFAULT_YAML;
-      indicator.textContent = "Default Config (Ready)";
-      renderAll();
+      const section = document.getElementById("profile-section");
+      section.innerHTML = `
+        <div class="relative inline-block mb-3 group">
+          <img
+            id="profile-avatar-img"
+            src="${escapeHtml(liveAvatar)}"
+            alt="${escapeHtml(p.name || 'Avatar')}"
+            class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/50 shadow-xl mx-auto bg-slate-800 transition group-hover:scale-105"
+          />
+          ${p.verified ? `
+            <span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg" title="Verified">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+            </span>` : ""}
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">${escapeHtml(p.name || "")}</h1>
+        <p class="text-xs font-mono-code text-cyan-400 mt-0.5">${escapeHtml(p.handle || "")} ${p.location ? `• ${escapeHtml(p.location)}` : ""}</p>
+        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2">${escapeHtml(p.bio || "")}</p>
+        ${p.status ? `
+          <div class="inline-flex items-center gap-2 mt-3 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span>${escapeHtml(p.status)}</span>
+          </div>` : ""}
+      `;
+
+      const img = document.getElementById("profile-avatar-img");
+      img.addEventListener("error", () => {
+        if (img.src !== fallback) img.src = fallback;
+      }, { once: true });
+    }
+
+    function renderSocials() {
+      const socials = appConfig.socials || [];
+      const container = document.getElementById("socials-section");
+      container.innerHTML = socials.map((s, idx) => {
+        const trackId = `social-${s.platform || idx}`;
+        return `
+          <a
+            href="${escapeHtml(buildOutboundUrl(s.url, { id: trackId, skipUtm: true }))}"
+            target="_blank"
+            rel="noopener noreferrer me"
+            data-track-id="${escapeHtml(trackId)}"
+            class="trackable-link px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-xs font-medium text-slate-200 flex items-center gap-2 transition"
+          >
+            <i data-lucide="${escapeHtml(s.platform || 'link')}" class="w-4 h-4 text-cyan-400"></i>
+            <span>${escapeHtml(s.label || s.platform)}</span>
+          </a>`;
+      }).join("");
+    }
+
+    function renderFeatured() {
+      const f = appConfig.featured;
+      const section = document.getElementById("featured-section");
+      if (!f || !f.enabled) {
+        section.classList.add("hidden");
+        return;
+      }
+      section.classList.remove("hidden");
+      section.innerHTML = `
+        <div class="bento-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold bg-red-500/20 text-red-300 border border-red-500/30">
+              ${escapeHtml(f.badge || "FEATURED")}
+            </span>
+            <a href="${escapeHtml(buildOutboundUrl(f.url, { id: 'featured-video', skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="featured-video" class="trackable-link text-xs text-cyan-400 hover:underline flex items-center gap-1">
+              <span>Watch on YouTube</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+          <h2 class="font-display font-bold text-base sm:text-lg text-white">${escapeHtml(f.title || "")}</h2>
+          <p class="text-xs text-slate-400 mb-3">${escapeHtml(f.subtitle || "")}</p>
+          ${f.youtubeId ? `
+            <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/${encodeURIComponent(f.youtubeId)}"
+                title="${escapeHtml(f.title || 'Featured Video')}"
+                loading="lazy"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>` : ""}
+        </div>`;
+    }
+
+    function renderCategories() {
+      const allLinks = getActiveLinks();
+      const rawCats = appConfig.categories || [
+        { id: "all", label: "All" },
+        { id: "socials", label: "Social Channels 🌐" },
+        { id: "affiliate", label: "Affiliate Gear 🛒" },
+        { id: "blog", label: "Blogs & Guides ✍️" }
+      ];
+
+      const sortedCats = [...rawCats].sort((a, b) => {
+        const rank = (id) => id === "all" ? 0 : id === "socials" ? 1 : 2;
+        return rank(a.id) - rank(b.id);
+      });
+
+      const availableCats = sortedCats.filter(cat =>
+        cat.id === "all" ? allLinks.length > 0 : allLinks.some(l => l.category === cat.id)
+      );
+
+      if (!availableCats.some(c => c.id === activeCategory)) {
+        activeCategory = "all";
+      }
+
+      const wrapper = document.getElementById("category-tabs-wrapper");
+      if (availableCats.length <= 2) {
+        wrapper.classList.add("hidden");
+        wrapper.innerHTML = "";
+        return;
+      }
+
+      wrapper.classList.remove("hidden");
+      wrapper.innerHTML = availableCats.map(cat => {
+        const count = cat.id === "all" ? allLinks.length : allLinks.filter(l => l.category === cat.id).length;
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            data-cat-id="${escapeHtml(cat.id)}"
+            class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition ${
+              isActive
+                ? "bg-cyan-500 text-black font-semibold shadow-lg shadow-cyan-500/20"
+                : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
+            }"
+          >
+            <span>${escapeHtml(cat.label)}</span>
+            <span class="text-[10px] px-1.5 rounded-full ${isActive ? "bg-black/20 text-black" : "bg-white/10 text-slate-400"}">${count}</span>
+          </button>`;
+      }).join("");
+    }
+
+    function renderBentoGrid() {
+      const rawLinks = getActiveLinks();
+      const ordered = [...rawLinks].sort((a, b) => {
+        if (activeCategory !== "all") return 0;
+        const rank = (cat) => cat === "socials" ? 0 : 1;
+        return rank(a.category) - rank(b.category);
+      });
+
+      const filtered = ordered.filter(item => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery;
+        const matchesQuery = !q ||
+          (item.title && item.title.toLowerCase().includes(q)) ||
+          (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
+          (item.coupon && item.coupon.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById("bento-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No matching links found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isLarge = item.size === "large";
+        const clicks = statsData.clicks[item.id] || 0;
+        const accent = item.accent || "#06b6d4";
+        const isAffiliate = item.category === "affiliate";
+        const href = buildOutboundUrl(item.url, item);
+
+        return `
+          <a
+            href="${escapeHtml(href)}"
+            target="_blank"
+            rel="${isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}"
+            data-track-id="${escapeHtml(item.id)}"
+            style="--card-accent: ${escapeHtml(accent)}; --card-glow: ${escapeHtml(accent)}33;"
+            class="trackable-link tilt-card bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group ${isLarge ? "sm:col-span-2" : "col-span-1"}"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15" style="background: ${escapeHtml(accent)}22; color: ${escapeHtml(accent)}">
+                  <i data-lucide="${escapeHtml(item.icon || 'link')}" class="w-5 h-5"></i>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background: ${escapeHtml(accent)}25; color: ${escapeHtml(accent)}">${escapeHtml(item.badge)}</span>` : ""}
+                  ${item.price ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(item.price)}</span>` : ""}
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code bg-white/5 text-slate-300 border border-white/10">🔥 ${clicks}</span>
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
+                <span>${escapeHtml(item.title)}</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0"></i>
+              </h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(item.subtitle || "")}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <div class="flex items-center gap-2">
+                ${item.readTime ? `<span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${escapeHtml(item.readTime)}</span>` : ""}
+                ${item.date ? `<span>• ${escapeHtml(item.date)}</span>` : ""}
+                ${!item.readTime && !item.date ? `<span class="capitalize">${escapeHtml(item.category || "link")}</span>` : ""}
+              </div>
+              ${item.coupon ? `
+                <button
+                  type="button"
+                  data-coupon="${escapeHtml(item.coupon)}"
+                  class="coupon-btn px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-300 font-mono-code text-[11px] flex items-center gap-1 transition"
+                >
+                  <i data-lucide="ticket" class="w-3 h-3"></i>
+                  <span>Code: ${escapeHtml(item.coupon)}</span>
+                </button>` : ""}
+            </div>
+          </a>`;
+      }).join("");
+
+      lucide.createIcons();
+      attachDesktopTilt();
+    }
+
+    // 3D Cursor Tilt & Spotlight (Desktop pointer devices only)
+    function attachDesktopTilt() {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y / rect.height) - 0.5) * -6;
+          const rotateY = ((x / rect.width) - 0.5) * 6;
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    function renderConditionalAffiliateFooter() {
+      const hasAffiliates = getActiveLinks().some(l => (l.category || "").toLowerCase() === "affiliate");
+      const box = document.getElementById("disclosure-box");
+      const text = appConfig.profile?.disclosure || "FTC Disclosure: Some links on this page are affiliate links. I may earn a small commission at no extra cost to you.";
+      if (hasAffiliates && text) {
+        document.getElementById("disclosure-text").textContent = text;
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function updateStatsUI() {
+      const totalVisitors = statsData.uniqueVisitors || 1;
+      const totalClicks = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
+      const ctr = Math.min(100, Math.round((totalClicks / totalVisitors) * 100));
+
+      document.getElementById("top-visitor-count").textContent = totalVisitors;
+      document.getElementById("stat-visitors").textContent = totalVisitors;
+      document.getElementById("stat-clicks").textContent = totalClicks;
+      document.getElementById("stat-ctr").textContent = `${ctr}%`;
+
+      // Unified breakdown: Bento links + Social pills + Featured video
+      const items = [
+        ...getActiveLinks().map(l => ({ id: l.id, title: l.title })),
+        ...(appConfig.socials || []).map((s, idx) => ({ id: `social-${s.platform || idx}`, title: `Social Pill: ${s.label || s.platform}` })),
+        ...(appConfig.featured?.enabled ? [{ id: "featured-video", title: `Featured: ${appConfig.featured.title || "Video"}` }] : [])
+      ];
+
+      const maxClicks = Math.max(1, ...items.map(i => statsData.clicks[i.id] || 0));
+      document.getElementById("click-breakdown-list").innerHTML = items.map(item => {
+        const c = statsData.clicks[item.id] || 0;
+        const pct = Math.round((c / maxClicks) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-200 font-medium truncate pr-2">${escapeHtml(item.title)}</span>
+              <span class="font-mono-code text-cyan-400 shrink-0">${c} clicks</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      if (id === "analytics-modal") updateStatsUI();
+      if (id === "share-modal") {
+        const shareUrl = window.location.href.split("?")[0];
+        document.getElementById("share-url-display").textContent = shareUrl;
+        document.getElementById("qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(shareUrl)}`;
+      }
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
     }
 
     function renderAll() {
@@ -668,364 +897,164 @@ links:
       lucide.createIcons();
     }
 
-    function applyTheme(themeName) {
-      document.documentElement.setAttribute("data-theme", themeName);
-      const label = document.getElementById("theme-label");
-      if (label) label.textContent = themeName;
-    }
+    // Delegated Global Event Listeners
+    document.addEventListener("click", (e) => {
+      const couponBtn = e.target.closest(".coupon-btn");
+      if (couponBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const code = couponBtn.getAttribute("data-coupon");
+        safeCopy(code, `Coupon "${code}" copied!`);
+        return;
+      }
 
-    window.cycleTheme = function() {
+      const trackLink = e.target.closest(".trackable-link");
+      if (trackLink) {
+        recordClick(trackLink.getAttribute("data-track-id"));
+        return;
+      }
+
+      const catBtn = e.target.closest(".cat-tab-btn");
+      if (catBtn) {
+        activeCategory = catBtn.getAttribute("data-cat-id");
+        renderCategories();
+        renderBentoGrid();
+        return;
+      }
+
+      const closeBtn = e.target.closest("[data-close-modal]");
+      if (closeBtn) {
+        closeModal(closeBtn.getAttribute("data-close-modal"));
+        return;
+      }
+
+      if (e.target.classList.contains("modal-backdrop")) {
+        e.target.classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
+      }
+    });
+
+    document.getElementById("btn-share").addEventListener("click", () => openModal("share-modal"));
+    document.getElementById("btn-analytics").addEventListener("click", () => openModal("analytics-modal"));
+    document.getElementById("btn-config").addEventListener("click", () => openModal("config-modal"));
+    document.getElementById("dismiss-inapp").addEventListener("click", () => document.getElementById("inapp-banner").classList.add("hidden"));
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
       const themes = ["cyberpunk", "sunset", "minimal"];
       const current = document.documentElement.getAttribute("data-theme") || "cyberpunk";
       const next = themes[(themes.indexOf(current) + 1) % themes.length];
       appConfig.theme = next;
       applyTheme(next);
-    };
+    });
 
-    function renderProfile() {
-      const p = appConfig.profile || {};
-      const liveAvatarUrl = resolveLiveAvatarUrl(p);
-      const fallbackUrl = p.avatarFallback || p.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
-      const sourceBadge = p.avatarSource && p.avatarSource !== "custom"
-        ? `Synced live from ${p.avatarSource}`
-        : "Profile Avatar";
-
-      const section = document.getElementById("profile-section");
-      section.innerHTML = `
-        <div class="relative inline-block mb-3 group">
-          <img
-            src="${liveAvatarUrl}"
-            onerror="this.onerror=null;this.src='${fallbackUrl}';"
-            alt="${p.name || 'Avatar'}"
-            title="${sourceBadge}"
-            class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/50 shadow-xl mx-auto bg-slate-800 transition group-hover:scale-105"
-          />
-          ${p.verified ? `
-            <span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg" title="Verified">
-              <i data-lucide="badge-check" class="w-4 h-4"></i>
-            </span>
-          ` : ''}
-        </div>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">${p.name || ''}</h1>
-        <p class="text-xs font-mono-code text-cyan-400 mt-0.5">${p.handle || ''} ${p.location ? `• ${p.location}` : ''}</p>
-        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2">${p.bio || ''}</p>
-        ${p.status ? `
-          <div class="inline-flex items-center gap-2 mt-3 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
-            <span>${p.status}</span>
-          </div>
-        ` : ''}
-      `;
-    }
-
-    // Automatically show or hide FTC Affiliate Disclosure based on whether affiliate links exist
-    function renderConditionalAffiliateFooter() {
-      const allLinks = appConfig.links || [];
-      const hasAffiliateLinks = allLinks.some(
-        link => (link.category || "").toLowerCase() === "affiliate" && link.url
-      );
-
-      const disclosureBox = document.getElementById("disclosure-box");
-      const disclosureText = document.getElementById("disclosure-text");
-      const text = appConfig.profile?.disclosure || "FTC Disclosure: Some links on this page are affiliate links. I may earn a small commission at no extra cost to you.";
-
-      if (hasAffiliateLinks && text) {
-        disclosureText.textContent = text;
-        disclosureBox.classList.remove("hidden");
+    // Stealth Admin Trigger (Triple-click top-left status dot)
+    document.getElementById("admin-secret-trigger").addEventListener("click", () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 3) {
+        secretTapCount = 0;
+        document.getElementById("btn-config").classList.remove("hidden");
+        showToast("Admin YAML editor unlocked!");
       } else {
-        disclosureBox.classList.add("hidden");
+        secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 700);
       }
-    }
+    });
 
-    function renderSocials() {
-      const socials = appConfig.socials || [];
-      const container = document.getElementById("socials-section");
-      container.innerHTML = socials.map((s, idx) => `
-        <a
-          href="${s.url}"
-          target="_blank"
-          rel="noopener noreferrer me"
-          onclick="recordClick('social-${s.platform}-${idx}')"
-          class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-xs font-medium text-slate-200 flex items-center gap-2 transition"
-        >
-          <i data-lucide="${s.platform}" class="w-4 h-4 text-cyan-400"></i>
-          <span>${s.label || s.platform}</span>
-        </a>
-      `).join("");
-    }
-
-    function renderFeatured() {
-      const f = appConfig.featured;
-      const section = document.getElementById("featured-section");
-      if (!f || !f.enabled) {
-        section.classList.add("hidden");
-        return;
-      }
-      section.classList.remove("hidden");
-      section.innerHTML = `
-        <div class="bento-card rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold bg-red-500/20 text-red-300 border border-red-500/30">
-              ${f.badge || 'FEATURED'}
-            </span>
-            <a href="${f.url || '#'}" target="_blank" rel="noopener" onclick="recordClick('featured-video')" class="text-xs text-cyan-400 hover:underline flex items-center gap-1">
-              <span>Watch on YouTube</span>
-              <i data-lucide="external-link" class="w-3 h-3"></i>
-            </a>
-          </div>
-          <h2 class="font-display font-bold text-base sm:text-lg text-white">${f.title || ''}</h2>
-          <p class="text-xs text-slate-400 mb-3">${f.subtitle || ''}</p>
-          ${f.youtubeId ? `
-            <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black">
-              <iframe
-                class="w-full h-full"
-                src="https://www.youtube.com/embed/${f.youtubeId}"
-                title="${f.title || 'Featured Video'}"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    // Enforces Socials First + Hides any Category Tab that has 0 links
-    function renderCategories() {
-      const allLinks = (appConfig.links || []).filter(l => l && l.title && l.url);
-      const rawCategories = appConfig.categories || [
-        { id: "all", label: "All" },
-        { id: "socials", label: "Social Channels 🌐" },
-        { id: "affiliate", label: "Affiliate Gear 🛒" },
-        { id: "blog", label: "Blogs & Guides ✍️" }
-      ];
-
-      // Ensure 'all' is 1st and 'socials' is 2nd (first actual category tab)
-      const sortedCategories = [...rawCategories].sort((a, b) => {
-        const rank = (id) => id === "all" ? 0 : id === "socials" ? 1 : 2;
-        return rank(a.id) - rank(b.id);
-      });
-
-      // Filter out any category with 0 items
-      const availableCategories = sortedCategories.filter(cat => {
-        if (cat.id === "all") return allLinks.length > 0;
-        const count = allLinks.filter(l => l.category === cat.id).length;
-        return count > 0;
-      });
-
-      // Reset activeCategory to 'all' if the currently selected category no longer has links
-      if (!availableCategories.some(c => c.id === activeCategory)) {
-        activeCategory = "all";
-      }
-
-      const wrapper = document.getElementById("category-tabs-wrapper");
-
-      // If only 1 non-all category exists (e.g., only socials), hide the redundant filter bar
-      if (availableCategories.length <= 2) {
-        wrapper.classList.add("hidden");
-        wrapper.innerHTML = "";
-        return;
-      }
-
-      wrapper.classList.remove("hidden");
-      wrapper.innerHTML = availableCategories.map(cat => {
-        const count = cat.id === "all"
-          ? allLinks.length
-          : allLinks.filter(l => l.category === cat.id).length;
-        const isActive = activeCategory === cat.id;
-
-        return `
-          <button
-            onclick="selectCategory('${cat.id}')"
-            class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition ${
-              isActive
-                ? 'bg-cyan-500 text-black font-semibold shadow-lg shadow-cyan-500/20'
-                : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
-            }"
-          >
-            <span>${cat.label}</span>
-            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-black/20 text-black' : 'bg-white/10 text-slate-400'}">${count}</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    window.selectCategory = function(catId) {
-      activeCategory = catId;
-      renderCategories();
+    // Search Input + Clear Button
+    const searchInput = document.getElementById("search-input");
+    const clearSearch = document.getElementById("clear-search");
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      clearSearch.classList.toggle("hidden", !searchQuery);
       renderBentoGrid();
-      lucide.createIcons();
-    };
-
-    window.handleSearch = function(val) {
-      searchQuery = val.trim().toLowerCase();
+    });
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearch.classList.add("hidden");
       renderBentoGrid();
-      lucide.createIcons();
-    };
+      searchInput.focus();
+    });
 
-    function renderBentoGrid() {
-      const rawLinks = (appConfig.links || []).filter(l => l && l.title && l.url);
-
-      // When viewing "All", sort Socials first so social channels lead the grid
-      const orderedLinks = [...rawLinks].sort((a, b) => {
-        if (activeCategory !== "all") return 0;
-        const rank = (cat) => cat === "socials" ? 0 : 1;
-        return rank(a.category) - rank(b.category);
-      });
-
-      const grid = document.getElementById("bento-grid");
-
-      const filtered = orderedLinks.filter(item => {
-        const matchesCat = activeCategory === "all" || item.category === activeCategory;
-        const matchesQuery = !searchQuery ||
-          (item.title && item.title.toLowerCase().includes(searchQuery)) ||
-          (item.subtitle && item.subtitle.toLowerCase().includes(searchQuery)) ||
-          (item.coupon && item.coupon.toLowerCase().includes(searchQuery));
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-10 text-slate-400 text-sm">
-            No links match your search.
-          </div>
-        `;
-        return;
+    // Share Actions
+    document.getElementById("btn-copy-page-url").addEventListener("click", () => {
+      safeCopy(window.location.href.split("?")[0], "Hub URL copied to clipboard!");
+    });
+    document.getElementById("btn-native-share").addEventListener("click", async () => {
+      const url = window.location.href.split("?")[0];
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text: appConfig.profile?.bio || "", url });
+        } catch (e) {}
+      } else {
+        safeCopy(url, "Link copied — ready to share!");
       }
+    });
 
-      grid.innerHTML = filtered.map(item => {
-        const isLarge = item.size === "large";
-        const clicks = statsData.clicks[item.id] || 0;
-        const accent = item.accent || "#06b6d4";
-        const isAffiliate = item.category === "affiliate";
-
-        return `
-          <a
-            href="${item.url}"
-            target="_blank"
-            rel="${isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}"
-            onclick="recordClick('${item.id}')"
-            style="--card-accent: ${accent}; --card-glow: ${accent}33;"
-            class="bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group ${isLarge ? 'sm:col-span-2' : 'col-span-1'}"
-          >
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15" style="background: ${accent}22; color: ${accent}">
-                  <i data-lucide="${item.icon || 'link'}" class="w-5 h-5"></i>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${item.badge ? `
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background: ${accent}25; color: ${accent}">
-                      ${item.badge}
-                    </span>
-                  ` : ''}
-                  ${item.price ? `
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                      ${item.price}
-                    </span>
-                  ` : ''}
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code bg-white/5 text-slate-300 border border-white/10">
-                    🔥 ${clicks}
-                  </span>
-                </div>
-              </div>
-
-              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
-                <span>${item.title}</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
-              </h3>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">${item.subtitle || ''}</p>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-              <div class="flex items-center gap-2">
-                ${item.readTime ? `<span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${item.readTime}</span>` : ''}
-                ${item.date ? `<span>• ${item.date}</span>` : ''}
-                ${!item.readTime && !item.date ? `<span class="capitalize">${item.category || 'link'}</span>` : ''}
-              </div>
-
-              ${item.coupon ? `
-                <button
-                  type="button"
-                  onclick="copyCoupon(event, '${item.coupon}')"
-                  class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-300 font-mono-code text-[11px] flex items-center gap-1 transition"
-                >
-                  <i data-lucide="ticket" class="w-3 h-3"></i>
-                  <span>Code: ${item.coupon}</span>
-                </button>
-              ` : ''}
-            </div>
-          </a>
-        `;
-      }).join("");
-    }
-
-    function updateStatsUI() {
-      const totalVisitors = statsData.uniqueVisitors || 1;
-      const totalClicks = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
-      const ctr = Math.min(100, Math.round((totalClicks / totalVisitors) * 100));
-
-      document.getElementById("top-visitor-count").textContent = totalVisitors;
-      document.getElementById("stat-visitors").textContent = totalVisitors;
-      document.getElementById("stat-clicks").textContent = totalClicks;
-      document.getElementById("stat-ctr").textContent = `${ctr}%`;
-
-      const listEl = document.getElementById("click-breakdown-list");
-      const links = (appConfig.links || []).filter(l => l && l.title);
-      const maxClicks = Math.max(1, ...links.map(l => statsData.clicks[l.id] || 0));
-
-      listEl.innerHTML = links.map(l => {
-        const c = statsData.clicks[l.id] || 0;
-        const pct = Math.round((c / maxClicks) * 100);
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-200 font-medium truncate pr-2">${l.title}</span>
-              <span class="font-mono-code text-cyan-400">${c} clicks</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.openModal = function(id) {
-      document.getElementById(id).classList.remove("hidden");
-      updateStatsUI();
-      lucide.createIcons();
-    };
-
-    window.closeModal = function(id) {
-      document.getElementById(id).classList.add("hidden");
-    };
-
-    window.applyEditorConfig = function() {
+    // YAML Modal Actions
+    document.getElementById("btn-copy-yaml").addEventListener("click", () => {
+      safeCopy(document.getElementById("yaml-editor").value, "links.yaml copied!");
+    });
+    document.getElementById("btn-apply-yaml").addEventListener("click", () => {
       const raw = document.getElementById("yaml-editor").value;
       const errBox = document.getElementById("yaml-error");
       try {
         const parsed = jsyaml.load(raw);
+        if (!parsed || typeof parsed !== "object") throw new Error("YAML document is empty.");
         appConfig = parsed;
         errBox.classList.add("hidden");
         renderAll();
         closeModal("config-modal");
-        showToast("Live YAML configuration applied!");
+        showToast("Live preview updated!");
       } catch (e) {
         errBox.textContent = `YAML Syntax Error: ${e.message}`;
         errBox.classList.remove("hidden");
       }
-    };
+    });
 
-    window.copyYamlToClipboard = function() {
-      const raw = document.getElementById("yaml-editor").value;
-      navigator.clipboard.writeText(raw);
-      showToast("links.yaml copied to clipboard!");
-    };
+    // Bootstrap Application
+    async function initApp() {
+      detectInAppBrowser();
+      loadLocalStats();
 
-    loadExternalConfig();
+      // URL Params: ?admin=1 unlocks YAML editor; ?tab=affiliate deep-links category
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        document.getElementById("btn-config").classList.remove("hidden");
+      }
+      if (params.get("tab")) {
+        activeCategory = params.get("tab").toLowerCase();
+      }
+
+      const indicator = document.getElementById("source-indicator");
+      try {
+        const res = await fetch(`./links.yaml?t=${Date.now()}`);
+        if (res.ok) {
+          const text = await res.text();
+          const parsed = jsyaml.load(text);
+          if (parsed && typeof parsed === "object") {
+            appConfig = parsed;
+            document.getElementById("yaml-editor").value = text;
+            indicator.textContent = "Live";
+            renderAll();
+            initFirebaseIfConfigured(appConfig.analytics);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      appConfig = jsyaml.load(DEFAULT_YAML);
+      document.getElementById("yaml-editor").value = DEFAULT_YAML;
+      indicator.textContent = "Default Mode";
+      renderAll();
+    }
+
+    initApp();
   </script>
 </body>
 </html>
