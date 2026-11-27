@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Bento Bio Hub Page -->
+  <url>
+    <loc>https://ud-gls.github.io/custom-link-in-bio/</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Optional: If you link specific blog posts or guides, list them below -->
+  <url>
+    <loc>https://ud-gls.github.io/custom-link-in-bio/#blog-sql-series</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
