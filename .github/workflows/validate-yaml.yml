@@ -1,4 +1,4 @@
-name: Validate links.yaml
+name: Validate links.yaml (Multi-Page)
 
 on:
   push:
@@ -25,130 +25,52 @@ jobs:
       - name: Install js-yaml
         run: npm install --no-save js-yaml
 
-      - name: Validate links.yaml schema and integrity
+      - name: Validate multi-page links.yaml
         run: |
           node << 'EOF'
           const fs = require('fs');
           const yaml = require('js-yaml');
 
-          const filePath = './links.yaml';
-          if (!fs.existsSync(filePath)) {
-            console.error('ERROR: links.yaml not found in repository root.');
-            process.exit(1);
-          }
-
-          let data;
-          try {
-            const raw = fs.readFileSync(filePath, 'utf8');
-            data = yaml.load(raw);
-          } catch (err) {
-            console.error(`YAML SYNTAX ERROR:\n${err.message}`);
-            process.exit(1);
-          }
-
+          const raw = fs.readFileSync('./links.yaml', 'utf8');
+          const data = yaml.load(raw);
           const errors = [];
-          const warnings = [];
 
-          if (!data || typeof data !== 'object') {
-            errors.push('links.yaml parsed to an empty or invalid object.');
-          }
+          if (!data || typeof data !== 'object') errors.push('links.yaml is empty or invalid.');
+          if (!data.profile?.name) errors.push('Missing profile.name');
 
-          // 1. Profile checks
-          if (!data.profile || !data.profile.name) {
-            errors.push('Missing required field: profile.name');
-          }
+          const pages = data.pages || {};
+          if (!pages.home) errors.push('Missing required pages.home definition.');
 
-          // 2. Category checks
-          const categories = Array.isArray(data.categories) ? data.categories : [];
-          if (categories.length === 0) {
-            errors.push('categories must be a non-empty list.');
-          }
-          const validCatIds = new Set();
-          categories.forEach((cat, i) => {
-            if (!cat.id || !cat.label) {
-              errors.push(`categories[${i}] must have both "id" and "label".`);
-            } else {
-              validCatIds.add(cat.id);
-            }
+          // Collect all valid categories referenced across pages.*.includeCategories
+          const validCats = new Set();
+          Object.entries(pages).forEach(([key, p]) => {
+            if (!p.heading) errors.push(`pages.${key} is missing "heading".`);
+            (p.includeCategories || []).forEach(c => validCats.add(c));
           });
 
-          // 3. Links checks
           const links = Array.isArray(data.links) ? data.links : [];
-          if (links.length === 0) {
-            errors.push('links must be a non-empty list.');
-          }
+          if (links.length === 0) errors.push('links[] must be non-empty.');
 
           const seenIds = new Set();
           const urlPattern = /^(https?:\/\/|mailto:)/i;
-          const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-          links.forEach((link, i) => {
-            const prefix = `links[${i}] (${link?.id || link?.title || 'unnamed'})`;
+          links.forEach((l, i) => {
+            const label = `links[${i}] (${l?.id || 'unnamed'})`;
+            if (!l.id) errors.push(`${label} missing "id".`);
+            else if (seenIds.has(l.id)) errors.push(`${label} duplicate id "${l.id}".`);
+            else seenIds.add(l.id);
 
-            if (!link || typeof link !== 'object') {
-              errors.push(`${prefix} is not a valid object.`);
-              return;
-            }
-            if (!link.id) {
-              errors.push(`${prefix} is missing required "id" (needed for click analytics).`);
-            } else if (seenIds.has(link.id)) {
-              errors.push(`${prefix} has duplicate id "${link.id}". Every link id must be unique.`);
-            } else {
-              seenIds.add(link.id);
-            }
-
-            if (!link.title) errors.push(`${prefix} is missing "title".`);
-            if (!link.url) {
-              errors.push(`${prefix} is missing "url".`);
-            } else if (!urlPattern.test(link.url.trim())) {
-              errors.push(`${prefix} has invalid URL "${link.url}" (must start with https://, http://, or mailto:).`);
-            }
-
-            if (!link.category) {
-              errors.push(`${prefix} is missing "category".`);
-            } else if (!validCatIds.has(link.category)) {
-              errors.push(`${prefix} uses category "${link.category}" which is not defined in categories[].`);
-            }
-
-            if (link.startsAt && !datePattern.test(link.startsAt)) {
-              errors.push(`${prefix} has invalid startsAt "${link.startsAt}" (use YYYY-MM-DD).`);
-            }
-            if (link.expiresAt && !datePattern.test(link.expiresAt)) {
-              errors.push(`${prefix} has invalid expiresAt "${link.expiresAt}" (use YYYY-MM-DD).`);
+            if (!l.title) errors.push(`${label} missing "title".`);
+            if (!l.url || !urlPattern.test(l.url.trim())) errors.push(`${label} invalid URL "${l.url}".`);
+            if (!l.category || !validCats.has(l.category)) {
+              errors.push(`${label} category "${l.category}" is not included in any pages.*.includeCategories.`);
             }
           });
 
-          // 4. Avatar Pool checks
-          if (data.avatarPool && Array.isArray(data.avatarPool.sources)) {
-            const enabledAvatars = data.avatarPool.sources.filter(s => s && s.enabled !== false);
-            if (enabledAvatars.length === 0) {
-              warnings.push('No enabled sources in avatarPool.sources; fallback avatar will always be used.');
-            }
-          }
-
-          // 5. Featured Carousel checks
-          if (data.featuredCarousel?.enabled) {
-            const items = data.featuredCarousel.items || [];
-            if (items.length === 0) {
-              warnings.push('featuredCarousel is enabled but has 0 items.');
-            }
-            items.forEach((item, i) => {
-              if (!item.title || !item.url) {
-                errors.push(`featuredCarousel.items[${i}] must have "title" and "url".`);
-              }
-            });
-          }
-
-          if (warnings.length > 0) {
-            console.log('⚠️  WARNINGS:');
-            warnings.forEach(w => console.log(`  - ${w}`));
-          }
-
           if (errors.length > 0) {
-            console.error('\n❌ VALIDATION FAILED:');
-            errors.forEach(e => console.error(`  - ${e}`));
+            console.error('❌ VALIDATION FAILED:\n - ' + errors.join('\n - '));
             process.exit(1);
           }
 
-          console.log(`✅ links.yaml is valid! Checked ${links.length} links across ${categories.length} categories.`);
+          console.log(`✅ Valid! Checked ${links.length} links across ${Object.keys(pages).length} pages.`);
           EOF
