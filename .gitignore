@@ -1,0 +1,12 @@
+# Build output (generated automatically by scripts/build.js)
+dist/
+
+# Node dependencies (if tested locally in Codespaces)
+node_modules/
+package-lock.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

@@ -1,6 +1,13 @@
 site:
   baseUrl: "https://ud-gls.github.io/custom-link-in-bio/"
   twitterHandle: "@UjasGrowth"
+  deepLinking: true # Opens YouTube & Instagram directly in native Android apps
+
+pwa:
+  name: "Ujas Dubal — Creator Hub"
+  shortName: "Ujas Hub"
+  themeColor: "#06b6d4"
+  backgroundColor: "#06070a"
 
 utm:
   enabled: true
@@ -22,6 +29,64 @@ profile:
     title: "Technical Lead & Digital Creator"
     website: "https://ud-gls.github.io/custom-link-in-bio/"
     linkedin: "https://www.linkedin.com/in/ujasdubal"
+
+# FEATURE 6: LIVE "NOW" STATUS BAR + AHMEDABAD IST CLOCK
+now:
+  enabled: true
+  showOnPages: ["home", "tech", "growth", "moto"]
+  timezone: "Asia/Kolkata"
+  city: "Ahmedabad (IST)"
+  items:
+    - icon: "code-2"
+      label: "Building"
+      text: "Multi-agent AI workflows & 45-Day SQL series"
+    - icon: "compass"
+      label: "Riding"
+      text: "Guerrilla 450 night city runs"
+    - icon: "pen-tool"
+      label: "Writing"
+      text: "Weekly essays on CodeCashMindset"
+
+# FEATURE 3: ZERO-BACKEND COLLAB & INQUIRY DRAWER
+inquiry:
+  enabled: true
+  showOnPages: ["home", "tech", "growth", "comedy", "moto"]
+  buttonLabel: "Collab"
+  heading: "Work With Me / Brand Inquiries"
+  subtitle: "Pick a topic, drop a quick brief, and send directly — no forms or waiting."
+  email: "ujasdevelopment@gmail.com"
+  whatsapp: "" # Optional: add with country code e.g. "9198XXXXXXXX" to enable WhatsApp send
+  linkedin: "https://www.linkedin.com/in/ujasdubal"
+  topics:
+    - "Brand Sponsorship (Comedy / Moto / Tech)"
+    - "Tech Lead & AI Workflow Consulting"
+    - "SEO, Growth & Digital Marketing"
+    - "Creator Collaboration / Guest Feature"
+    - "General Inquiry"
+
+# FEATURE 1: BRANDED SHORT-LINK REDIRECTS (/go/<slug>/)
+redirects:
+  - slug: "linkedin"
+    url: "https://www.linkedin.com/in/ujasdubal"
+    title: "Ujas Dubal — LinkedIn"
+  - slug: "sql"
+    url: "https://www.youtube.com/@Learn_With_UD"
+    title: "Learn With UD — SQL & AI Tutorials"
+  - slug: "deals"
+    url: "https://t.me/your_market_mate"
+    title: "YourMarketMate — Live Telegram Deals"
+  - slug: "moto"
+    url: "https://www.instagram.com/ujasveil"
+    title: "UjasVeil Moto — Instagram"
+  - slug: "comedy"
+    url: "https://www.youtube.com/@ComedyFunNetwork"
+    title: "Comedy Fun Network — YouTube"
+  - slug: "blog"
+    url: "https://substack.com/@codecashmindset"
+    title: "CodeCashMindset — Substack Newsletter"
+  - slug: "growth"
+    url: "https://x.com/UjasGrowth"
+    title: "@UjasGrowth — X"
 
 avatarPool:
   mode: "random"
@@ -119,9 +184,6 @@ featuredCarousel:
       accent: "#f97316"
       cta: "Read Now"
 
-# ==========================================================
-# 8 DEDICATED PAGES (With Live Telegram, YouTube & Blog Feeds)
-# ==========================================================
 pages:
   home:
     slug: ""
@@ -242,7 +304,6 @@ pages:
         name: "UjasVeil Moto"
         handle: "@ujasveil"
         accent: "#ef4444"
-    # Optional: Add featured Instagram Reels or Facebook Posts to merge into the live feed:
     featuredMedia: []
 
   psychology:
@@ -409,9 +470,6 @@ pages:
         accent: "#f97316"
         limit: 6
 
-# ==========================================================
-# OMNI-PLATFORM IDENTITY CLUSTERS (Same Brand/Handle -> Unified Dock!)
-# ==========================================================
 clusters:
   - id: "cl-ujasveil-personal"
     handle: "@ujasveil"
@@ -602,11 +660,7 @@ clusters:
         label: "Tumblr"
         url: "https://yourmarketmate.tumblr.com"
 
-# ==========================================================
-# STANDALONE BENTO CARDS (Unique Single-Platform Accounts)
-# ==========================================================
 links:
-  # Personal
   - id: "p-linkedin"
     title: "Ujas Dubal — LinkedIn"
     subtitle: "Main professional profile • Technical Lead, AI & Personal Branding"
@@ -629,7 +683,6 @@ links:
     badge: "REDDIT"
     skipUtm: true
 
-  # Tech
   - id: "t-linkedin"
     title: "Ujas Dubal — LinkedIn"
     subtitle: "Tech leadership, AI systems & 1-person business playbooks"
@@ -662,7 +715,6 @@ links:
     accent: "#10b981"
     badge: "MEDIUM"
 
-  # Growth, Digital Marketing & SEO (/growth/)
   - id: "g-x-ujasgrowth"
     title: "@UjasGrowth — X (Twitter)"
     subtitle: "Digital marketing, SEO reach strategies & personal brand growth"
@@ -696,7 +748,6 @@ links:
     badge: "LINKEDIN"
     skipUtm: true
 
-  # Psychology Standalone
   - id: "psy-yt-hustle"
     title: "HustleBurst Shorts — YouTube"
     subtitle: "High-energy discipline, focus & mindset YouTube Shorts"
@@ -708,7 +759,6 @@ links:
     badge: "YT SHORTS"
     skipUtm: true
 
-  # Comedy Standalone
   - id: "com-ig-shayaris"
     title: "@shayaris_quotes_repost — Instagram"
     subtitle: "Curated Shayaris, deep quotes & relatable lines"
@@ -731,7 +781,6 @@ links:
     badge: "YOUTUBE"
     skipUtm: true
 
-  # Tech Blogs & Newsletters (/blogs/)
   - id: "b-substack"
     title: "CodeCashMindset — Substack"
     subtitle: "Weekly newsletter on software engineering, cash & mindset"

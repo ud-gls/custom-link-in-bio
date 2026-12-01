@@ -48,15 +48,11 @@ async function fetchText(url, timeoutMs = 12000) {
   }
 }
 
-// 1. Fetch & Parse Public Telegram Channel (https://t.me/s/<channel>)
 async function fetchTelegramFeed(feed) {
   const handle = (feed.channel || '').replace(/^@/, '').trim();
   if (!handle) return [];
   const html = await fetchText(`https://t.me/s/${encodeURIComponent(handle)}`);
-  if (!html) {
-    console.warn(`⚠️ Telegram fetch failed for @${handle}`);
-    return [];
-  }
+  if (!html) return [];
 
   const posts = [];
   const blocks = html.split('tgme_widget_message_wrap').slice(1);
@@ -70,7 +66,6 @@ async function fetchTelegramFeed(feed) {
     const plain = textMatch ? stripTags(textMatch[1]) : '';
     if (!plain && !imgMatch) continue;
 
-    // Also grab first external deal link inside message if present
     const extLink = textMatch ? (textMatch[1].match(/href="(https?:\/\/(?!t\.me)[^"]+)"/i)?.[1] || '') : '';
     const ts = timeMatch ? Date.parse(timeMatch[1]) || 0 : 0;
 
@@ -91,7 +86,6 @@ async function fetchTelegramFeed(feed) {
   return posts.reverse().slice(0, feed.limit || 8);
 }
 
-// 2. Resolve YouTube @handle -> channel_id -> Fetch Videos & Shorts XML
 async function fetchYouTubeFeed(feed) {
   let channelId = feed.channelId || '';
   if (!channelId && feed.handle) {
@@ -104,10 +98,7 @@ async function fetchYouTubeFeed(feed) {
         pageHtml.match(/channel_id=(UC[\w-]+)/)?.[1] || '';
     }
   }
-  if (!channelId) {
-    console.warn(`⚠️ Could not resolve YouTube channelId for ${feed.handle || feed.name}`);
-    return [];
-  }
+  if (!channelId) return [];
 
   const xml = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`);
   if (!xml) return [];
@@ -139,14 +130,10 @@ async function fetchYouTubeFeed(feed) {
   return posts;
 }
 
-// 3. Fetch Standard RSS / Atom (Blogger, Tumblr, Medium, Substack, or IG/FB RSS bridges)
 async function fetchRssFeed(feed) {
   if (!feed.rssUrl) return [];
   const xml = await fetchText(feed.rssUrl);
-  if (!xml) {
-    console.warn(`⚠️ RSS fetch failed for ${feed.name || feed.rssUrl}`);
-    return [];
-  }
+  if (!xml) return [];
 
   const isAtom = xml.includes('<entry>') && !xml.includes('<item>');
   const blocks = xml.split(isAtom ? '<entry>' : '<item>').slice(1);
@@ -189,7 +176,7 @@ async function fetchRssFeed(feed) {
 }
 
 async function run() {
-  // 1. Validate YAML
+  // 1. Parse & Validate links.yaml
   let config;
   try {
     config = yaml.load(fs.readFileSync(YAML_PATH, 'utf8'));
@@ -211,6 +198,14 @@ async function run() {
     if (!l.title || !l.url) errors.push(`links[${i}] (${l.id}) missing title or url.`);
   });
 
+  const seenRedirects = new Set();
+  (config.redirects || []).forEach((r, i) => {
+    const slug = (r.slug || '').trim().toLowerCase();
+    if (!slug || !r.url) errors.push(`redirects[${i}] requires slug and url.`);
+    else if (seenRedirects.has(slug)) errors.push(`Duplicate redirect slug "${slug}".`);
+    else seenRedirects.add(slug);
+  });
+
   if (errors.length) {
     console.error('❌ VALIDATION FAILED:\n - ' + errors.join('\n - '));
     process.exit(1);
@@ -221,7 +216,7 @@ async function run() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
   fs.copyFileSync(YAML_PATH, path.join(DIST_DIR, 'links.yaml'));
 
-  // 3. Build-Time Live Feed Aggregation (Telegram + YouTube + RSS + Pinned IG/FB Reels)
+  // 3. Build-Time Live Feed Aggregation
   const feedsByPage = {};
   for (const [pageKey, page] of Object.entries(config.pages)) {
     const feedDefs = page.feeds || [];
@@ -244,13 +239,12 @@ async function run() {
       return fetchRssFeed(f);
     }));
 
-    const merged = [...pinned, ...fetchedLists.flat()]
+    feedsByPage[pageKey] = [...pinned, ...fetchedLists.flat()]
       .filter(p => p && p.link)
       .sort((a, b) => (b.ts || 0) - (a.ts || 0))
       .slice(0, 24);
 
-    feedsByPage[pageKey] = merged;
-    console.log(`📡 [${pageKey}] aggregated ${merged.length} live posts/media`);
+    console.log(`📡 [${pageKey}] aggregated ${feedsByPage[pageKey].length} live posts/media`);
   }
 
   fs.writeFileSync(
@@ -259,7 +253,7 @@ async function run() {
     'utf8'
   );
 
-  // 4. Generate All Pages + Static SEO Blocks
+  // 4. Generate All Hub Pages
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const baseUrl = (config.site?.baseUrl || 'https://ud-gls.github.io/custom-link-in-bio/').replace(/\/?$/, '/');
   const twitterHandle = config.site?.twitterHandle || '@UjasGrowth';
@@ -321,7 +315,6 @@ async function run() {
       ]
     };
 
-    // Crawler-readable static HTML block
     const noscriptHtml = `
       <h1>${escHtml(page.heading)}</h1>
       <p>${escHtml(page.seoDescription || page.subHeading)}</p>
@@ -345,19 +338,100 @@ async function run() {
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
     sitemapUrls.push({ loc: canonicalUrl, priority: isHome ? '1.0' : '0.85' });
     llmsLines.push(`- [${page.navTitle}](${canonicalUrl}): ${page.seoDescription || page.subHeading}`);
-    console.log(`✅ Built: ${isHome ? 'index.html' : `${slug}/index.html`}`);
+    console.log(`✅ Built page: ${isHome ? 'index.html' : `${slug}/index.html`}`);
   }
 
-  // 5. Write sitemap.xml, robots.txt & llms.txt
+  // 5. Feature 1: Generate Branded Short-Link Redirects (/go/<slug>/index.html)
+  const redirects = config.redirects || [];
+  if (redirects.length) {
+    llmsLines.push('', '## Short Links');
+    for (const r of redirects) {
+      const slug = r.slug.replace(/^\/|\/$/g, '');
+      const dir = path.join(DIST_DIR, 'go', slug);
+      fs.mkdirSync(dir, { recursive: true });
+      const redirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Redirecting to ${escHtml(r.title || slug)}...</title>
+  <meta http-equiv="refresh" content="0;url=${escAttr(r.url)}" />
+  <script>window.location.replace(${JSON.stringify(r.url)});</script>
+</head>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#06070a;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;padding:24px;">
+  <div>
+    <p style="font-size:14px;color:#94a3b8;margin-bottom:12px;">Redirecting to <strong>${escHtml(r.title || slug)}</strong>...</p>
+    <a href="${escAttr(r.url)}" style="display:inline-block;padding:10px 18px;border-radius:10px;background:#06b6d4;color:#000;font-weight:600;text-decoration:none;font-size:13px;">Continue Now →</a>
+  </div>
+</body>
+</html>`;
+      fs.writeFileSync(path.join(dir, 'index.html'), redirectHtml, 'utf8');
+      llmsLines.push(`- [${r.title || slug}](${baseUrl}go/${slug}/) -> ${r.url}`);
+      console.log(`🔗 Built redirect: /go/${slug}/ -> ${r.url}`);
+    }
+  }
+
+  // 6. Feature 4: Generate PWA manifest.json + App Icon SVG + Service Worker (sw.js)
+  const pwa = config.pwa || {};
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#06070a"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#g)" stroke-width="18"/><text x="50%" y="56%" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="800" font-size="210">UD</text></svg>`;
+  fs.writeFileSync(path.join(DIST_DIR, 'icon.svg'), iconSvg, 'utf8');
+
+  const manifest = {
+    name: pwa.name || `${config.profile?.name || 'Creator'} Hub`,
+    short_name: pwa.shortName || 'Creator Hub',
+    description: config.pages.home.seoDescription || '',
+    start_url: baseUrl,
+    scope: baseUrl,
+    display: 'standalone',
+    background_color: pwa.backgroundColor || '#06070a',
+    theme_color: pwa.themeColor || '#06b6d4',
+    icons: [
+      { src: `${baseUrl}icon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+    ]
+  };
+  fs.writeFileSync(path.join(DIST_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
+
+  const swJs = `const CACHE_NAME = 'creator-hub-v1';
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(e.request))
+  );
+});`;
+  fs.writeFileSync(path.join(DIST_DIR, 'sw.js'), swJs, 'utf8');
+
+  // 7. Auto-Generate sitemap.xml, robots.txt & llms.txt
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n')}
+${sitemapUrls.map(u => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
 </urlset>\n`;
 
+  const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /go/
+
+Sitemap: ${baseUrl}sitemap.xml
+`;
+
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}sitemap.xml\n`, 'utf8');
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsLines.join('\n') + '\n', 'utf8');
-  console.log(`🎉 Built ${sitemapUrls.length} pages + feeds.json + sitemap.xml + llms.txt`);
+
+  console.log(`🎉 Built ${sitemapUrls.length} pages, ${redirects.length} redirects, PWA manifest/SW, sitemap.xml, robots.txt & llms.txt!`);
 }
 
 run().catch(err => {
