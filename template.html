@@ -8,8 +8,8 @@
   <meta name="description" content="{{SEO_DESC}}" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="{{CANONICAL_URL}}" />
+  <link rel="alternate" type="application/rss+xml" title="Unified Creator RSS Feed" href="{{BASE_PATH}}feed.xml" />
 
-  <!-- PWA Manifest & Theme -->
   <link rel="manifest" href="{{BASE_PATH}}manifest.json" />
   <link rel="icon" href="{{BASE_PATH}}icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#06b6d4" />
@@ -40,26 +40,21 @@
     :root { --bg-primary: #06070a; --card-bg: rgba(18, 21, 30, 0.72); --card-border: rgba(255, 255, 255, 0.09); --orb-1: #06b6d4; --orb-2: #a855f7; --orb-3: #ec4899; }
     [data-theme="sunset"] { --bg-primary: #0f070a; --card-bg: rgba(31, 16, 22, 0.76); --card-border: rgba(251, 146, 60, 0.16); --orb-1: #f97316; --orb-2: #ec4899; --orb-3: #eab308; }
     [data-theme="minimal"] { --bg-primary: #09090b; --card-bg: rgba(24, 24, 27, 0.85); --card-border: rgba(255, 255, 255, 0.12); --orb-1: #52525b; --orb-2: #3f3f46; --orb-3: #71717a; }
-
     body { background-color: var(--bg-primary); color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; transition: background-color 0.4s ease; }
     h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
-
     .aurora-orb { position: fixed; border-radius: 9999px; filter: blur(110px); opacity: 0.24; pointer-events: none; z-index: 0; transition: background 0.6s ease; }
     .orb-1 { width: 380px; height: 380px; background: var(--orb-1); top: -80px; left: -80px; animation: floatOrb 14s ease-in-out infinite alternate; }
     .orb-2 { width: 420px; height: 420px; background: var(--orb-2); bottom: -100px; right: -80px; animation: floatOrb 18s ease-in-out infinite alternate-reverse; }
     .orb-3 { width: 280px; height: 280px; background: var(--orb-3); top: 40%; left: 50%; transform: translate(-50%, -50%); animation: floatOrb 16s ease-in-out infinite alternate; }
     @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.08); } }
-
     .bento-card { background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease; position: relative; overflow: hidden; }
     .bento-card:hover { border-color: var(--card-accent, rgba(255, 255, 255, 0.28)); box-shadow: 0 18px 40px -15px var(--card-glow, rgba(6, 182, 212, 0.25)); transform: translateY(-2px); }
-
     .brand-icon-box { display: inline-flex; align-items: center; justify-content: center; transition: all 0.22s ease; }
     [data-theme="cyberpunk"] .brand-icon-box { background: color-mix(in srgb, var(--brand-color) 18%, transparent); color: var(--brand-color); border: 1px solid color-mix(in srgb, var(--brand-color) 45%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--brand-color) 28%, transparent); }
     [data-theme="sunset"] .brand-icon-box { background: linear-gradient(135deg, color-mix(in srgb, var(--brand-color) 32%, #f97316), color-mix(in srgb, var(--brand-color) 18%, #1f1016)); color: #fff; border: 1px solid rgba(251, 146, 60, 0.35); }
     [data-theme="minimal"] .brand-icon-box { background: rgba(255,255,255,0.06); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); }
     [data-theme="minimal"] .brand-icon-box:hover, [data-theme="minimal"] .group:hover .brand-icon-box { background: color-mix(in srgb, var(--brand-color) 20%, transparent); color: var(--brand-color); border-color: color-mix(in srgb, var(--brand-color) 50%, transparent); }
-
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -87,20 +82,20 @@
       <div id="header-left" class="flex items-center gap-2 shrink-0"></div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Feature 2: Global Spotlight Trigger -->
+        <!-- EN / ગુજરાતી Toggle (Auto-shown on hubs with gu: translations) -->
+        <button id="btn-lang" class="hidden px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 font-mono-code text-[11px] font-semibold transition" title="Switch Language">ગુજ</button>
+
         <button id="btn-spotlight" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 flex items-center gap-1.5 transition" title="Global Search (Ctrl+K)">
           <i data-lucide="search" class="w-3.5 h-3.5 text-cyan-400"></i>
           <span class="hidden sm:inline font-mono-code text-[10px] text-slate-400">Ctrl+K</span>
         </button>
 
-        <!-- Feature 3: Collab / Inquiry Trigger -->
         <button id="btn-inquiry" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5 font-medium transition" title="Work With Me">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i><span id="inquiry-btn-label" class="hidden sm:inline">Collab</span>
         </button>
 
-        <!-- Feature 4: PWA Install Trigger (Auto-appears when installable) -->
         <button id="btn-install-pwa" class="hidden px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 flex items-center gap-1 font-medium transition" title="Install as App">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">App</span>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
         </button>
 
         <button id="btn-saved" class="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1 transition" title="Saved">
@@ -123,11 +118,11 @@
   </header>
 
   <main class="relative z-10 max-w-2xl mx-auto px-4 pt-7 pb-20">
-    <!-- Profile Section -->
     <section id="profile-section" class="text-center mb-5"></section>
-
-    <!-- Feature 6: Live "Now" Status Bar + IST Availability Pulse -->
     <section id="now-bar-section" class="mb-6 hidden"></section>
+
+    <!-- Niche Daily Drop Widget (SQL / Mindset / Shayari + 9:16 Status Export) -->
+    <section id="daily-drop-section" class="mb-6 hidden"></section>
 
     <section id="socials-section" class="flex flex-wrap items-center justify-center gap-2 mb-7 hidden"></section>
     <section id="carousel-section" class="mb-7 hidden"></section>
@@ -155,9 +150,11 @@
       <div id="disclosure-box" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 max-w-lg mx-auto">
         <p id="disclosure-text" class="text-xs text-amber-200/80 leading-relaxed"></p>
       </div>
-      <div class="flex items-center justify-center gap-3 text-[11px] text-slate-500 font-mono-code">
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500 font-mono-code">
         <span>Ujas Dubal • Multi-Brand Hub</span>
-        <button id="btn-vcard-footer" class="hidden text-cyan-400 hover:underline">Save vCard</button>
+        <a href="{{BASE_PATH}}mediakit/" class="text-cyan-400 hover:underline">Media Kit</a>
+        <a href="{{BASE_PATH}}feed.xml" target="_blank" class="text-amber-400 hover:underline">RSS Feed</a>
+        <button id="btn-vcard-footer" class="hidden text-emerald-400 hover:underline">Save vCard</button>
       </div>
     </footer>
   </main>
@@ -167,19 +164,19 @@
     <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i><span id="toast-message">Done!</span>
   </div>
 
-  <!-- FEATURE 2: GLOBAL SPOTLIGHT COMMAND PALETTE (Ctrl+K) -->
+  <!-- Spotlight Modal -->
   <div id="spotlight-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
       <div class="flex items-center gap-2.5 px-4 py-3 border-b border-white/10">
         <i data-lucide="search" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-        <input id="spotlight-input" type="text" autocomplete="off" placeholder="Search all 8 hubs, 35+ accounts, /go links, or live deals & videos..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <input id="spotlight-input" type="text" autocomplete="off" placeholder="Search all hubs, Media Kit, /go links, or live deals & videos..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
         <button data-close-modal="spotlight-modal" class="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono-code text-slate-300">ESC</button>
       </div>
       <div id="spotlight-results" class="p-2.5 overflow-y-auto space-y-1.5"></div>
     </div>
   </div>
 
-  <!-- FEATURE 3: ZERO-BACKEND COLLAB & INQUIRY DRAWER -->
+  <!-- Inquiry Modal -->
   <div id="inquiry-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -189,47 +186,30 @@
         </div>
         <button data-close-modal="inquiry-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-
+      <a href="{{BASE_PATH}}mediakit/" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs text-cyan-200 transition">
+        <span class="font-medium">📄 View Live Creator Media Kit & Reach Stats</span>
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </a>
       <div class="space-y-3 text-xs">
-        <div>
-          <label class="block text-slate-400 mb-1">Inquiry Type</label>
-          <select id="inq-topic" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white focus:border-cyan-400 focus:outline-none"></select>
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Your Name / Brand</label>
-          <input id="inq-name" type="text" placeholder="e.g. Alex from Acme AI" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Quick Brief</label>
-          <textarea id="inq-brief" rows="3" placeholder="Tell me about the campaign, role, or collaboration..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none resize-none"></textarea>
-        </div>
+        <div><label class="block text-slate-400 mb-1">Inquiry Type</label><select id="inq-topic" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white focus:border-cyan-400 focus:outline-none"></select></div>
+        <div><label class="block text-slate-400 mb-1">Your Name / Brand</label><input id="inq-name" type="text" placeholder="e.g. Alex from Acme AI" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" /></div>
+        <div><label class="block text-slate-400 mb-1">Quick Brief</label><textarea id="inq-brief" rows="3" placeholder="Tell me about the campaign, role, or collaboration..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none resize-none"></textarea></div>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-        <button id="btn-inq-email" class="px-3 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Send via Email</span>
-        </button>
-        <button id="btn-inq-linkedin" class="px-3 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="linkedin" class="w-3.5 h-3.5"></i><span>Copy & Open LinkedIn</span>
-        </button>
-        <button id="btn-inq-wa" class="hidden sm:col-span-2 px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Send on WhatsApp</span>
-        </button>
+        <button id="btn-inq-email" class="px-3 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition"><i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Send via Email</span></button>
+        <button id="btn-inq-linkedin" class="px-3 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition"><i data-lucide="linkedin" class="w-3.5 h-3.5"></i><span>Copy & LinkedIn</span></button>
+        <button id="btn-inq-wa" class="hidden sm:col-span-2 px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Send on WhatsApp</span></button>
       </div>
     </div>
   </div>
 
-  <!-- SHARE STUDIO MODAL -->
+  <!-- Share Studio Modal -->
   <div id="share-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 id="qr-modal-title" class="font-display font-bold text-base text-white">Share Studio</h3>
-          <p class="text-[11px] text-slate-400">Dedicated QR & tracked share links for this hub only</p>
-        </div>
+        <div><h3 id="qr-modal-title" class="font-display font-bold text-base text-white">Share Studio</h3><p class="text-[11px] text-slate-400">Dedicated QR & tracked share links for this hub only</p></div>
         <button data-close-modal="share-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-
       <div>
         <div class="text-[10px] font-mono-code uppercase tracking-wider text-slate-400 mb-1.5">Tag Share Source (Auto-Updates QR & Link)</div>
         <div id="utm-pills" class="flex flex-wrap gap-1.5">
@@ -240,56 +220,36 @@
           <button data-utm="youtube" class="utm-pill px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-white/5 text-slate-300 border border-white/10">YouTube</button>
         </div>
       </div>
-
       <div class="text-center">
-        <div class="bg-white p-3 rounded-2xl inline-block shadow-lg">
-          <img id="qr-image" crossorigin="anonymous" src="" alt="Hub QR Code" class="w-40 h-40" />
-        </div>
+        <div class="bg-white p-3 rounded-2xl inline-block shadow-lg"><img id="qr-image" crossorigin="anonymous" src="" alt="Hub QR Code" class="w-40 h-40" /></div>
         <p id="share-url-display" class="mt-2.5 text-[11px] font-mono-code text-cyan-300 bg-white/5 border border-white/10 rounded-lg py-1.5 px-2.5 truncate"></p>
       </div>
-
       <div class="grid grid-cols-4 gap-2 text-[11px]">
         <a id="share-wa" target="_blank" rel="noopener" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-medium text-center transition">WhatsApp</a>
         <a id="share-li" target="_blank" rel="noopener" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-medium text-center transition">LinkedIn</a>
         <a id="share-x" target="_blank" rel="noopener" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-medium text-center transition">X / Post</a>
         <a id="share-tg" target="_blank" rel="noopener" class="py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 font-medium text-center transition">Telegram</a>
       </div>
-
       <div class="grid grid-cols-2 gap-2">
-        <button id="btn-download-qr-square" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i><span>Square QR (1:1)</span>
-        </button>
-        <button id="btn-download-qr-story" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-pink-400"></i><span>Story Card (9:16)</span>
-        </button>
-        <button id="btn-copy-page-url" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i><span>Copy Link</span>
-        </button>
-        <button id="btn-native-share" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Native Share</span>
-        </button>
+        <button id="btn-download-qr-square" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition"><i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i><span>Square QR (1:1)</span></button>
+        <button id="btn-download-qr-story" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-pink-400"></i><span>Story Card (9:16)</span></button>
+        <button id="btn-copy-page-url" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition"><i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i><span>Copy Link</span></button>
+        <button id="btn-native-share" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Native Share</span></button>
       </div>
     </div>
   </div>
 
-  <!-- Saved Bookmarks Modal -->
+  <!-- Saved & Analytics Modals -->
   <div id="saved-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div class="flex items-center gap-2"><i data-lucide="bookmark" class="w-5 h-5 text-pink-400"></i><h3 class="font-display font-bold text-lg">Saved Deals & Links</h3></div>
-        <button data-close-modal="saved-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3"><div class="flex items-center gap-2"><i data-lucide="bookmark" class="w-5 h-5 text-pink-400"></i><h3 class="font-display font-bold text-lg">Saved Deals & Links</h3></div><button data-close-modal="saved-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button></div>
       <div id="saved-items-list" class="space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- Analytics Modal -->
   <div id="analytics-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-5 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div class="flex items-center gap-2"><i data-lucide="activity" class="w-5 h-5 text-purple-400"></i><h3 class="font-display font-bold text-lg">Visitor & Click Stats</h3></div>
-        <button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3"><div class="flex items-center gap-2"><i data-lucide="activity" class="w-5 h-5 text-purple-400"></i><h3 class="font-display font-bold text-lg">Visitor & Click Stats</h3></div><button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button></div>
       <div class="grid grid-cols-3 gap-3 text-center">
         <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div id="stat-visitors" class="font-display text-2xl font-bold text-cyan-400">1</div><div class="text-[11px] text-slate-400">Visitors</div></div>
         <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div id="stat-clicks" class="font-display text-2xl font-bold text-purple-400">0</div><div class="text-[11px] text-slate-400">Clicks</div></div>
@@ -350,25 +310,18 @@
     let currentAvatarIndex = 0;
     let carouselIndex = 0;
     let carouselTimer = null;
-    let carouselPaused = false;
     let activeFeedSource = "all";
+    let activeDealFilter = "all"; // all | under500 | under1000 | off50
     let feedVisibleCount = 6;
     let savedItems = [];
     let currentShareUtm = "direct";
     let deferredInstallPrompt = null;
+    let activeLang = "en";
+    let voiceAudio = null;
 
     const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-
-    function getCanonicalPageUrl() {
-      if (window.__CANONICAL_URL__ && !window.__CANONICAL_URL__.includes("{{")) return window.__CANONICAL_URL__;
-      return window.location.href.split("?")[0];
-    }
-
-    function getTaggedShareUrl() {
-      const base = getCanonicalPageUrl();
-      if (currentShareUtm === "direct") return base;
-      return `${base}?utm_source=${encodeURIComponent(currentShareUtm)}&utm_medium=qr_share&utm_campaign=${encodeURIComponent(PAGE_KEY)}`;
-    }
+    const getCanonicalPageUrl = () => (window.__CANONICAL_URL__ && !window.__CANONICAL_URL__.includes("{{")) ? window.__CANONICAL_URL__ : window.location.href.split("?")[0];
+    const getTaggedShareUrl = () => currentShareUtm === "direct" ? getCanonicalPageUrl() : `${getCanonicalPageUrl()}?utm_source=${encodeURIComponent(currentShareUtm)}&utm_medium=qr_share&utm_campaign=${encodeURIComponent(PAGE_KEY)}`;
 
     async function safeCopy(text, msg) {
       try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); showToast(msg); return; } } catch (e) {}
@@ -385,297 +338,146 @@
       window.__tt = setTimeout(() => t.classList.add("hidden"), 2400);
     }
 
-    // --- FEATURE 5: SMART MOBILE DEEP-LINKING (Android App Intents with Safe Fallback) ---
     function maybeDeepLink(e, anchor) {
-      if (!appConfig.site?.deepLinking) return;
-      const ua = navigator.userAgent || "";
-      const isAndroid = /Android/i.test(ua);
-      if (!isAndroid) return; // iOS Universal Links handle https:// natively
-
+      if (!appConfig.site?.deepLinking || !/Android/i.test(navigator.userAgent || "")) return;
       const href = anchor.getAttribute("href") || "";
       if (/^https?:\/\/(www\.)?youtube\.com\//i.test(href)) {
         e.preventDefault();
-        const stripped = href.replace(/^https?:\/\//i, "");
-        window.location.href = `intent://${stripped}#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+        window.location.href = `intent://${href.replace(/^https?:\/\//i, "")}#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
       } else if (/^https?:\/\/(www\.)?instagram\.com\//i.test(href)) {
         e.preventDefault();
-        const stripped = href.replace(/^https?:\/\//i, "");
-        window.location.href = `intent://${stripped}#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+        window.location.href = `intent://${href.replace(/^https?:\/\//i, "")}#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodeURIComponent(href)};end`;
       }
     }
 
-    // --- FEATURE 4: PWA INSTALL PROMPT & SERVICE WORKER ---
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register(`${BASE_PATH}sw.js`).catch(() => {});
-    }
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      document.getElementById("btn-install-pwa").classList.remove("hidden");
-    });
+    // PWA
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${BASE_PATH}sw.js`).catch(() => {});
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("btn-install-pwa").classList.remove("hidden"); });
     document.getElementById("btn-install-pwa").addEventListener("click", async () => {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
-      const res = await deferredInstallPrompt.userChoice;
-      if (res.outcome === "accepted") {
-        document.getElementById("btn-install-pwa").classList.add("hidden");
-        showToast("Installed as App!");
-      }
+      if ((await deferredInstallPrompt.userChoice).outcome === "accepted") { document.getElementById("btn-install-pwa").classList.add("hidden"); showToast("Installed as App!"); }
       deferredInstallPrompt = null;
     });
 
-    // --- FEATURE 6: LIVE "NOW" STATUS BAR + AHMEDABAD IST CLOCK ---
+    // --- EN / GUJARATI TOGGLE ---
+    function setupLangToggle() {
+      const btn = document.getElementById("btn-lang");
+      if (!pageCfg.gu) { btn.classList.add("hidden"); return; }
+      btn.classList.remove("hidden");
+      btn.textContent = activeLang === "en" ? "ગુજ" : "EN";
+    }
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      activeLang = activeLang === "en" ? "gu" : "en";
+      setupLangToggle();
+      renderProfile();
+      renderLiveFeedUI();
+      renderBentoGrid();
+      lucide.createIcons();
+    });
+
+    // --- NICHE DAILY DROP WIDGET + 9:16 STATUS EXPORTER ---
+    function exportStatusPng(text, handle, accent) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#06070a"); grad.addColorStop(1, "#1a1025");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.fillStyle = accent || "#06b6d4"; ctx.fillRect(0, 0, 1080, 22);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = accent || "#06b6d4";
+      ctx.font = "bold 36px monospace";
+      ctx.fillText("DAILY DROP", 540, 420);
+
+      // Word-wrap quote text
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 54px sans-serif";
+      const words = text.split(" ");
+      let line = "", y = 680;
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > 860) {
+          ctx.fillText(line, 540, y); line = w; y += 78;
+        } else { line = test; }
+      }
+      if (line) ctx.fillText(line, 540, y);
+
+      ctx.fillStyle = accent || "#06b6d4";
+      ctx.font = "bold 38px monospace";
+      ctx.fillText(handle || "@ujasveil", 540, 1520);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "28px monospace";
+      ctx.fillText(getCanonicalPageUrl().replace(/^https?:\/\//, ""), 540, 1590);
+
+      const a = document.createElement("a");
+      a.download = `status-${PAGE_KEY}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      showToast("Saved 9:16 Status Card!");
+    }
+
+    function renderDailyDrop() {
+      const drop = appConfig.dailyDrops?.[PAGE_KEY];
+      const sec = document.getElementById("daily-drop-section");
+      if (!drop || !drop.items?.length) { sec.classList.add("hidden"); return; }
+
+      const dayIndex = Math.floor(Date.now() / 86400000) % drop.items.length;
+      const item = drop.items[dayIndex];
+      const accent = pageCfg.accent || "#06b6d4";
+
+      sec.classList.remove("hidden");
+      sec.innerHTML = `
+        <div class="bento-card rounded-2xl p-4 sm:p-5 space-y-2.5" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-bold border border-white/15" style="background:${esc(accent)}25;color:${esc(accent)}">${esc(drop.badge || "DAILY DROP")}</span>
+            <span class="text-[11px] font-display font-semibold text-slate-300">${esc(drop.title)}</span>
+          </div>
+          <p class="${PAGE_KEY === 'tech' ? 'font-mono-code text-xs bg-black/50 p-3 rounded-xl border border-white/10 text-cyan-200 overflow-x-auto' : 'text-sm sm:text-base font-medium text-white italic leading-relaxed'}">${esc(item.text)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-slate-400">${esc(item.note || "")}</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-copy-drop" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-white flex items-center gap-1 transition"><i data-lucide="copy" class="w-3 h-3 text-cyan-400"></i><span>Copy</span></button>
+              ${drop.allowStatusExport ? `<button id="btn-export-drop" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-[11px] font-medium text-cyan-200 flex items-center gap-1 transition"><i data-lucide="smartphone" class="w-3 h-3"></i><span>Status PNG</span></button>` : ""}
+            </div>
+          </div>
+        </div>`;
+
+      document.getElementById("btn-copy-drop").addEventListener("click", () => safeCopy(item.text, "Daily Drop copied!"));
+      document.getElementById("btn-export-drop")?.addEventListener("click", () => exportStatusPng(item.text, drop.stampHandle || pageCfg.handles?.[0]?.label, accent));
+    }
+
+    // --- NOW BAR + IST CLOCK ---
     function renderNowBar() {
       const cfg = appConfig.now;
       const sec = document.getElementById("now-bar-section");
-      if (!cfg?.enabled || !(cfg.showOnPages || []).includes(PAGE_KEY)) {
-        sec.classList.add("hidden");
-        return;
-      }
-
+      if (!cfg?.enabled || !(cfg.showOnPages || []).includes(PAGE_KEY)) { sec.classList.add("hidden"); return; }
       const tz = cfg.timezone || "Asia/Kolkata";
       const updateClock = () => {
         const now = new Date();
         const timeStr = new Intl.DateTimeFormat("en-IN", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(now);
-        const hour24 = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(now));
-        const isActive = hour24 >= 9 && hour24 < 23;
-        const clockEl = document.getElementById("ist-clock-text");
-        const dotEl = document.getElementById("ist-pulse-dot");
-        if (clockEl) clockEl.textContent = `${timeStr} • ${cfg.city || "IST"}`;
-        if (dotEl) dotEl.className = `w-2 h-2 rounded-full ${isActive ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`;
+        const h24 = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(now));
+        const el = document.getElementById("ist-clock-text"), dot = document.getElementById("ist-pulse-dot");
+        if (el) el.textContent = `${timeStr} • ${cfg.city || "IST"}`;
+        if (dot) dot.className = `w-2 h-2 rounded-full ${h24 >= 9 && h24 < 23 ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`;
       };
-
       sec.classList.remove("hidden");
       sec.innerHTML = `
         <div class="bento-card rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between text-[11px] font-mono-code">
-            <span class="text-cyan-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Now</span>
-            </span>
-            <span class="flex items-center gap-1.5 text-slate-300">
-              <span id="ist-pulse-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="ist-clock-text">IST</span>
-            </span>
+            <span class="text-cyan-400 font-semibold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Now</span></span>
+            <span class="flex items-center gap-1.5 text-slate-300"><span id="ist-pulse-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="ist-clock-text">IST</span></span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            ${(cfg.items || []).map(it => `
-              <div class="px-2.5 py-2 rounded-xl bg-white/5 border border-white/5 text-xs">
-                <div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mb-0.5">
-                  <i data-lucide="${esc(it.icon || 'sparkles')}" class="w-3 h-3 text-cyan-400"></i>
-                  <span>${esc(it.label)}</span>
-                </div>
-                <div class="text-slate-200 font-medium leading-snug">${esc(it.text)}</div>
-              </div>`).join("")}
+            ${(cfg.items || []).map(it => `<div class="px-2.5 py-2 rounded-xl bg-white/5 border border-white/5 text-xs"><div class="text-[10px] font-mono-code text-slate-400 flex items-center gap-1 mb-0.5"><i data-lucide="${esc(it.icon || 'sparkles')}" class="w-3 h-3 text-cyan-400"></i><span>${esc(it.label)}</span></div><div class="text-slate-200 font-medium leading-snug">${esc(it.text)}</div></div>`).join("")}
           </div>
         </div>`;
       updateClock();
       setInterval(updateClock, 30000);
     }
 
-    // --- FEATURE 3: COLLAB & INQUIRY DRAWER ---
-    function setupInquiryDrawer() {
-      const cfg = appConfig.inquiry;
-      const btn = document.getElementById("btn-inquiry");
-      if (!cfg?.enabled || !(cfg.showOnPages || []).includes(PAGE_KEY)) {
-        btn.classList.add("hidden");
-        return;
-      }
-      btn.classList.remove("hidden");
-      document.getElementById("inquiry-btn-label").textContent = cfg.buttonLabel || "Collab";
-      document.getElementById("inq-heading").textContent = cfg.heading || "Work With Me";
-      document.getElementById("inq-subtitle").textContent = cfg.subtitle || "";
-      document.getElementById("inq-topic").innerHTML = (cfg.topics || ["General Inquiry"]).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-      document.getElementById("btn-inq-wa").classList.toggle("hidden", !cfg.whatsapp);
-    }
-
-    function buildInquiryText() {
-      const topic = document.getElementById("inq-topic").value;
-      const name = document.getElementById("inq-name").value.trim() || "A visitor";
-      const brief = document.getElementById("inq-brief").value.trim() || "(No details provided)";
-      return {
-        subject: `[${topic}] Inquiry from ${name}`,
-        body: `Hi Ujas,\n\nTopic: ${topic}\nFrom: ${name}\nVia Hub Page: ${pageCfg.navTitle || PAGE_KEY}\n\nBrief:\n${brief}`
-      };
-    }
-
-    document.getElementById("btn-inq-email").addEventListener("click", () => {
-      const email = appConfig.inquiry?.email || "";
-      const { subject, body } = buildInquiryText();
-      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-    document.getElementById("btn-inq-linkedin").addEventListener("click", async () => {
-      const { body } = buildInquiryText();
-      await safeCopy(body, "Brief copied! Paste it on LinkedIn.");
-      window.open(appConfig.inquiry?.linkedin || "https://www.linkedin.com/in/ujasdubal", "_blank", "noopener");
-    });
-    document.getElementById("btn-inq-wa").addEventListener("click", () => {
-      const num = (appConfig.inquiry?.whatsapp || "").replace(/[^\d]/g, "");
-      const { body } = buildInquiryText();
-      if (num) window.open(`https://wa.me/${num}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
-    });
-
-    // --- FEATURE 2: GLOBAL SPOTLIGHT COMMAND PALETTE (Ctrl+K) ---
-    function getSpotlightIndex() {
-      const idx = [];
-      // 1. All 8 Hubs
-      Object.entries(appConfig.pages || {}).forEach(([k, p]) => {
-        idx.push({
-          group: "Hub Pages",
-          title: p.navTitle || p.heading,
-          subtitle: p.shortDesc || p.subHeading || "",
-          url: k === "home" ? BASE_PATH : `${BASE_PATH}${p.slug}/`,
-          external: false,
-          badge: `/${p.slug || ""}`,
-          color: p.accent || "#06b6d4"
-        });
-      });
-      // 2. All Brand Clusters
-      (appConfig.clusters || []).forEach(c => {
-        (c.accounts || []).forEach(a => {
-          idx.push({
-            group: "Accounts",
-            title: `${c.title} — ${a.label}`,
-            subtitle: `${c.handle} • ${c.subtitle || ""}`,
-            url: a.url,
-            external: true,
-            badge: a.platform.toUpperCase(),
-            color: brandColor(a.platform, c.accent)
-          });
-        });
-      });
-      // 3. All Standalone Links
-      (appConfig.links || []).forEach(l => {
-        idx.push({
-          group: "Accounts",
-          title: l.title,
-          subtitle: l.subtitle || "",
-          url: l.url,
-          external: true,
-          badge: (l.platform || l.category || "LINK").toUpperCase(),
-          color: brandColor(l.platform, l.accent)
-        });
-      });
-      // 4. All /go/ Shortlinks
-      (appConfig.redirects || []).forEach(r => {
-        idx.push({
-          group: "Short Links",
-          title: r.title || `/go/${r.slug}`,
-          subtitle: `${BASE_PATH}go/${r.slug}/ → ${r.url}`,
-          url: `${BASE_PATH}go/${r.slug}/`,
-          external: false,
-          badge: `/go/${r.slug}`,
-          color: "#10b981"
-        });
-      });
-      // 5. All Live Feed Items Across Every Hub
-      Object.entries(allSiteFeeds || {}).forEach(([pKey, list]) => {
-        (list || []).forEach(f => {
-          idx.push({
-            group: "Live Posts & Deals",
-            title: f.title,
-            subtitle: `${f.source} • ${f.offerTag || f.mediaType || pKey}`,
-            url: f.link,
-            external: true,
-            badge: f.offerTag || f.mediaType || "LIVE",
-            color: f.accent || "#f97316"
-          });
-        });
-      });
-      return idx;
-    }
-
-    function renderSpotlightResults(query = "") {
-      const q = query.trim().toLowerCase();
-      const all = getSpotlightIndex();
-      const matches = (q
-        ? all.filter(i => i.title.toLowerCase().includes(q) || i.subtitle.toLowerCase().includes(q) || i.badge.toLowerCase().includes(q) || i.group.toLowerCase().includes(q))
-        : all.slice(0, 12)
-      ).slice(0, 18);
-
-      const box = document.getElementById("spotlight-results");
-      if (!matches.length) {
-        box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No hubs, accounts, or live posts match "${esc(query)}".</div>`;
-        return;
-      }
-
-      box.innerHTML = matches.map(m => `
-        <a href="${esc(m.url)}" ${m.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="trackable-link flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition group">
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-white group-hover:text-cyan-300 truncate">${esc(m.title)}</div>
-            <div class="text-[11px] text-slate-400 truncate mt-0.5">${esc(m.group)} • ${esc(m.subtitle)}</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono-code shrink-0 border border-white/10" style="color:${esc(m.color)};background:${esc(m.color)}18">${esc(m.badge)}</span>
-        </a>`).join("");
-    }
-
-    function openSpotlight() {
-      document.getElementById("spotlight-modal").classList.remove("hidden");
-      const inp = document.getElementById("spotlight-input");
-      inp.value = "";
-      renderSpotlightResults("");
-      setTimeout(() => inp.focus(), 40);
-    }
-
-    document.getElementById("btn-spotlight").addEventListener("click", openSpotlight);
-    document.getElementById("spotlight-input").addEventListener("input", (e) => renderSpotlightResults(e.target.value));
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSpotlight(); }
-      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
-    });
-
-    // --- BOOKMARKS, PROFILE, CLUSTERS, FEEDS, SHARE STUDIO ---
-    function loadBookmarks() {
-      try { savedItems = JSON.parse(localStorage.getItem("ujas_hub_bookmarks_v1") || "[]"); } catch (e) { savedItems = []; }
-      document.getElementById("saved-count").textContent = savedItems.length;
-    }
-    const isBookmarked = (url) => savedItems.some(x => x.url === url);
-    function toggleBookmark(item) {
-      const idx = savedItems.findIndex(x => x.url === item.url);
-      if (idx >= 0) { savedItems.splice(idx, 1); showToast("Removed from saved"); }
-      else { savedItems.unshift(item); showToast("Saved to bookmarks!"); }
-      try { localStorage.setItem("ujas_hub_bookmarks_v1", JSON.stringify(savedItems)); } catch (e) {}
-      document.getElementById("saved-count").textContent = savedItems.length;
-      renderLiveFeedUI(); renderBentoGrid(); renderSavedModal();
-    }
-    function renderSavedModal() {
-      const list = document.getElementById("saved-items-list");
-      if (!savedItems.length) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tap the bookmark icon on any deal, video, or link to save it here.</p>`; return; }
-      list.innerHTML = savedItems.map((item, idx) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
-          <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 group">
-            <div class="text-xs font-semibold text-white group-hover:text-cyan-300 truncate">${esc(item.title)}</div>
-            <div class="text-[10px] font-mono-code text-slate-400 truncate mt-0.5">${esc(item.source || item.url)}</div>
-          </a>
-          <button data-remove-saved="${idx}" class="remove-saved-btn p-1.5 rounded-lg hover:bg-red-500/20 text-slate-400 hover:text-red-300 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-        </div>`).join("");
-      lucide.createIcons();
-    }
-
-    function buildUrl(rawUrl, item = {}) {
-      if (!rawUrl) return "#";
-      let u = rawUrl.trim();
-      if (!/^https?:\/\//i.test(u) && !u.startsWith("mailto:")) u = "https://" + u;
-      if (appConfig.utm?.enabled && !item.skipUtm && /^https?:\/\//i.test(u)) {
-        try {
-          const parsed = new URL(u);
-          if (!parsed.searchParams.has("utm_source")) parsed.searchParams.set("utm_source", appConfig.utm.source || "biohub");
-          if (!parsed.searchParams.has("utm_medium")) parsed.searchParams.set("utm_medium", PAGE_KEY);
-          if (!parsed.searchParams.has("utm_campaign") && item.id) parsed.searchParams.set("utm_campaign", item.id);
-          return parsed.toString();
-        } catch (e) {}
-      }
-      return u;
-    }
-
-    const getPageLinks = () => (appConfig.links || []).filter(l => l && l.title && l.url && (pageCfg.includeCategories || ["personal"]).includes(l.category));
-    const getPageClusters = () => (appConfig.clusters || []).filter(c => c && c.title && (pageCfg.includeCategories || ["personal"]).includes(c.category));
-
-    function renderHeaderLeft() {
-      document.getElementById("header-left").innerHTML = IS_HOME
-        ? `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="font-mono-code text-slate-300">Official Hub</span>`
-        : `<a href="${BASE_PATH}" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-black text-slate-100 font-medium flex items-center gap-1.5 transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Main</span></a>`;
-    }
-
+    // --- PROFILE WITH VOICE INTRO BUBBLE ---
     function resolveAvatar(src) {
       if (src.directUrl?.trim()) return src.directUrl.trim();
       const p = (src.platform || "").toLowerCase(), h = (src.handle || "").replace(/^@/, "");
@@ -701,21 +503,22 @@
       const src = activeAvatarPool[currentAvatarIndex];
       const imgUrl = IS_HOME ? (src ? resolveAvatar(src) : fallback) : (pageCfg.ogImage || (src ? resolveAvatar(src) : fallback));
       const handles = pageCfg.handles?.length ? pageCfg.handles : [{ label: p.handle || "@ujasveil", platform: "instagram" }];
+      const heading = (activeLang === "gu" && pageCfg.gu?.heading) ? pageCfg.gu.heading : (pageCfg.heading || p.name);
+      const subHeading = (activeLang === "gu" && pageCfg.gu?.subHeading) ? pageCfg.gu.subHeading : (pageCfg.subHeading || p.bio || "");
+      const hasVoice = Boolean(pageCfg.voiceIntro && pageCfg.voiceIntro.trim());
 
       document.getElementById("profile-section").innerHTML = `
         <div class="relative inline-block mb-3 group">
-          <img id="profile-avatar-img" src="${esc(imgUrl)}" alt="${esc(pageCfg.heading || p.name)}" class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/60 shadow-xl mx-auto bg-slate-800" />
+          <img id="profile-avatar-img" src="${esc(imgUrl)}" alt="${esc(heading)}" class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/60 shadow-xl mx-auto bg-slate-800" />
           ${p.verified ? `<span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg"><i data-lucide="badge-check" class="w-4 h-4"></i></span>` : ""}
+          ${hasVoice ? `<button id="btn-voice-intro" type="button" title="Play 15s Voice Intro" class="absolute bottom-0 -left-1 bg-purple-600 hover:bg-purple-500 text-white p-1.5 rounded-full shadow-lg ring-2 ring-purple-400/60 animate-pulse transition"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>` : ""}
           ${IS_HOME && activeAvatarPool.length > 1 ? `<button id="btn-shuffle-avatar" type="button" title="Shuffle Photo" class="absolute -top-1 -right-1 bg-slate-900/90 hover:bg-cyan-500 hover:text-black text-cyan-300 border border-white/20 p-1.5 rounded-full shadow-lg transition"><i data-lucide="shuffle" class="w-3 h-3"></i></button>` : ""}
         </div>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">${esc(pageCfg.heading || p.name)}</h1>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">${esc(heading)}</h1>
         <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2">
-          ${handles.map(h => `
-            <button type="button" data-copy-handle="${esc(h.label)}" style="--brand-color:${brandColor(h.platform)}" class="copy-handle-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-mono-code text-slate-200 flex items-center gap-1.5 transition" title="Tap to copy handle">
-              <span style="color:${brandColor(h.platform)}">${brandSvg(h.platform, "w-3 h-3")}</span><span>${esc(h.label)}</span>
-            </button>`).join("")}
+          ${handles.map(h => `<button type="button" data-copy-handle="${esc(h.label)}" style="--brand-color:${brandColor(h.platform)}" class="copy-handle-btn px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-mono-code text-slate-200 flex items-center gap-1.5 transition"><span style="color:${brandColor(h.platform)}">${brandSvg(h.platform, "w-3 h-3")}</span><span>${esc(h.label)}</span></button>`).join("")}
         </div>
-        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2.5 leading-relaxed">${esc(pageCfg.subHeading || p.bio || "")}</p>
+        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2.5 leading-relaxed">${esc(subHeading)}</p>
         ${IS_HOME && pool.showSourceBadge && src ? `<div class="mt-2.5"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono-code text-slate-400"><i data-lucide="camera" class="w-3 h-3 text-cyan-400"></i><span>Photo: ${esc(src.label)}</span></span></div>` : ""}
       `;
 
@@ -727,129 +530,23 @@
         else if (img.src !== fallback) img.src = fallback;
       });
       document.getElementById("btn-shuffle-avatar")?.addEventListener("click", () => { currentAvatarIndex = (currentAvatarIndex + 1) % activeAvatarPool.length; renderProfile(); lucide.createIcons(); });
+      document.getElementById("btn-voice-intro")?.addEventListener("click", (e) => {
+        const btn = e.currentTarget;
+        if (!voiceAudio) {
+          voiceAudio = new Audio(`${BASE_PATH}${pageCfg.voiceIntro.replace(/^\//, "")}`);
+          voiceAudio.addEventListener("ended", () => btn.classList.add("animate-pulse"));
+        }
+        if (voiceAudio.paused) {
+          voiceAudio.play().then(() => { btn.classList.remove("animate-pulse"); showToast("Playing voice intro..."); }).catch(() => showToast("Add your MP3 file to assets/audio/"));
+        } else {
+          voiceAudio.pause();
+          btn.classList.add("animate-pulse");
+        }
+      });
       document.getElementById("btn-vcard-footer").classList.toggle("hidden", !p.vcard?.enabled);
     }
 
-    function renderSocials() {
-      const sec = document.getElementById("socials-section");
-      if (!IS_HOME || !(appConfig.socials || []).length) { sec.classList.add("hidden"); return; }
-      sec.classList.remove("hidden");
-      sec.innerHTML = appConfig.socials.map((s, i) => `
-        <a href="${esc(buildUrl(s.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer me" data-track-id="top-${esc(s.platform || i)}" style="--brand-color:${brandColor(s.platform)}" class="trackable-link brand-icon-box px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5">
-          ${brandSvg(s.platform, "w-3.5 h-3.5")}<span>${esc(s.label)}</span>
-        </a>`).join("");
-    }
-
-    function renderCarousel() {
-      const cfg = appConfig.featuredCarousel;
-      const sec = document.getElementById("carousel-section");
-      const items = (cfg?.items || []).filter(i => i && i.title);
-      if (!pageCfg.showCarousel || !cfg?.enabled || !items.length) { sec.classList.add("hidden"); return; }
-      sec.classList.remove("hidden");
-      const item = items[carouselIndex % items.length];
-      const accent = item.accent || "#06b6d4";
-
-      sec.innerHTML = `
-        <div class="bento-card rounded-2xl p-4 sm:p-5" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(accent)}25;color:${esc(accent)}">${esc(item.badge || "FEATURED")}</span>
-              <span class="text-[11px] font-mono-code text-slate-400">${esc(item.platform || "")}</span>
-            </div>
-            <div class="flex items-center gap-1">
-              <button id="c-prev" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <button id="c-next" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <h2 class="font-display font-bold text-lg text-white">${esc(item.title)}</h2>
-          <p class="text-xs text-slate-300 mt-1 mb-3.5">${esc(item.subtitle || "")}</p>
-          <div class="flex items-center justify-between">
-            <div class="flex gap-1.5">${items.map((_, idx) => `<button data-sidx="${idx}" class="c-dot h-1.5 rounded-full transition-all ${idx === carouselIndex ? "w-6 bg-cyan-400" : "w-1.5 bg-white/25"}"></button>`).join("")}</div>
-            <a href="${esc(buildUrl(item.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="${esc(item.id)}" class="trackable-link px-3.5 py-1.5 rounded-xl text-xs font-semibold text-black flex items-center gap-1" style="background:${esc(accent)}">
-              <span>${esc(item.cta || "Open")}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </div>`;
-
-      document.getElementById("c-prev")?.addEventListener("click", () => { carouselIndex = (carouselIndex - 1 + items.length) % items.length; renderCarousel(); });
-      document.getElementById("c-next")?.addEventListener("click", () => { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); });
-      sec.querySelectorAll(".c-dot").forEach(d => d.addEventListener("click", () => { carouselIndex = Number(d.dataset.sidx); renderCarousel(); }));
-      lucide.createIcons();
-      clearInterval(carouselTimer);
-      carouselTimer = setInterval(() => { if (!carouselPaused) { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); } }, cfg.autoPlayMs || 6500);
-    }
-
-    function renderHubDirectory() {
-      const sec = document.getElementById("hub-directory-section");
-      const subPages = Object.entries(appConfig.pages || {}).filter(([k, v]) => k !== "home" && v.slug);
-      if (!pageCfg.showHubDirectory || !subPages.length) { sec.classList.add("hidden"); return; }
-      sec.classList.remove("hidden");
-      sec.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">Explore Dedicated Niche Hubs</h2>
-          <span class="text-[11px] font-mono-code text-cyan-400">${subPages.length} Hubs</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          ${subPages.map(([k, p]) => {
-            const accent = p.accent || "#06b6d4";
-            return `
-              <a href="${BASE_PATH}${esc(p.slug)}/" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;" class="bento-card rounded-2xl p-4 flex items-center gap-3.5 group">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15 shrink-0" style="background:${esc(accent)}22;color:${esc(accent)}"><i data-lucide="${esc(p.icon || 'layers')}" class="w-5 h-5"></i></div>
-                <div class="min-w-0 flex-1">
-                  <div class="font-display font-bold text-sm text-white group-hover:text-cyan-300 flex items-center justify-between"><span class="truncate">${esc(p.navTitle)}</span><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i></div>
-                  <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(p.shortDesc || "")}</p>
-                </div>
-              </a>`;
-          }).join("")}
-        </div>`;
-    }
-
-    function renderClusters() {
-      const clusters = getPageClusters();
-      const sec = document.getElementById("clusters-section");
-      if (!clusters.length) { sec.classList.add("hidden"); return; }
-      sec.classList.remove("hidden");
-      sec.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">Multi-Platform Identities</h2>
-          <span class="text-[11px] font-mono-code text-cyan-400">1 Handle • All Platforms</span>
-        </div>
-        <div class="space-y-3">
-          ${clusters.map(c => `
-            <div class="cluster-card bento-card rounded-2xl p-4 sm:p-5" style="--card-accent:${esc(c.accent)};--card-glow:${esc(c.accent)}33;">
-              <div class="mb-3">
-                <div class="flex items-center gap-2">
-                  <h3 class="font-display font-bold text-base sm:text-lg text-white">${esc(c.title)}</h3>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(c.accent)}25;color:${esc(c.accent)}">${esc(c.badge || "BRAND")}</span>
-                </div>
-                <div class="text-xs font-mono-code text-cyan-400 mt-0.5">${esc(c.handle)}</div>
-                <p class="text-xs text-slate-300/90 mt-1">${esc(c.subtitle || "")}</p>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-${Math.min(4, (c.accounts || []).length)} gap-2 pt-3 border-t border-white/10">
-                ${(c.accounts || []).map(acc => {
-                  const col = brandColor(acc.platform, c.accent);
-                  const clicks = statsData.clicks[acc.id] || 0;
-                  return `
-                    <a href="${esc(buildUrl(acc.url, { id: acc.id, skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="${esc(acc.id)}" data-hover-color="${esc(col)}" style="--brand-color:${esc(col)}" class="trackable-link dock-btn brand-icon-box rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-medium hover:scale-[1.02]">
-                      <span class="flex items-center gap-2 truncate">${brandSvg(acc.platform, "w-4 h-4 shrink-0")}<span class="truncate">${esc(acc.label)}</span></span>
-                      <span class="text-[10px] font-mono-code opacity-75 shrink-0">🔥${clicks}</span>
-                    </a>`;
-                }).join("")}
-              </div>
-            </div>`).join("")}
-        </div>`;
-
-      sec.querySelectorAll(".dock-btn").forEach(btn => {
-        btn.addEventListener("mouseenter", () => {
-          const card = btn.closest(".cluster-card");
-          if (card && btn.dataset.hoverColor) {
-            card.style.setProperty("--card-accent", btn.dataset.hoverColor);
-            card.style.setProperty("--card-glow", `${btn.dataset.hoverColor}44`);
-          }
-        });
-      });
-    }
-
+    // --- LIVE FEED WITH SMART DEAL FILTERS + 1-TAP WHATSAPP FORWARD ---
     async function loadLiveFeeds() {
       const sec = document.getElementById("live-feed-section");
       try {
@@ -860,63 +557,89 @@
         allFeedPosts = allSiteFeeds[PAGE_KEY] || [];
         feedVisibleCount = 6;
         renderLiveFeedUI();
-      } catch (e) {
-        sec.classList.add("hidden");
-      }
+      } catch (e) { sec.classList.add("hidden"); }
     }
 
     function renderLiveFeedUI() {
       const sec = document.getElementById("live-feed-section");
       if (!allFeedPosts.length) { sec.classList.add("hidden"); return; }
-      const sources = ["all", ...new Set(allFeedPosts.map(p => p.source))];
-      const filtered = activeFeedSource === "all" ? allFeedPosts : allFeedPosts.filter(p => p.source === activeFeedSource);
-      const visible = filtered.slice(0, feedVisibleCount);
       const isDeals = PAGE_KEY === "deals";
+      const sources = ["all", ...new Set(allFeedPosts.map(p => p.source))];
+
+      let filtered = activeFeedSource === "all" ? allFeedPosts : allFeedPosts.filter(p => p.source === activeFeedSource);
+      if (isDeals) {
+        if (activeDealFilter === "under500") filtered = filtered.filter(p => p.priceNum !== null && p.priceNum <= 500);
+        else if (activeDealFilter === "under1000") filtered = filtered.filter(p => p.priceNum !== null && p.priceNum <= 1000);
+        else if (activeDealFilter === "off50") filtered = filtered.filter(p => p.discountPct !== null && p.discountPct >= 50);
+      }
+
+      const visible = filtered.slice(0, feedVisibleCount);
+      const feedHeading = (activeLang === "gu" && pageCfg.gu?.feedTitle)
+        ? pageCfg.gu.feedTitle
+        : (isDeals ? "Live Telegram & Tumblr Deals" : "Latest Videos, Shorts & Posts");
 
       sec.classList.remove("hidden");
       sec.innerHTML = `
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">${isDeals ? "Live Telegram & Tumblr Deals" : "Latest Videos, Shorts & Posts"}</h2></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">${esc(feedHeading)}</h2></div>
             <span class="text-[11px] font-mono-code text-slate-400">${filtered.length} live</span>
           </div>
+
+          ${isDeals ? `
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${[
+                { id: "all", label: "All Deals" },
+                { id: "under500", label: "Under ₹500" },
+                { id: "under1000", label: "Under ₹1,000" },
+                { id: "off50", label: "50%+ Off 🔥" }
+              ].map(f => `<button data-deal-filter="${f.id}" class="deal-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code whitespace-nowrap transition ${activeDealFilter === f.id ? "bg-amber-400 text-black font-semibold" : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"}">${f.label}</button>`).join("")}
+            </div>` : ""}
+
           ${sources.length > 2 ? `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">${sources.map(s => `<button data-feed-src="${esc(s)}" class="feed-src-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code whitespace-nowrap transition ${activeFeedSource === s ? "bg-cyan-500 text-black font-semibold" : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"}">${esc(s === "all" ? "All Feeds" : s)}</button>`).join("")}</div>` : ""}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            ${visible.map((p, idx) => {
-              const saved = isBookmarked(p.link);
-              const dateLabel = p.ts ? new Date(p.ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Latest";
-              const isNew = p.ts && (Date.now() - p.ts) < 172800000;
-              const col = brandColor(p.platform, p.accent);
-              return `
-                <div class="bento-card rounded-2xl flex flex-col justify-between overflow-hidden group" style="--card-accent:${esc(col)};--card-glow:${esc(col)}33;">
-                  <a href="${esc(p.link)}" target="_blank" rel="${isDeals ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" data-track-id="feed-${PAGE_KEY}-${idx}" class="trackable-link block flex-1">
-                    ${p.image ? `
-                      <div class="relative aspect-video w-full bg-slate-900 overflow-hidden border-b border-white/10">
-                        <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                        <div class="absolute top-2 left-2 flex flex-wrap gap-1.5">
-                          ${p.mediaType ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-black/80 text-white border border-white/20">${esc(p.mediaType)}</span>` : ""}
-                          ${isNew ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-emerald-500 text-black">NEW</span>` : ""}
-                          ${p.offerTag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-amber-400 text-black">${esc(p.offerTag)}</span>` : ""}
+
+          ${visible.length === 0 ? `<div class="bento-card rounded-2xl p-6 text-center text-xs text-slate-400">No deals match this filter right now — tap "All Deals" to view everything.</div>` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${visible.map((p, idx) => {
+                const saved = isBookmarked(p.link);
+                const dateLabel = p.ts ? new Date(p.ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Latest";
+                const isNew = p.ts && (Date.now() - p.ts) < 172800000;
+                const col = brandColor(p.platform, p.accent);
+                const waForward = `https://wa.me/?text=${encodeURIComponent(`🔥 ${p.title}\n${p.offerTag ? `Offer: ${p.offerTag}\n` : ""}${p.link}\n\nMore live deals: ${getCanonicalPageUrl()}`)}`;
+                return `
+                  <div class="bento-card rounded-2xl flex flex-col justify-between overflow-hidden group" style="--card-accent:${esc(col)};--card-glow:${esc(col)}33;">
+                    <a href="${esc(p.link)}" target="_blank" rel="${isDeals ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" data-track-id="feed-${PAGE_KEY}-${idx}" class="trackable-link block flex-1">
+                      ${p.image ? `
+                        <div class="relative aspect-video w-full bg-slate-900 overflow-hidden border-b border-white/10">
+                          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                          <div class="absolute top-2 left-2 flex flex-wrap gap-1.5">
+                            ${p.mediaType ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-black/80 text-white border border-white/20">${esc(p.mediaType)}</span>` : ""}
+                            ${isNew ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-emerald-500 text-black">NEW</span>` : ""}
+                            ${p.offerTag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-bold bg-amber-400 text-black">${esc(p.offerTag)}</span>` : ""}
+                          </div>
+                        </div>` : ""}
+                      <div class="p-3.5">
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono-code text-slate-400 mb-1.5">
+                          <span class="flex items-center gap-1.5" style="color:${esc(col)}">${brandSvg(p.platform, "w-3 h-3")}<span>${esc(p.source)}</span></span>
+                          <span>${esc(dateLabel)}</span>
                         </div>
-                      </div>` : ""}
-                    <div class="p-3.5">
-                      <div class="flex items-center justify-between gap-2 text-[10px] font-mono-code text-slate-400 mb-1.5">
-                        <span class="flex items-center gap-1.5" style="color:${esc(col)}">${brandSvg(p.platform, "w-3 h-3")}<span>${esc(p.source)}</span></span>
-                        <span>${esc(dateLabel)}</span>
+                        <h3 class="font-display font-bold text-sm text-white group-hover:text-cyan-300 transition line-clamp-2">${esc(p.title)}</h3>
+                        ${p.excerpt ? `<p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">${esc(p.excerpt)}</p>` : ""}
                       </div>
-                      <h3 class="font-display font-bold text-sm text-white group-hover:text-cyan-300 transition line-clamp-2">${esc(p.title)}</h3>
-                      ${p.excerpt ? `<p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">${esc(p.excerpt)}</p>` : ""}
-                    </div>
-                  </a>
-                  <div class="px-3.5 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
-                    <a href="${esc(p.link)}" target="_blank" rel="${isDeals ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" class="trackable-link text-cyan-400 hover:underline font-medium flex items-center gap-1">
-                      <span>${isDeals ? "Grab Deal" : (p.mediaType === "VIDEO" || p.mediaType === "YT SHORT" ? "Watch Now" : "Open Post")}</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
                     </a>
-                    <button type="button" data-bm-url="${esc(p.link)}" data-bm-title="${esc(p.title)}" data-bm-source="${esc(p.source)}" class="bookmark-btn p-1 rounded-lg hover:bg-white/10 transition ${saved ? 'text-pink-400' : 'text-slate-400 hover:text-white'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i></button>
-                  </div>
-                </div>`;
-            }).join("")}
-          </div>
+                    <div class="px-3.5 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                      <a href="${esc(p.link)}" target="_blank" rel="${isDeals ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" class="trackable-link text-cyan-400 hover:underline font-medium flex items-center gap-1">
+                        <span>${isDeals ? "Grab Deal" : (p.mediaType === "VIDEO" || p.mediaType === "YT SHORT" ? "Watch" : "Open")}</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </a>
+                      <div class="flex items-center gap-1.5">
+                        ${isDeals ? `<a href="${esc(waForward)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 flex items-center gap-1 transition" title="Forward deal on WhatsApp"><i data-lucide="share-2" class="w-3 h-3"></i><span>WA</span></a>` : ""}
+                        <button type="button" data-bm-url="${esc(p.link)}" data-bm-title="${esc(p.title)}" data-bm-source="${esc(p.source)}" class="bookmark-btn p-1 rounded-lg hover:bg-white/10 transition ${saved ? 'text-pink-400' : 'text-slate-400 hover:text-white'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? 'fill-current' : ''}"></i></button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>`}
+
           ${filtered.length > feedVisibleCount ? `<div class="text-center pt-1"><button id="btn-load-more-feed" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white transition">Load More (${filtered.length - feedVisibleCount} more)</button></div>` : ""}
         </div>`;
 
@@ -924,53 +647,97 @@
       lucide.createIcons();
     }
 
+    // --- REST OF UI RENDERERS (Socials, Carousel, Hub Directory, Clusters, Bento, Spotlight, Inquiry, Share Studio) ---
+    function loadBookmarks() { try { savedItems = JSON.parse(localStorage.getItem("ujas_hub_bookmarks_v1") || "[]"); } catch (e) { savedItems = []; } document.getElementById("saved-count").textContent = savedItems.length; }
+    const isBookmarked = (url) => savedItems.some(x => x.url === url);
+    function toggleBookmark(item) {
+      const idx = savedItems.findIndex(x => x.url === item.url);
+      if (idx >= 0) { savedItems.splice(idx, 1); showToast("Removed from saved"); }
+      else { savedItems.unshift(item); showToast("Saved to bookmarks!"); }
+      try { localStorage.setItem("ujas_hub_bookmarks_v1", JSON.stringify(savedItems)); } catch (e) {}
+      document.getElementById("saved-count").textContent = savedItems.length;
+      renderLiveFeedUI(); renderBentoGrid(); renderSavedModal();
+    }
+    function renderSavedModal() {
+      const list = document.getElementById("saved-items-list");
+      if (!savedItems.length) { list.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tap the bookmark icon on any deal, video, or link to save it here.</p>`; return; }
+      list.innerHTML = savedItems.map((item, idx) => `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="min-w-0 flex-1 group"><div class="text-xs font-semibold text-white group-hover:text-cyan-300 truncate">${esc(item.title)}</div><div class="text-[10px] font-mono-code text-slate-400 truncate mt-0.5">${esc(item.source || item.url)}</div></a><button data-remove-saved="${idx}" class="remove-saved-btn p-1.5 rounded-lg hover:bg-red-500/20 text-slate-400 hover:text-red-300 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`).join("");
+      lucide.createIcons();
+    }
+    function buildUrl(rawUrl, item = {}) {
+      if (!rawUrl) return "#";
+      let u = rawUrl.trim();
+      if (!/^https?:\/\//i.test(u) && !u.startsWith("mailto:")) u = "https://" + u;
+      if (appConfig.utm?.enabled && !item.skipUtm && /^https?:\/\//i.test(u)) {
+        try {
+          const parsed = new URL(u);
+          if (!parsed.searchParams.has("utm_source")) parsed.searchParams.set("utm_source", appConfig.utm.source || "biohub");
+          if (!parsed.searchParams.has("utm_medium")) parsed.searchParams.set("utm_medium", PAGE_KEY);
+          if (!parsed.searchParams.has("utm_campaign") && item.id) parsed.searchParams.set("utm_campaign", item.id);
+          return parsed.toString();
+        } catch (e) {}
+      }
+      return u;
+    }
+    const getPageLinks = () => (appConfig.links || []).filter(l => l && l.title && l.url && (pageCfg.includeCategories || ["personal"]).includes(l.category));
+    const getPageClusters = () => (appConfig.clusters || []).filter(c => c && c.title && (pageCfg.includeCategories || ["personal"]).includes(c.category));
+
+    function renderHeaderLeft() {
+      document.getElementById("header-left").innerHTML = IS_HOME
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="font-mono-code text-slate-300">Official Hub</span>`
+        : `<a href="${BASE_PATH}" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-black text-slate-100 font-medium flex items-center gap-1.5 transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Main</span></a>`;
+    }
+    function renderSocials() {
+      const sec = document.getElementById("socials-section");
+      if (!IS_HOME || !(appConfig.socials || []).length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      sec.innerHTML = appConfig.socials.map((s, i) => `<a href="${esc(buildUrl(s.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer me" data-track-id="top-${esc(s.platform || i)}" style="--brand-color:${brandColor(s.platform)}" class="trackable-link brand-icon-box px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5">${brandSvg(s.platform, "w-3.5 h-3.5")}<span>${esc(s.label)}</span></a>`).join("");
+    }
+    function renderCarousel() {
+      const cfg = appConfig.featuredCarousel, sec = document.getElementById("carousel-section"), items = (cfg?.items || []).filter(i => i && i.title);
+      if (!pageCfg.showCarousel || !cfg?.enabled || !items.length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      const item = items[carouselIndex % items.length], accent = item.accent || "#06b6d4";
+      sec.innerHTML = `<div class="bento-card rounded-2xl p-4 sm:p-5" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;"><div class="flex items-center justify-between gap-2 mb-2.5"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(accent)}25;color:${esc(accent)}">${esc(item.badge || "FEATURED")}</span><span class="text-[11px] font-mono-code text-slate-400">${esc(item.platform || "")}</span></div><div class="flex items-center gap-1"><button id="c-prev" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><button id="c-next" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div></div><h2 class="font-display font-bold text-lg text-white">${esc(item.title)}</h2><p class="text-xs text-slate-300 mt-1 mb-3.5">${esc(item.subtitle || "")}</p><div class="flex items-center justify-between"><div class="flex gap-1.5">${items.map((_, idx) => `<button data-sidx="${idx}" class="c-dot h-1.5 rounded-full transition-all ${idx === carouselIndex ? "w-6 bg-cyan-400" : "w-1.5 bg-white/25"}"></button>`).join("")}</div><a href="${esc(buildUrl(item.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="${esc(item.id)}" class="trackable-link px-3.5 py-1.5 rounded-xl text-xs font-semibold text-black flex items-center gap-1" style="background:${esc(accent)}"><span>${esc(item.cta || "Open")}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a></div></div>`;
+      document.getElementById("c-prev")?.addEventListener("click", () => { carouselIndex = (carouselIndex - 1 + items.length) % items.length; renderCarousel(); });
+      document.getElementById("c-next")?.addEventListener("click", () => { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); });
+      sec.querySelectorAll(".c-dot").forEach(d => d.addEventListener("click", () => { carouselIndex = Number(d.dataset.sidx); renderCarousel(); }));
+      lucide.createIcons();
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); }, cfg.autoPlayMs || 6500);
+    }
+    function renderHubDirectory() {
+      const sec = document.getElementById("hub-directory-section");
+      const subPages = Object.entries(appConfig.pages || {}).filter(([k, v]) => k !== "home" && v.slug);
+      if (!pageCfg.showHubDirectory || !subPages.length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      sec.innerHTML = `<div class="flex items-center justify-between mb-3"><h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">Explore Dedicated Niche Hubs</h2><a href="${BASE_PATH}mediakit/" class="text-[11px] font-mono-code text-cyan-400 hover:underline">Creator Media Kit →</a></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${subPages.map(([k, p]) => { const accent = p.accent || "#06b6d4"; return `<a href="${BASE_PATH}${esc(p.slug)}/" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;" class="bento-card rounded-2xl p-4 flex items-center gap-3.5 group"><div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15 shrink-0" style="background:${esc(accent)}22;color:${esc(accent)}"><i data-lucide="${esc(p.icon || 'layers')}" class="w-5 h-5"></i></div><div class="min-w-0 flex-1"><div class="font-display font-bold text-sm text-white group-hover:text-cyan-300 flex items-center justify-between"><span class="truncate">${esc(p.navTitle)}</span><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i></div><p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(p.shortDesc || "")}</p></div></a>`; }).join("")}</div>`;
+    }
+    function renderClusters() {
+      const clusters = getPageClusters(), sec = document.getElementById("clusters-section");
+      if (!clusters.length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      sec.innerHTML = `<div class="flex items-center justify-between mb-3"><h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">${esc((activeLang === "gu" && pageCfg.gu?.accountsTitle) ? pageCfg.gu.accountsTitle : "Multi-Platform Identities")}</h2><span class="text-[11px] font-mono-code text-cyan-400">1 Handle • All Platforms</span></div><div class="space-y-3">${clusters.map(c => `<div class="cluster-card bento-card rounded-2xl p-4 sm:p-5" style="--card-accent:${esc(c.accent)};--card-glow:${esc(c.accent)}33;"><div class="mb-3"><div class="flex items-center gap-2"><h3 class="font-display font-bold text-base sm:text-lg text-white">${esc(c.title)}</h3><span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(c.accent)}25;color:${esc(c.accent)}">${esc(c.badge || "BRAND")}</span></div><div class="text-xs font-mono-code text-cyan-400 mt-0.5">${esc(c.handle)}</div><p class="text-xs text-slate-300/90 mt-1">${esc(c.subtitle || "")}</p></div><div class="grid grid-cols-2 sm:grid-cols-${Math.min(4, (c.accounts || []).length)} gap-2 pt-3 border-t border-white/10">${(c.accounts || []).map(acc => { const col = brandColor(acc.platform, c.accent), clicks = statsData.clicks[acc.id] || 0; return `<a href="${esc(buildUrl(acc.url, { id: acc.id, skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="${esc(acc.id)}" data-hover-color="${esc(col)}" style="--brand-color:${esc(col)}" class="trackable-link dock-btn brand-icon-box rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs font-medium hover:scale-[1.02]"><span class="flex items-center gap-2 truncate">${brandSvg(acc.platform, "w-4 h-4 shrink-0")}<span class="truncate">${esc(acc.label)}</span></span><span class="text-[10px] font-mono-code opacity-75 shrink-0">🔥${clicks}</span></a>`; }).join("")}</div></div>`).join("")}</div>`;
+      sec.querySelectorAll(".dock-btn").forEach(btn => btn.addEventListener("mouseenter", () => { const card = btn.closest(".cluster-card"); if (card && btn.dataset.hoverColor) { card.style.setProperty("--card-accent", btn.dataset.hoverColor); card.style.setProperty("--card-glow", `${btn.dataset.hoverColor}44`); } }));
+    }
     function renderPlatformChips() {
-      const links = getPageLinks();
-      const platforms = [...new Set(links.map(l => (l.platform || "").toLowerCase()).filter(Boolean))];
-      const w = document.getElementById("platform-chips-wrapper");
+      const links = getPageLinks(), platforms = [...new Set(links.map(l => (l.platform || "").toLowerCase()).filter(Boolean))], w = document.getElementById("platform-chips-wrapper");
       if (platforms.length <= 1) { activePlatform = "all"; w.classList.add("hidden"); return; }
       w.classList.remove("hidden");
       w.innerHTML = ["all", ...platforms].map(p => `<button data-pid="${esc(p)}" class="plat-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code whitespace-nowrap transition ${activePlatform === p ? "bg-cyan-500 text-black font-semibold" : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"}">${esc(p === "all" ? "All Platforms" : p.charAt(0).toUpperCase() + p.slice(1))}</button>`).join("");
     }
-
     function renderBentoGrid() {
       const all = getPageLinks();
       document.getElementById("links-controls").classList.toggle("hidden", all.length === 0);
-      document.getElementById("links-section-heading").textContent = IS_HOME ? "Direct Accounts" : "More Accounts";
-      const filtered = all.filter(item => {
-        const matchP = activePlatform === "all" || (item.platform || "").toLowerCase() === activePlatform;
-        const q = searchQuery;
-        const matchQ = !q || (item.title || "").toLowerCase().includes(q) || (item.subtitle || "").toLowerCase().includes(q) || (item.badge || "").toLowerCase().includes(q);
-        return matchP && matchQ;
-      });
+      document.getElementById("links-section-heading").textContent = (activeLang === "gu" && pageCfg.gu?.accountsTitle) ? pageCfg.gu.accountsTitle : (IS_HOME ? "Direct Accounts" : "More Accounts");
+      const filtered = all.filter(item => (activePlatform === "all" || (item.platform || "").toLowerCase() === activePlatform) && (!searchQuery || (item.title || "").toLowerCase().includes(searchQuery) || (item.subtitle || "").toLowerCase().includes(searchQuery)));
       document.getElementById("links-count-badge").textContent = `${filtered.length} link${filtered.length === 1 ? "" : "s"}`;
-
       document.getElementById("bento-grid").innerHTML = filtered.map(item => {
-        const col = brandColor(item.platform, item.accent);
-        const clicks = statsData.clicks[item.id] || 0;
-        const href = buildUrl(item.url, item);
-        const saved = isBookmarked(href);
-        return `
-          <div style="--card-accent:${esc(col)};--card-glow:${esc(col)}33;" class="bento-card rounded-2xl p-4 flex flex-col justify-between group ${item.size === "large" ? "sm:col-span-2" : "col-span-1"}">
-            <a href="${esc(href)}" target="_blank" rel="${item.category === "affiliate" ? "noopener noreferrer sponsored" : "noopener noreferrer"}" data-track-id="${esc(item.id)}" class="trackable-link block flex-1">
-              <div class="flex items-start justify-between gap-2 mb-2.5">
-                <div style="--brand-color:${esc(col)}" class="brand-icon-box w-9 h-9 rounded-xl shrink-0">${brandSvg(item.platform, "w-4 h-4")}</div>
-                <div class="flex flex-wrap items-center justify-end gap-1.5">
-                  ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(col)}25;color:${esc(col)}">${esc(item.badge)}</span>` : ""}
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code bg-white/5 text-slate-400 border border-white/10">🔥 ${clicks}</span>
-                </div>
-              </div>
-              <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition flex items-center gap-1.5"><span>${esc(item.title)}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 shrink-0"></i></h3>
-              <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">${esc(item.subtitle || "")}</p>
-            </a>
-            <div class="mt-3 pt-2 border-t border-white/5 flex justify-end">
-              <button type="button" data-bm-url="${esc(href)}" data-bm-title="${esc(item.title)}" data-bm-source="${esc(item.badge || pageCfg.navTitle)}" class="bookmark-btn text-[11px] flex items-center gap-1 transition ${saved ? 'text-pink-400' : 'text-slate-500 hover:text-slate-200'}"><i data-lucide="bookmark" class="w-3 h-3 ${saved ? 'fill-current' : ''}"></i><span>${saved ? 'Saved' : 'Save'}</span></button>
-            </div>
-          </div>`;
+        const col = brandColor(item.platform, item.accent), clicks = statsData.clicks[item.id] || 0, href = buildUrl(item.url, item), saved = isBookmarked(href);
+        return `<div style="--card-accent:${esc(col)};--card-glow:${esc(col)}33;" class="bento-card rounded-2xl p-4 flex flex-col justify-between group ${item.size === "large" ? "sm:col-span-2" : "col-span-1"}"><a href="${esc(href)}" target="_blank" rel="${item.category === "affiliate" ? "noopener noreferrer sponsored" : "noopener noreferrer"}" data-track-id="${esc(item.id)}" class="trackable-link block flex-1"><div class="flex items-start justify-between gap-2 mb-2.5"><div style="--brand-color:${esc(col)}" class="brand-icon-box w-9 h-9 rounded-xl shrink-0">${brandSvg(item.platform, "w-4 h-4")}</div><div class="flex flex-wrap items-center justify-end gap-1.5">${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(col)}25;color:${esc(col)}">${esc(item.badge)}</span>` : ""}<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code bg-white/5 text-slate-400 border border-white/10">🔥 ${clicks}</span></div></div><h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition flex items-center gap-1.5"><span>${esc(item.title)}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 shrink-0"></i></h3><p class="text-xs text-slate-300/90 mt-1 leading-relaxed">${esc(item.subtitle || "")}</p></a><div class="mt-3 pt-2 border-t border-white/5 flex justify-end"><button type="button" data-bm-url="${esc(href)}" data-bm-title="${esc(item.title)}" data-bm-source="${esc(item.badge || pageCfg.navTitle)}" class="bookmark-btn text-[11px] flex items-center gap-1 transition ${saved ? 'text-pink-400' : 'text-slate-500 hover:text-slate-200'}"><i data-lucide="bookmark" class="w-3 h-3 ${saved ? 'fill-current' : ''}"></i><span>${saved ? 'Saved' : 'Save'}</span></button></div></div>`;
       }).join("");
       lucide.createIcons();
     }
-
     function renderSubpageSwitcher() {
       const sec = document.getElementById("subpage-switcher");
       if (IS_HOME) { sec.classList.add("hidden"); return; }
@@ -978,7 +745,6 @@
       sec.classList.remove("hidden");
       sec.innerHTML = `<div class="text-xs font-mono-code text-slate-400 mb-3 text-center">Switch to another hub</div><div class="flex flex-wrap justify-center gap-2">${others.map(([k, p]) => `<a href="${k === 'home' ? BASE_PATH : BASE_PATH + esc(p.slug) + '/'}" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-slate-200 flex items-center gap-1.5 transition"><i data-lucide="${esc(p.icon || 'link')}" class="w-3.5 h-3.5" style="color:${esc(p.accent || '#06b6d4')}"></i><span>${esc(p.navTitle)}</span></a>`).join("")}</div>`;
     }
-
     function renderAffiliateDisclosure() {
       const isDeals = PAGE_KEY === "deals" || getPageLinks().some(l => l.category === "affiliate");
       const box = document.getElementById("disclosure-box");
@@ -986,47 +752,62 @@
       else box.classList.add("hidden");
     }
 
+    // Spotlight + Inquiry + Share Studio + Analytics
+    function getSpotlightIndex() {
+      const idx = [{ group: "Official", title: "Creator Media Kit (PDF Ready)", subtitle: "Live subscriber counts & sponsorship formats", url: `${BASE_PATH}mediakit/`, external: false, badge: "/mediakit", color: "#06b6d4" }];
+      Object.entries(appConfig.pages || {}).forEach(([k, p]) => idx.push({ group: "Hubs", title: p.navTitle || p.heading, subtitle: p.shortDesc || p.subHeading || "", url: k === "home" ? BASE_PATH : `${BASE_PATH}${p.slug}/`, external: false, badge: `/${p.slug || ""}`, color: p.accent || "#06b6d4" }));
+      (appConfig.clusters || []).forEach(c => (c.accounts || []).forEach(a => idx.push({ group: "Accounts", title: `${c.title} — ${a.label}`, subtitle: c.handle, url: a.url, external: true, badge: a.platform.toUpperCase(), color: brandColor(a.platform, c.accent) })));
+      (appConfig.links || []).forEach(l => idx.push({ group: "Accounts", title: l.title, subtitle: l.subtitle || "", url: l.url, external: true, badge: (l.platform || "LINK").toUpperCase(), color: brandColor(l.platform, l.accent) }));
+      (appConfig.redirects || []).forEach(r => idx.push({ group: "Short Links", title: r.title || `/go/${r.slug}`, subtitle: `/go/${r.slug}/`, url: `${BASE_PATH}go/${r.slug}/`, external: false, badge: `/go/${r.slug}`, color: "#10b981" }));
+      Object.entries(allSiteFeeds || {}).forEach(([pk, list]) => (list || []).forEach(f => idx.push({ group: "Live Posts & Deals", title: f.title, subtitle: f.source, url: f.link, external: true, badge: f.offerTag || f.mediaType || "LIVE", color: f.accent || "#f97316" })));
+      return idx;
+    }
+    function renderSpotlightResults(q = "") {
+      const s = q.trim().toLowerCase(), all = getSpotlightIndex();
+      const m = (s ? all.filter(i => i.title.toLowerCase().includes(s) || i.subtitle.toLowerCase().includes(s) || i.badge.toLowerCase().includes(s)) : all.slice(0, 12)).slice(0, 18);
+      document.getElementById("spotlight-results").innerHTML = m.length ? m.map(x => `<a href="${esc(x.url)}" ${x.external ? 'target="_blank" rel="noopener"' : ''} class="trackable-link flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition group"><div class="min-w-0"><div class="text-xs font-semibold text-white group-hover:text-cyan-300 truncate">${esc(x.title)}</div><div class="text-[11px] text-slate-400 truncate">${esc(x.group)} • ${esc(x.subtitle)}</div></div><span class="px-2 py-0.5 rounded-md text-[10px] font-mono-code shrink-0 border border-white/10" style="color:${esc(x.color)};background:${esc(x.color)}18">${esc(x.badge)}</span></a>`).join("") : `<div class="text-center py-8 text-xs text-slate-400">No results found.</div>`;
+    }
+    function setupInquiryDrawer() {
+      const cfg = appConfig.inquiry, btn = document.getElementById("btn-inquiry");
+      if (!cfg?.enabled || !(cfg.showOnPages || []).includes(PAGE_KEY)) { btn.classList.add("hidden"); return; }
+      btn.classList.remove("hidden");
+      document.getElementById("inquiry-btn-label").textContent = cfg.buttonLabel || "Collab";
+      document.getElementById("inq-heading").textContent = cfg.heading || "Work With Me";
+      document.getElementById("inq-subtitle").textContent = cfg.subtitle || "";
+      document.getElementById("inq-topic").innerHTML = (cfg.topics || ["General Inquiry"]).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      document.getElementById("btn-inq-wa").classList.toggle("hidden", !cfg.whatsapp);
+    }
+    const buildInquiryText = () => ({ subject: `[${document.getElementById("inq-topic").value}] Inquiry from ${document.getElementById("inq-name").value.trim() || "Visitor"}`, body: `Hi Ujas,\n\nTopic: ${document.getElementById("inq-topic").value}\nFrom: ${document.getElementById("inq-name").value.trim() || "Visitor"}\nPage: ${pageCfg.navTitle || PAGE_KEY}\n\nBrief:\n${document.getElementById("inq-brief").value.trim() || "(No details)"}` });
+
     function refreshShareModal() {
-      const taggedUrl = getTaggedShareUrl();
-      const shareText = `Check out ${pageCfg.heading || "Ujas Dubal"} — ${pageCfg.subHeading || ""}`;
+      const taggedUrl = getTaggedShareUrl(), txt = `Check out ${pageCfg.heading || "Ujas Dubal"} — ${pageCfg.subHeading || ""}`;
       document.getElementById("qr-modal-title").textContent = `${pageCfg.navTitle || "Hub"} — Share Studio`;
       document.getElementById("share-url-display").textContent = taggedUrl;
       document.getElementById("qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=${encodeURIComponent(taggedUrl)}`;
-      document.getElementById("share-wa").href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${taggedUrl}`)}`;
+      document.getElementById("share-wa").href = `https://wa.me/?text=${encodeURIComponent(`${txt}\n${taggedUrl}`)}`;
       document.getElementById("share-li").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(taggedUrl)}`;
-      document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(taggedUrl)}`;
-      document.getElementById("share-tg").href = `https://t.me/share/url?url=${encodeURIComponent(taggedUrl)}&text=${encodeURIComponent(shareText)}`;
+      document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(taggedUrl)}`;
+      document.getElementById("share-tg").href = `https://t.me/share/url?url=${encodeURIComponent(taggedUrl)}&text=${encodeURIComponent(txt)}`;
     }
-
     function exportQRCard(format = "square") {
-      const qrImg = document.getElementById("qr-image");
-      const url = getTaggedShareUrl();
-      const isStory = format === "story";
-      const canvas = document.createElement("canvas");
-      canvas.width = isStory ? 1080 : 720; canvas.height = isStory ? 1920 : 720;
-      const ctx = canvas.getContext("2d");
-      const accent = pageCfg.accent || "#06b6d4";
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#06070a"); grad.addColorStop(1, "#131722");
+      const qrImg = document.getElementById("qr-image"), url = getTaggedShareUrl(), isStory = format === "story";
+      const canvas = document.createElement("canvas"); canvas.width = isStory ? 1080 : 720; canvas.height = isStory ? 1920 : 720;
+      const ctx = canvas.getContext("2d"), accent = pageCfg.accent || "#06b6d4";
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height); grad.addColorStop(0, "#06070a"); grad.addColorStop(1, "#131722");
       ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = accent; ctx.fillRect(0, 0, canvas.width, isStory ? 24 : 14);
       ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
       ctx.font = `bold ${isStory ? 68 : 42}px sans-serif`; ctx.fillText(pageCfg.heading || "Ujas Dubal", canvas.width / 2, isStory ? 340 : 100);
-      ctx.fillStyle = accent; ctx.font = `600 ${isStory ? 38 : 24}px monospace`;
-      ctx.fillText(pageCfg.handles?.[0]?.label || "@ujasveil", canvas.width / 2, isStory ? 415 : 145);
+      ctx.fillStyle = accent; ctx.font = `600 ${isStory ? 38 : 24}px monospace`; ctx.fillText(pageCfg.handles?.[0]?.label || "@ujasveil", canvas.width / 2, isStory ? 415 : 145);
       const qrSize = isStory ? 560 : 340, qrX = (canvas.width - qrSize) / 2, qrY = isStory ? 560 : 195;
       ctx.fillStyle = "#ffffff"; ctx.fillRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48);
       try {
         ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
-        ctx.fillStyle = "#e2e8f0"; ctx.font = `600 ${isStory ? 36 : 22}px sans-serif`;
-        ctx.fillText("Scan to open this hub directly", canvas.width / 2, qrY + qrSize + (isStory ? 120 : 75));
-        ctx.fillStyle = "#94a3b8"; ctx.font = `${isStory ? 26 : 16}px monospace`;
-        ctx.fillText(url.replace(/^https?:\/\//, "").slice(0, 48), canvas.width / 2, qrY + qrSize + (isStory ? 180 : 110));
-        const a = document.createElement("a"); a.download = `QR-${PAGE_KEY}-${format}.png`; a.href = canvas.toDataURL("image/png"); a.click();
-        showToast(`Downloaded ${format} QR card!`);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = `600 ${isStory ? 36 : 22}px sans-serif`; ctx.fillText("Scan to open this hub directly", canvas.width / 2, qrY + qrSize + (isStory ? 120 : 75));
+        ctx.fillStyle = "#94a3b8"; ctx.font = `${isStory ? 26 : 16}px monospace`; ctx.fillText(url.replace(/^https?:\/\//, "").slice(0, 48), canvas.width / 2, qrY + qrSize + (isStory ? 180 : 110));
+        const a = document.createElement("a"); a.download = `QR-${PAGE_KEY}-${format}.png`; a.href = canvas.toDataURL("image/png"); a.click(); showToast(`Downloaded ${format} QR card!`);
       } catch (e) { window.open(qrImg.src, "_blank"); }
     }
-
     function recordClick(id) {
       if (!id) return;
       statsData.clicks[id] = (statsData.clicks[id] || 0) + 1;
@@ -1034,108 +815,56 @@
       updateStatsUI(); renderClusters(); renderBentoGrid();
       if (firestoreDb) setDoc(doc(firestoreDb, "bento_analytics", "global_stats"), { clicks: { [id]: increment(1) } }, { merge: true }).catch(() => {});
     }
-
     function updateStatsUI() {
-      const v = statsData.uniqueVisitors || 1;
-      const c = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
-      document.getElementById("top-visitor-count").textContent = v;
-      document.getElementById("stat-visitors").textContent = v;
-      document.getElementById("stat-clicks").textContent = c;
+      const v = statsData.uniqueVisitors || 1, c = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
+      document.getElementById("top-visitor-count").textContent = v; document.getElementById("stat-visitors").textContent = v; document.getElementById("stat-clicks").textContent = c;
       document.getElementById("stat-ctr").textContent = `${Math.min(100, Math.round((c / v) * 100))}%`;
-      const allItems = [
-        ...getPageLinks().map(l => ({ id: l.id, title: l.title })),
-        ...getPageClusters().flatMap(cl => (cl.accounts || []).map(a => ({ id: a.id, title: `${cl.title} (${a.label})` })))
-      ];
-      const ranked = allItems.map(i => ({ title: i.title, clicks: statsData.clicks[i.id] || 0 })).sort((a, b) => b.clicks - a.clicks).slice(0, 10);
-      const max = Math.max(1, ...ranked.map(r => r.clicks));
-      document.getElementById("click-breakdown-list").innerHTML = ranked.map(r => `
-        <div class="space-y-1">
-          <div class="flex justify-between text-xs"><span class="text-slate-200 truncate pr-2">${esc(r.title)}</span><span class="font-mono-code text-cyan-400">${r.clicks}</span></div>
-          <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" style="width:${Math.round((r.clicks / max) * 100)}%"></div></div>
-        </div>`).join("");
+      const all = [...getPageLinks().map(l => ({ id: l.id, title: l.title })), ...getPageClusters().flatMap(cl => (cl.accounts || []).map(a => ({ id: a.id, title: `${cl.title} (${a.label})` })))];
+      const ranked = all.map(i => ({ title: i.title, clicks: statsData.clicks[i.id] || 0 })).sort((a, b) => b.clicks - a.clicks).slice(0, 10), max = Math.max(1, ...ranked.map(r => r.clicks));
+      document.getElementById("click-breakdown-list").innerHTML = ranked.map(r => `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="text-slate-200 truncate pr-2">${esc(r.title)}</span><span class="font-mono-code text-cyan-400">${r.clicks}</span></div><div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" style="width:${Math.round((r.clicks / max) * 100)}%"></div></div></div>`).join("");
     }
-
     async function initFirebase(cfg) {
       if (!cfg?.enabled || !cfg.firebaseConfig?.projectId) return;
       try {
-        const app = initializeApp(cfg.firebaseConfig);
-        const cred = await signInAnonymously(getAuth(app));
+        const app = initializeApp(cfg.firebaseConfig), cred = await signInAnonymously(getAuth(app));
         firestoreDb = getFirestore(app);
-        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
-        const vRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
-        if (!(await getDoc(vRef)).exists()) {
-          await setDoc(vRef, { firstSeen: Date.now() });
-          await setDoc(statsRef, { uniqueVisitors: increment(1) }, { merge: true });
-        }
-        onSnapshot(statsRef, (snap) => {
-          if (snap.exists()) { statsData.uniqueVisitors = snap.data().uniqueVisitors || 1; statsData.clicks = snap.data().clicks || {}; updateStatsUI(); renderClusters(); renderBentoGrid(); }
-        });
+        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats"), vRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
+        if (!(await getDoc(vRef)).exists()) { await setDoc(vRef, { firstSeen: Date.now() }); await setDoc(statsRef, { uniqueVisitors: increment(1) }, { merge: true }); }
+        onSnapshot(statsRef, (snap) => { if (snap.exists()) { statsData.uniqueVisitors = snap.data().uniqueVisitors || 1; statsData.clicks = snap.data().clicks || {}; updateStatsUI(); renderClusters(); renderBentoGrid(); } });
       } catch (e) {}
     }
 
-    // Delegated Clicks (Includes Deep-Linking)
+    // Event Wiring
     document.addEventListener("click", (e) => {
-      const hBtn = e.target.closest(".copy-handle-btn");
-      if (hBtn) { safeCopy(hBtn.dataset.copyHandle, `Copied ${hBtn.dataset.copyHandle}!`); return; }
-
-      const utmBtn = e.target.closest(".utm-pill");
-      if (utmBtn) {
-        currentShareUtm = utmBtn.dataset.utm;
-        document.querySelectorAll(".utm-pill").forEach(b => {
-          const active = b.dataset.utm === currentShareUtm;
-          b.className = `utm-pill px-2.5 py-1 rounded-lg text-[11px] font-mono-code ${active ? "bg-cyan-500 text-black font-semibold" : "bg-white/5 text-slate-300 border border-white/10"}`;
-        });
-        refreshShareModal(); return;
-      }
-
-      const bmBtn = e.target.closest(".bookmark-btn");
-      if (bmBtn) { e.preventDefault(); e.stopPropagation(); toggleBookmark({ url: bmBtn.dataset.bmUrl, title: bmBtn.dataset.bmTitle, source: bmBtn.dataset.bmSource }); return; }
-
-      const rm = e.target.closest(".remove-saved-btn");
-      if (rm) { savedItems.splice(Number(rm.dataset.removeSaved), 1); localStorage.setItem("ujas_hub_bookmarks_v1", JSON.stringify(savedItems)); document.getElementById("saved-count").textContent = savedItems.length; renderSavedModal(); renderLiveFeedUI(); renderBentoGrid(); return; }
-
-      const fSrc = e.target.closest(".feed-src-btn");
-      if (fSrc) { activeFeedSource = fSrc.dataset.feedSrc; feedVisibleCount = 6; renderLiveFeedUI(); return; }
-
-      const track = e.target.closest(".trackable-link");
-      if (track) {
-        if (track.dataset.trackId) recordClick(track.dataset.trackId);
-        maybeDeepLink(e, track);
-        return;
-      }
-
-      const plat = e.target.closest(".plat-btn");
-      if (plat) { activePlatform = plat.dataset.pid; renderPlatformChips(); renderBentoGrid(); return; }
-
-      const close = e.target.closest("[data-close-modal]");
-      if (close) { document.getElementById(close.dataset.closeModal).classList.add("hidden"); return; }
+      const hBtn = e.target.closest(".copy-handle-btn"); if (hBtn) { safeCopy(hBtn.dataset.copyHandle, `Copied ${hBtn.dataset.copyHandle}!`); return; }
+      const dealBtn = e.target.closest(".deal-filter-btn"); if (dealBtn) { activeDealFilter = dealBtn.dataset.dealFilter; feedVisibleCount = 6; renderLiveFeedUI(); return; }
+      const utmBtn = e.target.closest(".utm-pill"); if (utmBtn) { currentShareUtm = utmBtn.dataset.utm; document.querySelectorAll(".utm-pill").forEach(b => { const active = b.dataset.utm === currentShareUtm; b.className = `utm-pill px-2.5 py-1 rounded-lg text-[11px] font-mono-code ${active ? "bg-cyan-500 text-black font-semibold" : "bg-white/5 text-slate-300 border border-white/10"}`; }); refreshShareModal(); return; }
+      const bmBtn = e.target.closest(".bookmark-btn"); if (bmBtn) { e.preventDefault(); e.stopPropagation(); toggleBookmark({ url: bmBtn.dataset.bmUrl, title: bmBtn.dataset.bmTitle, source: bmBtn.dataset.bmSource }); return; }
+      const rm = e.target.closest(".remove-saved-btn"); if (rm) { savedItems.splice(Number(rm.dataset.removeSaved), 1); localStorage.setItem("ujas_hub_bookmarks_v1", JSON.stringify(savedItems)); document.getElementById("saved-count").textContent = savedItems.length; renderSavedModal(); renderLiveFeedUI(); renderBentoGrid(); return; }
+      const fSrc = e.target.closest(".feed-src-btn"); if (fSrc) { activeFeedSource = fSrc.dataset.feedSrc; feedVisibleCount = 6; renderLiveFeedUI(); return; }
+      const track = e.target.closest(".trackable-link"); if (track) { if (track.dataset.trackId) recordClick(track.dataset.trackId); maybeDeepLink(e, track); return; }
+      const plat = e.target.closest(".plat-btn"); if (plat) { activePlatform = plat.dataset.pid; renderPlatformChips(); renderBentoGrid(); return; }
+      const close = e.target.closest("[data-close-modal]"); if (close) { document.getElementById(close.dataset.closeModal).classList.add("hidden"); return; }
       if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden");
     });
 
+    document.getElementById("btn-spotlight").addEventListener("click", () => { document.getElementById("spotlight-modal").classList.remove("hidden"); const i = document.getElementById("spotlight-input"); i.value = ""; renderSpotlightResults(""); setTimeout(() => i.focus(), 40); });
+    document.getElementById("spotlight-input").addEventListener("input", (e) => renderSpotlightResults(e.target.value));
+    document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("btn-spotlight").click(); } if (e.key === "Escape") document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden")); });
     document.getElementById("btn-inquiry").addEventListener("click", () => { document.getElementById("inquiry-modal").classList.remove("hidden"); lucide.createIcons(); });
+    document.getElementById("btn-inq-email").addEventListener("click", () => { const { subject, body } = buildInquiryText(); window.location.href = `mailto:${encodeURIComponent(appConfig.inquiry?.email || "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; });
+    document.getElementById("btn-inq-linkedin").addEventListener("click", async () => { const { body } = buildInquiryText(); await safeCopy(body, "Brief copied! Paste on LinkedIn."); window.open(appConfig.inquiry?.linkedin || "https://www.linkedin.com/in/ujasdubal", "_blank", "noopener"); });
+    document.getElementById("btn-inq-wa").addEventListener("click", () => { const num = (appConfig.inquiry?.whatsapp || "").replace(/[^\d]/g, ""); if (num) window.open(`https://wa.me/${num}?text=${encodeURIComponent(buildInquiryText().body)}`, "_blank", "noopener"); });
     document.getElementById("btn-saved").addEventListener("click", () => { renderSavedModal(); document.getElementById("saved-modal").classList.remove("hidden"); });
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      const list = ["cyberpunk", "sunset", "minimal"];
-      const next = list[(list.indexOf(document.documentElement.getAttribute("data-theme") || "cyberpunk") + 1) % list.length];
-      document.documentElement.setAttribute("data-theme", next);
-      showToast(`Theme: ${next}`);
-    });
+    document.getElementById("btn-theme").addEventListener("click", () => { const list = ["cyberpunk", "sunset", "minimal"]; const next = list[(list.indexOf(document.documentElement.getAttribute("data-theme") || "cyberpunk") + 1) % list.length]; document.documentElement.setAttribute("data-theme", next); showToast(`Theme: ${next}`); });
     document.getElementById("btn-analytics").addEventListener("click", () => { updateStatsUI(); document.getElementById("analytics-modal").classList.remove("hidden"); lucide.createIcons(); });
     document.getElementById("btn-share").addEventListener("click", () => { refreshShareModal(); document.getElementById("share-modal").classList.remove("hidden"); lucide.createIcons(); });
     document.getElementById("btn-copy-page-url").addEventListener("click", () => safeCopy(getTaggedShareUrl(), "Tracked link copied!"));
     document.getElementById("btn-download-qr-square").addEventListener("click", () => exportQRCard("square"));
     document.getElementById("btn-download-qr-story").addEventListener("click", () => exportQRCard("story"));
-    document.getElementById("btn-native-share").addEventListener("click", async () => {
-      const url = getTaggedShareUrl();
-      if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (e) {} } else safeCopy(url, "Link copied!");
-    });
-    document.getElementById("btn-vcard-footer").addEventListener("click", () => {
-      const vc = appConfig.profile?.vcard; if (!vc) return;
-      const blob = new Blob([`BEGIN:VCARD\nVERSION:3.0\nFN:${vc.fullName}\nORG:${vc.org}\nTITLE:${vc.title}\nURL:${getCanonicalPageUrl()}\nEND:VCARD`], { type: "text/vcard" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Ujas_Dubal.vcf"; a.click(); showToast("Contact saved!");
-    });
+    document.getElementById("btn-native-share").addEventListener("click", async () => { const url = getTaggedShareUrl(); if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (e) {} } else safeCopy(url, "Link copied!"); });
+    document.getElementById("btn-vcard-footer").addEventListener("click", () => { const vc = appConfig.profile?.vcard; if (!vc) return; const blob = new Blob([`BEGIN:VCARD\nVERSION:3.0\nFN:${vc.fullName}\nORG:${vc.org}\nTITLE:${vc.title}\nURL:${getCanonicalPageUrl()}\nEND:VCARD`], { type: "text/vcard" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Ujas_Dubal.vcf"; a.click(); showToast("Contact saved!"); });
     document.getElementById("dismiss-inapp").addEventListener("click", () => document.getElementById("inapp-banner").classList.add("hidden"));
-
     const sInput = document.getElementById("search-input"), cBtn = document.getElementById("clear-search");
     sInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim().toLowerCase(); cBtn.classList.toggle("hidden", !searchQuery); renderBentoGrid(); });
     cBtn.addEventListener("click", () => { sInput.value = ""; searchQuery = ""; cBtn.classList.add("hidden"); renderBentoGrid(); });
@@ -1151,9 +880,11 @@
 
       document.documentElement.setAttribute("data-theme", pageCfg.theme || "cyberpunk");
       initAvatarPool();
+      setupLangToggle();
       renderHeaderLeft();
       renderProfile();
       renderNowBar();
+      renderDailyDrop();
       setupInquiryDrawer();
       renderSocials();
       renderCarousel();

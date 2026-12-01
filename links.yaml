@@ -1,13 +1,17 @@
 site:
   baseUrl: "https://ud-gls.github.io/custom-link-in-bio/"
   twitterHandle: "@UjasGrowth"
-  deepLinking: true # Opens YouTube & Instagram directly in native Android apps
+  deepLinking: true
 
 pwa:
   name: "Ujas Dubal — Creator Hub"
   shortName: "Ujas Hub"
   themeColor: "#06b6d4"
   backgroundColor: "#06070a"
+
+linkAudit:
+  enabled: true
+  autoHideBrokenAffiliates: true # Auto-hides 404/410 affiliate links before visitors click them
 
 utm:
   enabled: true
@@ -30,7 +34,84 @@ profile:
     website: "https://ud-gls.github.io/custom-link-in-bio/"
     linkedin: "https://www.linkedin.com/in/ujasdubal"
 
-# FEATURE 6: LIVE "NOW" STATUS BAR + AHMEDABAD IST CLOCK
+# FEATURE: AUTO-UPDATED CREATOR MEDIA KIT (/mediakit/)
+mediaKit:
+  enabled: true
+  tagline: "Multi-Niche Digital Creator • Technical Lead • Ahmedabad, India"
+  summary: "Reaching diverse Indian & global audiences across Software/AI, Viral Comedy (30.5K+ YouTube), Human Psychology, Motorcycling, and Daily Shopping Deals."
+  contactEmail: "ujasdevelopment@gmail.com"
+  linkedin: "https://www.linkedin.com/in/ujasdubal"
+  youtubeChannels:
+    - name: "Comedy Fun Network"
+      handle: "@ComedyFunNetwork"
+      niche: "Comedy & Viral Entertainment"
+      fallbackSubs: "30.5K subscribers"
+    - name: "Learn With UD"
+      handle: "@Learn_With_UD"
+      niche: "SQL, AI Tools & Engineering"
+      fallbackSubs: "Growing Tech Channel"
+    - name: "UjasVeil Moto"
+      handle: "@ujasveil"
+      niche: "Gujarat Moto Rides & Guerrilla 450"
+      fallbackSubs: "Moto Creator"
+    - name: "Dark Mind Triggers"
+      handle: "@DarkMindTriggers"
+      niche: "Psychology & Mental Models"
+      fallbackSubs: "Psychology Shorts"
+    - name: "HustleBurst Shorts"
+      handle: "@HustleBurstShorts"
+      niche: "Discipline & Mindset"
+      fallbackSubs: "Mindset Shorts"
+  collabFormats:
+    - title: "Dedicated YouTube / Reel Integration"
+      desc: "30–60 sec native product demo or shoutout across Tech, Moto, or Comedy channels."
+    - title: "LinkedIn & Substack B2B Feature"
+      desc: "Sponsored deep-dive post or newsletter spotlight for SaaS, AI tools & dev platforms."
+    - title: "Affiliate & Deal Blast (YourMarketMate)"
+      desc: "Instant distribution across Telegram, X, and Tumblr deal feeds with live tracking."
+    - title: "SEO & Brand Promotion Campaign"
+      desc: "Cross-platform visibility via @UjasGrowth, PrimePromotions & multi-blog placements."
+
+# FEATURE: NICHE DAILY DROP WIDGET (Rotates automatically every 24h)
+dailyDrops:
+  tech:
+    title: "SQL / AI One-Liner of the Day"
+    badge: "DAILY TECH"
+    allowStatusExport: false
+    items:
+      - text: "SELECT dept, emp, salary FROM (SELECT *, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) r FROM emp) t WHERE r <= 2;"
+        note: "Top-2 salaries per department without losing ties."
+      - text: "COALESCE(NULLIF(TRIM(col), ''), 'N/A') — cleanest way to normalize empty strings and NULLs in one pass."
+        note: "Works across PostgreSQL, MySQL, and SQL Server."
+      - text: "Prompt pattern: Give the LLM a strict JSON schema + 2 edge-case examples before asking for reasoning — cuts hallucinations sharply."
+        note: "AI Engineering Tip • @Learn_With_UD"
+      - text: "Use EXPLAIN ANALYZE before adding indexes; a composite index (a, b) speeds up WHERE a = ? AND b = ?, not WHERE b = ? alone."
+        note: "Database Performance • @Learn_With_UD"
+  psychology:
+    title: "Mindset Trigger of the Day"
+    badge: "DAILY MINDSET"
+    allowStatusExport: true
+    stampHandle: "@decodedbyujas"
+    items:
+      - text: "People rarely resist change; they resist losing control. Give someone two choices and resistance drops."
+        note: "Decoded By Ujas • Behavioral Psychology"
+      - text: "Silence after a tough question creates pressure that makes people reveal more than they planned."
+        note: "Dark Mind Triggers • Communication"
+      - text: "Your brain remembers unfinished tasks twice as strongly as completed ones (Zeigarnik Effect) — write them down to clear mental RAM."
+        note: "Better Life Skills • Focus"
+  comedy:
+    title: "Shayari & Quote of the Day"
+    badge: "STATUS DROP"
+    allowStatusExport: true
+    stampHandle: "@shayaris_quotes_repost"
+    items:
+      - text: "Waqt sabko milta hai zindagi badalne ke liye, par zindagi dobara nahi milti waqt badalne ke liye."
+        note: "Share to WhatsApp / IG Status"
+      - text: "Khamoshiyan bol deti hain jinki baatein nahi hoti, ishq woh bhi karte hain jinki mulaqatein nahi hoti."
+        note: "Share to WhatsApp / IG Status"
+      - text: "Log kehte hain badal gaya hoon main — bas ab har kisi ko safai dena chhod diya hai."
+        note: "Share to WhatsApp / IG Status"
+
 now:
   enabled: true
   showOnPages: ["home", "tech", "growth", "moto"]
@@ -47,7 +128,6 @@ now:
       label: "Writing"
       text: "Weekly essays on CodeCashMindset"
 
-# FEATURE 3: ZERO-BACKEND COLLAB & INQUIRY DRAWER
 inquiry:
   enabled: true
   showOnPages: ["home", "tech", "growth", "comedy", "moto"]
@@ -55,7 +135,7 @@ inquiry:
   heading: "Work With Me / Brand Inquiries"
   subtitle: "Pick a topic, drop a quick brief, and send directly — no forms or waiting."
   email: "ujasdevelopment@gmail.com"
-  whatsapp: "" # Optional: add with country code e.g. "9198XXXXXXXX" to enable WhatsApp send
+  whatsapp: ""
   linkedin: "https://www.linkedin.com/in/ujasdubal"
   topics:
     - "Brand Sponsorship (Comedy / Moto / Tech)"
@@ -64,7 +144,6 @@ inquiry:
     - "Creator Collaboration / Guest Feature"
     - "General Inquiry"
 
-# FEATURE 1: BRANDED SHORT-LINK REDIRECTS (/go/<slug>/)
 redirects:
   - slug: "linkedin"
     url: "https://www.linkedin.com/in/ujasdubal"
@@ -87,6 +166,9 @@ redirects:
   - slug: "growth"
     url: "https://x.com/UjasGrowth"
     title: "@UjasGrowth — X"
+  - slug: "mediakit"
+    url: "https://ud-gls.github.io/custom-link-in-bio/mediakit/"
+    title: "Ujas Dubal — Creator Media Kit"
 
 avatarPool:
   mode: "random"
@@ -196,6 +278,7 @@ pages:
     ogImage: "https://unavatar.io/youtube/ujasveil"
     heading: "Ujas Dubal"
     subHeading: "Personal accounts & gateway to all my creator hubs"
+    voiceIntro: "" # Optional: drop a 15s mp3 at assets/audio/home.mp3 and set "assets/audio/home.mp3"
     handles:
       - label: "in/ujasdubal"
         platform: "linkedin"
@@ -222,6 +305,7 @@ pages:
     ogImage: "https://unavatar.io/youtube/Learn_With_UD"
     heading: "Tech, AI & LinkedIn"
     subHeading: "Learn With UD • SQL Challenges • Multi-Agent AI • Personal Branding"
+    voiceIntro: ""
     handles:
       - label: "in/ujasdubal"
         platform: "linkedin"
@@ -260,6 +344,7 @@ pages:
     ogImage: "https://unavatar.io/twitter/UjasGrowth"
     heading: "Marketing, SEO & Branding"
     subHeading: "@UjasGrowth • PrimePromotions • Personal Branding & SEO Reach"
+    voiceIntro: ""
     handles:
       - label: "@UjasGrowth"
         platform: "x"
@@ -289,6 +374,13 @@ pages:
     ogImage: "https://unavatar.io/youtube/ujasveil"
     heading: "UjasVeil • Moto Hub"
     subHeading: "Apex Black Guerrilla 450 • Ahmedabad Biker • Gujarat Moto Rides"
+    voiceIntro: ""
+    # Optional EN / ગુજરાતી toggle for Moto Hub
+    gu:
+      heading: "UjasVeil • ગુજરાત મોટો રાઇડ"
+      subHeading: "એપેક્સ બ્લેક ગેરિલા 450 • અમદાવાદ બાઇકર • નાઇટ રાઇડ્સ અને રોડ સ્ટોરીઝ"
+      feedTitle: "તાજા રાઇડ વિડિઓઝ અને શોર્ટ્સ"
+      accountsTitle: "મારા મોટો એકાઉન્ટ્સ"
     handles:
       - label: "@ujasveil"
         platform: "youtube"
@@ -318,6 +410,7 @@ pages:
     ogImage: "https://unavatar.io/instagram/decodedbyujas"
     heading: "Psychology & Life Skills"
     subHeading: "Decoded By Ujas • Dark Mind Triggers • HustleBurst • Better Life Skills"
+    voiceIntro: ""
     handles:
       - label: "@decodedbyujas"
         platform: "instagram"
@@ -366,6 +459,12 @@ pages:
     ogImage: "https://unavatar.io/youtube/ComedyFunNetwork"
     heading: "Comedy & Quotes"
     subHeading: "Comedy Fun Network (30.5K+ Subs) • Shayaris & Entertainment"
+    voiceIntro: ""
+    gu:
+      heading: "કોમેડી ફન નેટવર્ક અને શાયરી"
+      subHeading: "30.5K+ સબસ્ક્રાઇબર્સ • દરરોજ નવા કોમેડી વિડિઓઝ, રીલ્સ અને શાયરી"
+      feedTitle: "તાજા કોમેડી વિડિઓઝ અને પોસ્ટ્સ"
+      accountsTitle: "અમારા એકાઉન્ટ્સ"
     handles:
       - label: "@ComedyFunNetwork"
         platform: "youtube"
@@ -401,6 +500,7 @@ pages:
     ogImage: "https://unavatar.io/youtube/ujasveil"
     heading: "Tech Blogs & Newsletters"
     subHeading: "Substack • Medium • Blogger • Tumblr — Auto-synced latest articles"
+    voiceIntro: ""
     handles:
       - label: "@codecashmindset"
         platform: "substack"
@@ -447,6 +547,7 @@ pages:
     ogImage: "https://unavatar.io/twitter/YourMarketMate"
     heading: "YourMarketMate • Live Deals"
     subHeading: "Auto-synced Telegram deals, price drops & curated offers"
+    voiceIntro: ""
     handles:
       - label: "t.me/your_market_mate"
         platform: "telegram"
@@ -462,13 +563,13 @@ pages:
         name: "YourMarketMate (Telegram)"
         channel: "your_market_mate"
         accent: "#06b6d4"
-        limit: 10
+        limit: 12
       - type: "rss"
         name: "YourMarketMate (Tumblr)"
         platform: "tumblr"
         rssUrl: "https://yourmarketmate.tumblr.com/rss"
         accent: "#f97316"
-        limit: 6
+        limit: 8
 
 clusters:
   - id: "cl-ujasveil-personal"

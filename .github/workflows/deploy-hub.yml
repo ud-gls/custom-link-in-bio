@@ -28,10 +28,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install js-yaml
-        run: npm install --no-save js-yaml
+      - name: Install build dependencies
+        run: npm install --no-save js-yaml @resvg/resvg-js
 
-      - name: Validate YAML, fetch live feeds & build all pages
+      - name: Validate YAML, audit links, fetch feeds & build all pages
         run: node scripts/build.js
 
       - name: Setup Pages
