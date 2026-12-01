@@ -1,34 +1,76 @@
 seo:
-  title: "Creator Hub — AI, Tech Tutorials & Moto Lifestyle"
-  description: "Official social channels, SQL & AI guides, and curated creator gear."
-  keywords: "AI tutorials, SQL coding, developer tools, motorcycle gear, content creator"
-  canonicalUrl: "https://yourusername.github.io"
-  ogImage: "https://unavatar.io/github/torvalds"
-  twitterHandle: "@yourhandle"
+  title: "Ujas Dubal — Tech Lead, AI Educator, Moto & Multi-Brand Creator"
+  description: "Official hub for Ujas Dubal: LinkedIn, Learn With UD, UjasVeil Moto, Decoded By Ujas, Comedy Fun Network, technical blogs, and YourMarketMate deals."
+  keywords: "Ujas Dubal, ujasveil, Learn With UD, Decoded By Ujas, Comedy Fun Network, YourMarketMate, Ahmedabad Biker, AI tutorials, SQL"
+  canonicalUrl: "https://ud-gls.github.io/custom-link-in-bio/"
+  ogImage: "https://unavatar.io/youtube/ujasveil"
+  twitterHandle: "@UjasGrowth"
   robots: "index, follow"
 
-# Optional: Auto-append UTM parameters to outbound links (set enabled: false to turn off)
 utm:
   enabled: true
   source: "biohub"
   medium: "social"
 
 profile:
-  name: "Your Name"
-  handle: "@yourhandle"
-  bio: "Tech Lead, AI Educator & Motorcycle Enthusiast"
-  avatarSource: "github" # Options: github, instagram, youtube, x, custom
-  avatarHandle: "torvalds" # Replace with your actual username (without @)
-  avatarFallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
+  name: "Ujas Dubal"
+  handle: "@ujasveil"
+  role: "Tech Lead • AI & SQL Educator • Multi-Niche Creator"
+  bio: "Building AI systems by day, riding Gujarat roads by night, and decoding tech, psychology & internet culture."
   verified: true
-  location: "India"
-  status: "New AI tutorial & night ride reel out now!"
-  disclosure: "FTC Disclosure: Some links on this page are affiliate links. I may earn a small commission at no extra cost to you."
+  location: "Ahmedabad, India"
+  status: "Explore my channels, blogs & live deal feeds below"
+  disclosure: "FTC Disclosure: Links in the Deals & Affiliate section may be affiliate links. I may earn a small commission at no extra cost to you."
+  vcard:
+    enabled: true
+    fullName: "Ujas Dubal"
+    org: "Learn With UD / UjasVeil"
+    title: "Technical Lead & Digital Creator"
+    website: "https://ud-gls.github.io/custom-link-in-bio/"
+    linkedin: "https://www.linkedin.com/in/ujasdubal"
+
+# CONFIGURABLE RANDOM AVATAR PICKER
+# Toggle enabled: true/false for any platform. Add directUrl if a platform blocks live scraping.
+avatarPool:
+  mode: "random" # Options: "random" or "fixed"
+  showSourceBadge: true
+  fallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
+  sources:
+    - id: "linkedin-main"
+      label: "LinkedIn"
+      platform: "linkedin"
+      handle: "ujasdubal"
+      enabled: true
+      directUrl: "" # Optional: paste direct LinkedIn photo URL if LinkedIn blocks scrapers
+    - id: "ig-ujasveil"
+      label: "Instagram @ujasveil"
+      platform: "instagram"
+      handle: "ujasveil"
+      enabled: true
+      directUrl: ""
+    - id: "ig-decoded"
+      label: "Instagram @decodedbyujas"
+      platform: "instagram"
+      handle: "decodedbyujas"
+      enabled: true
+      directUrl: ""
+    - id: "fb-main"
+      label: "Facebook Main"
+      platform: "facebook"
+      handle: "ujas93"
+      enabled: true
+      directUrl: ""
+    - id: "yt-ujasveil"
+      label: "YouTube @ujasveil"
+      platform: "youtube"
+      handle: "ujasveil"
+      enabled: true
+      directUrl: ""
 
 theme: "cyberpunk" # Options: cyberpunk, sunset, minimal
 
 analytics:
-  enabled: false # Set true after pasting your Firebase config
+  enabled: false
   firebaseConfig:
     apiKey: ""
     authDomain: ""
@@ -37,102 +79,547 @@ analytics:
     messagingSenderId: ""
     appId: ""
 
-featured:
+# TOP-3 MULTI-PLATFORM FEATURED CAROUSEL
+# Supports type: "youtube", "article", "social", "deal"
+featuredCarousel:
   enabled: true
-  badge: "LATEST VIDEO"
-  title: "Building an Automated Multi-Agent AI Content Workflow"
-  subtitle: "Watch the full architecture breakdown on YouTube"
-  youtubeId: "dQw4w9WgXcQ"
-  url: "https://youtube.com"
+  autoPlayMs: 6500
+  items:
+    - id: "feat-1"
+      type: "youtube"
+      platform: "YouTube • Learn With UD"
+      badge: "TOP PICK #1"
+      title: "Learn With UD — AI Tools & 45-Day SQL Mastery"
+      subtitle: "Practical SQL coding challenges, multi-agent AI workflows & developer guides."
+      youtubeId: "" # Paste your latest YouTube Video ID here (e.g. "dQw4w9WgXcQ")
+      url: "https://www.youtube.com/@Learn_With_UD"
+      accent: "#06b6d4"
+      cta: "Watch Channel"
 
+    - id: "feat-2"
+      type: "social"
+      platform: "LinkedIn • Personal Brand"
+      badge: "TOP PICK #2"
+      title: "Building a 1-Person Tech & AI Brand on LinkedIn"
+      subtitle: "Follow my daily engineering insights, architecture notes & growth frameworks."
+      url: "https://www.linkedin.com/in/ujasdubal"
+      accent: "#0a66c2"
+      cta: "Connect on LinkedIn"
+
+    - id: "feat-3"
+      type: "article"
+      platform: "Substack • CodeCashMindset"
+      badge: "TOP PICK #3"
+      title: "Code, Cash & Mindset — Weekly Deep Dives"
+      subtitle: "Long-form essays on software careers, psychology, and creator monetization."
+      url: "https://substack.com/@codecashmindset"
+      accent: "#f97316"
+      cta: "Read on Substack"
+
+# PRIMARY TOP ICON ROW (4-5 Umbrella Accounts)
 socials:
+  - platform: "linkedin"
+    url: "https://www.linkedin.com/in/ujasdubal"
+    label: "LinkedIn"
   - platform: "youtube"
-    url: "https://youtube.com/@yourchannel"
+    url: "https://www.youtube.com/@Learn_With_UD"
     label: "YouTube"
   - platform: "instagram"
-    url: "https://instagram.com/yourhandle"
+    url: "https://www.instagram.com/ujasveil"
     label: "Instagram"
   - platform: "facebook"
-    url: "https://facebook.com/yourpage"
+    url: "https://www.facebook.com/ujas93/"
     label: "Facebook"
-  - platform: "github"
-    url: "https://github.com/yourusername"
-    label: "GitHub"
+  - platform: "twitter"
+    url: "https://x.com/UjasGrowth"
+    label: "X"
 
+# LIVE AFFILIATE FEEDS (Automatically fetched & displayed inside the Affiliate tab)
+affiliateFeeds:
+  enabled: true
+  maxItemsPerSource: 4
+  sources:
+    - name: "YourMarketMate (Tumblr)"
+      platform: "tumblr"
+      rssUrl: "https://yourmarketmate.tumblr.com/rss"
+      accent: "#f97316"
+    - name: "PrimePromotions (Tumblr)"
+      platform: "tumblr"
+      rssUrl: "https://primepromotions.tumblr.com/rss"
+      accent: "#eab308"
+    - name: "TechBit Hub (Blogger)"
+      platform: "blogger"
+      rssUrl: "https://techbit-hub.blogspot.com/feeds/posts/default?alt=rss"
+      accent: "#10b981"
+    # Optional: If you create an RSS bridge for Telegram or X (e.g. via RSS.app), paste rssUrl below:
+    - name: "YourMarketMate (Telegram)"
+      platform: "telegram"
+      rssUrl: ""
+      fallbackUrl: "https://t.me/your_market_mate"
+      accent: "#06b6d4"
+
+# CATEGORIES (Social/Brand Pillars First — Empty categories auto-hide)
 categories:
   - id: "all"
     label: "All"
-  - id: "socials"
-    label: "Social Channels 🌐"
-  - id: "affiliate"
-    label: "Affiliate Gear 🛒"
+  - id: "tech"
+    label: "Tech, AI & LinkedIn 💻"
+  - id: "moto"
+    label: "Moto & Personal 🏍️"
+  - id: "psychology"
+    label: "Psychology & Growth 🧠"
+  - id: "entertainment"
+    label: "Comedy & Quotes 😂"
   - id: "blog"
-    label: "Blogs & Guides ✍️"
+    label: "Blogs & News ✍️"
+  - id: "affiliate"
+    label: "Deals & Affiliate 🛒"
 
 links:
-  - id: "yt-tech"
-    title: "YouTube — AI & Developer Tutorials"
-    subtitle: "Deep-dive coding guides, LLM workflows & system architecture"
-    url: "https://youtube.com"
-    category: "socials"
+  # ==========================================
+  # 1. TECH, AI & PERSONAL BRANDING
+  # ==========================================
+  - id: "li-main"
+    title: "Ujas Dubal — LinkedIn"
+    subtitle: "Technical Lead • AI workflows, software architecture & personal branding"
+    url: "https://www.linkedin.com/in/ujasdubal"
+    category: "tech"
+    platform: "linkedin"
     size: "large"
+    icon: "linkedin"
+    accent: "#0a66c2"
+    badge: "MAIN ACCOUNT"
+    skipUtm: true
+
+  - id: "yt-learnwithud"
+    title: "Learn With UD — YouTube"
+    subtitle: "SQL coding challenges, AI tools & hands-on engineering tutorials"
+    url: "https://www.youtube.com/@Learn_With_UD"
+    category: "tech"
+    platform: "youtube"
+    size: "medium"
     icon: "youtube"
     accent: "#ef4444"
-    badge: "SUBSCRIBE"
+    badge: "YOUTUBE"
+    skipUtm: true
 
-  - id: "ig-psych"
-    title: "Instagram — Human Psychology & Behavior"
-    subtitle: "Short-form visual breakdowns on mindset and decision making"
-    url: "https://instagram.com"
-    category: "socials"
+  - id: "fb-learnwithud"
+    title: "Learn With UD — Facebook Page"
+    subtitle: "Tech reels, tutorial recaps & developer community updates"
+    url: "https://www.facebook.com/LearnWithUD/"
+    category: "tech"
+    platform: "facebook"
+    size: "medium"
+    icon: "facebook"
+    accent: "#3b82f6"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  - id: "x-ujasgrowth"
+    title: "@UjasGrowth — X (Twitter)"
+    subtitle: "Daily threads on AI productivity, career growth & building online"
+    url: "https://x.com/UjasGrowth"
+    category: "tech"
+    platform: "x"
+    size: "medium"
+    icon: "twitter"
+    accent: "#38bdf8"
+    badge: "X / TWITTER"
+    skipUtm: true
+
+  - id: "reddit-ujasdev"
+    title: "u/ujasdev — Reddit"
+    subtitle: "Developer discussions, coding tips & community threads"
+    url: "https://www.reddit.com/u/ujasdev/s/U29v2Mvdnm"
+    category: "tech"
+    platform: "reddit"
+    size: "medium"
+    icon: "message-square"
+    accent: "#ff4500"
+    badge: "REDDIT"
+    skipUtm: true
+
+  # ==========================================
+  # 2. MOTO & PERSONAL LIFESTYLE
+  # ==========================================
+  - id: "ig-ujasveil"
+    title: "@ujasveil — Instagram"
+    subtitle: "Apex Black Guerrilla 450 • Night city rides & Ahmedabad biker reels"
+    url: "https://www.instagram.com/ujasveil"
+    category: "moto"
+    platform: "instagram"
+    size: "large"
+    icon: "instagram"
+    accent: "#ec4899"
+    badge: "INSTAGRAM + THREADS"
+    skipUtm: true
+
+  - id: "yt-ujasveil"
+    title: "UjasVeil | Gujarat Moto Ride — YouTube"
+    subtitle: "Moto vlogs, exhaust notes & highway stories across Gujarat"
+    url: "https://www.youtube.com/@ujasveil"
+    category: "moto"
+    platform: "youtube"
+    size: "medium"
+    icon: "youtube"
+    accent: "#ef4444"
+    badge: "YOUTUBE"
+    skipUtm: true
+
+  - id: "fb-ujasveil"
+    title: "Ujas Veil • Ahmedabad Biker — Facebook"
+    subtitle: "Apex Black Guerrilla 450 riding reels & bike updates"
+    url: "https://www.facebook.com/ujasveil/"
+    category: "moto"
+    platform: "facebook"
+    size: "medium"
+    icon: "facebook"
+    accent: "#3b82f6"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  - id: "threads-ujasveil"
+    title: "@ujasveil — Threads"
+    subtitle: "Quick ride thoughts, creator behind-the-scenes & conversations"
+    url: "https://www.threads.com/@ujasveil"
+    category: "moto"
+    platform: "threads"
+    size: "medium"
+    icon: "at-sign"
+    accent: "#e2e8f0"
+    badge: "THREADS"
+    skipUtm: true
+
+  - id: "fb-personal"
+    title: "Ujas Dubal — Personal Facebook"
+    subtitle: "Personal profile & life updates"
+    url: "https://www.facebook.com/ujas93/"
+    category: "moto"
+    platform: "facebook"
+    size: "medium"
+    icon: "user"
+    accent: "#60a5fa"
+    badge: "PERSONAL FB"
+    skipUtm: true
+
+  - id: "x-personal"
+    title: "@ujas93 — Personal X"
+    subtitle: "Personal updates, observations & random thoughts"
+    url: "https://x.com/ujas93"
+    category: "moto"
+    platform: "x"
+    size: "medium"
+    icon: "twitter"
+    accent: "#94a3b8"
+    badge: "PERSONAL X"
+    skipUtm: true
+
+  # ==========================================
+  # 3. PSYCHOLOGY, MINDSET & LIFE SKILLS
+  # ==========================================
+  - id: "ig-decoded"
+    title: "Decoded By Ujas — Instagram"
+    subtitle: "Human psychology, behavioral patterns & mindset reels"
+    url: "https://www.instagram.com/decodedbyujas"
+    category: "psychology"
+    platform: "instagram"
+    size: "medium"
+    icon: "brain"
+    accent: "#a855f7"
+    badge: "INSTAGRAM"
+    skipUtm: true
+
+  - id: "yt-decoded"
+    title: "Decoded By Ujas — YouTube"
+    subtitle: "Visual psychology & human behavior breakdowns"
+    url: "https://www.youtube.com/@decodedbyujas"
+    category: "psychology"
+    platform: "youtube"
+    size: "medium"
+    icon: "youtube"
+    accent: "#ef4444"
+    badge: "YOUTUBE"
+    skipUtm: true
+
+  - id: "fb-decoded"
+    title: "Decoded By Ujas — Facebook Page"
+    subtitle: "Psychology insights & short videos"
+    url: "https://www.facebook.com/profile.php?id=61590083664762&sk=about"
+    category: "psychology"
+    platform: "facebook"
+    size: "medium"
+    icon: "facebook"
+    accent: "#8b5cf6"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  - id: "yt-darkmind"
+    title: "Dark Mind Triggers — YouTube"
+    subtitle: "Deep psychological triggers, dark psychology & mental models"
+    url: "https://www.youtube.com/@DarkMindTriggers"
+    category: "psychology"
+    platform: "youtube"
+    size: "medium"
+    icon: "flame"
+    accent: "#dc2626"
+    badge: "YOUTUBE"
+    skipUtm: true
+
+  - id: "fb-darkmind"
+    title: "Dark Mind Triggers — Facebook Page"
+    subtitle: "Short-form dark psychology & focus triggers"
+    url: "https://www.facebook.com/profile.php?id=61579910341772"
+    category: "psychology"
+    platform: "facebook"
+    size: "medium"
+    icon: "facebook"
+    accent: "#b91c1c"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  - id: "yt-hustleburst"
+    title: "HustleBurst Shorts — YouTube"
+    subtitle: "High-energy discipline, hustle & mindset shorts"
+    url: "https://www.youtube.com/@HustleBurstShorts"
+    category: "psychology"
+    platform: "youtube"
+    size: "medium"
+    icon: "zap"
+    accent: "#f59e0b"
+    badge: "YT SHORTS"
+    skipUtm: true
+
+  - id: "fb-betterlife"
+    title: "Better Life Skills — Facebook Page"
+    subtitle: "Everyday habits, communication & self-improvement"
+    url: "https://www.facebook.com/betterlifeskill/"
+    category: "psychology"
+    platform: "facebook"
+    size: "medium"
+    icon: "sparkles"
+    accent: "#10b981"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  # ==========================================
+  # 4. COMEDY, QUOTES & ENTERTAINMENT
+  # ==========================================
+  - id: "yt-cfn"
+    title: "Comedy Fun Network — YouTube"
+    subtitle: "30.5K+ Subscribers • Viral comedy clips, skits & entertainment"
+    url: "https://www.youtube.com/@ComedyFunNetwork"
+    category: "entertainment"
+    platform: "youtube"
+    size: "large"
+    icon: "laugh"
+    accent: "#eab308"
+    badge: "30.5K SUBS"
+    skipUtm: true
+
+  - id: "ig-cfn"
+    title: "Comedy Fun Network — Instagram"
+    subtitle: "Daily funny reels, memes & relatable humor"
+    url: "https://www.instagram.com/comedyfunnetwork"
+    category: "entertainment"
+    platform: "instagram"
     size: "medium"
     icon: "instagram"
     accent: "#ec4899"
-
-  - id: "ig-moto"
-    title: "Instagram — Late-Night City Rides"
-    subtitle: "Road stories, exhaust notes & machine aesthetics"
-    url: "https://instagram.com"
-    category: "socials"
-    size: "medium"
-    icon: "compass"
-    accent: "#06b6d4"
-
-  - id: "gear-mic"
-    title: "Studio Condenser Microphone Kit"
-    subtitle: "Crisp voiceover audio for reels & YouTube tutorials"
-    url: "https://amazon.in"
-    category: "affiliate"
-    size: "medium"
-    icon: "mic"
-    accent: "#f97316"
-    badge: "TOP PICK"
-    price: "₹8,499"
-    coupon: "CREATOR10"
-    skipUtm: true # Keeps affiliate tracking URLs untouched
-
-  - id: "gear-flash-deal"
-    title: "4K Action Cam + Helmet Mount Bundle"
-    subtitle: "Limited-time festive discount — auto-hides after expiry"
-    url: "https://amazon.in"
-    category: "affiliate"
-    size: "medium"
-    icon: "camera"
-    accent: "#eab308"
-    badge: "LIMITED DEAL"
-    price: "₹24,990"
-    startsAt: "2026-11-01"
-    expiresAt: "2027-01-31"
+    badge: "INSTAGRAM"
     skipUtm: true
 
-  - id: "blog-sql-series"
-    title: "45-Day SQL Coding Challenge & Cheat Sheet"
-    subtitle: "Master real-world queries and database optimization from scratch"
-    url: "https://github.com"
+  - id: "fb-cfn"
+    title: "Comedy Fun Network — Facebook"
+    subtitle: "Comedy videos & shareable laugh clips"
+    url: "https://www.facebook.com/ComedyFunNetwork/"
+    category: "entertainment"
+    platform: "facebook"
+    size: "medium"
+    icon: "facebook"
+    accent: "#3b82f6"
+    badge: "FACEBOOK"
+    skipUtm: true
+
+  - id: "tumblr-cfn"
+    title: "Comedy Fun Network — Tumblr"
+    subtitle: "Curated humor & meme archive"
+    url: "https://comedyfunnetwork.tumblr.com"
+    category: "entertainment"
+    platform: "tumblr"
+    size: "medium"
+    icon: "smile"
+    accent: "#6366f1"
+    badge: "TUMBLR"
+    skipUtm: true
+
+  - id: "ig-shayaris"
+    title: "@shayaris_quotes_repost — Instagram"
+    subtitle: "Curated Shayaris, deep quotes & relatable lines"
+    url: "https://www.instagram.com/shayaris_quotes_repost"
+    category: "entertainment"
+    platform: "instagram"
+    size: "medium"
+    icon: "quote"
+    accent: "#f43f5e"
+    badge: "INSTAGRAM"
+    skipUtm: true
+
+  - id: "yt-6b"
+    title: "6B6B6B6B — YouTube"
+    subtitle: "Experimental & archived video uploads"
+    url: "https://www.youtube.com/@6B6B6B6B6B"
+    category: "entertainment"
+    platform: "youtube"
+    size: "medium"
+    icon: "play-circle"
+    accent: "#64748b"
+    badge: "YOUTUBE"
+    skipUtm: true
+
+  # ==========================================
+  # 5. BLOGS, NEWSLETTERS & PUBLICATIONS
+  # ==========================================
+  - id: "blog-substack"
+    title: "CodeCashMindset — Substack"
+    subtitle: "Newsletter on software engineering, monetization & mindset"
+    url: "https://substack.com/@codecashmindset"
     category: "blog"
+    platform: "blog"
     size: "large"
-    icon: "terminal"
+    icon: "mail"
+    accent: "#f97316"
+    badge: "SUBSTACK"
+    readTime: "Newsletter"
+
+  - id: "blog-medium"
+    title: "@ujasdevelopment — Medium"
+    subtitle: "In-depth technical articles, AI architectures & tutorials"
+    url: "https://medium.com/@ujasdevelopment"
+    category: "blog"
+    platform: "blog"
+    size: "medium"
+    icon: "book-open"
     accent: "#10b981"
-    badge: "FREE ROADMAP"
-    readTime: "8 min read"
-    date: "Nov 2026"
+    badge: "MEDIUM"
+    readTime: "Tech Essays"
+
+  - id: "blog-techbit"
+    title: "TechBit Hub — Blogger"
+    subtitle: "Bite-sized tech tips, software guides & how-tos"
+    url: "https://techbit-hub.blogspot.com/"
+    category: "blog"
+    platform: "blog"
+    size: "medium"
+    icon: "cpu"
+    accent: "#06b6d4"
+    badge: "BLOGGER"
+    readTime: "Tech Blog"
+
+  - id: "blog-technonews"
+    title: "Techno News Trends — Blogger"
+    subtitle: "Latest technology trends, gadgets & industry news"
+    url: "https://technonewstrends.blogspot.com/"
+    category: "blog"
+    platform: "blog"
+    size: "medium"
+    icon: "newspaper"
+    accent: "#3b82f6"
+    badge: "BLOGGER"
+    readTime: "Tech News"
+
+  - id: "blog-betterlife"
+    title: "Better Life Skill — Blogger"
+    subtitle: "Practical guides on personal growth, habits & productivity"
+    url: "https://betterlifeskill.blogspot.com/"
+    category: "blog"
+    platform: "blog"
+    size: "medium"
+    icon: "feather"
+    accent: "#14b8a6"
+    badge: "BLOGGER"
+    readTime: "Life Skills"
+
+  - id: "tumblr-technews"
+    title: "NewsTechnoTrends — Tumblr"
+    subtitle: "Quick tech news & trend digests on Tumblr"
+    url: "https://newstechnotrends.tumblr.com"
+    category: "blog"
+    platform: "tumblr"
+    size: "medium"
+    icon: "globe"
+    accent: "#0ea5e9"
+    badge: "TUMBLR"
+
+  - id: "tumblr-betterlife"
+    title: "BetterLifeSkills — Tumblr"
+    subtitle: "Daily self-improvement notes & visual tips"
+    url: "https://betterlifeskills.tumblr.com"
+    category: "blog"
+    platform: "tumblr"
+    size: "medium"
+    icon: "book"
+    accent: "#22c55e"
+    badge: "TUMBLR"
+
+  # ==========================================
+  # 6. DEALS & AFFILIATE CHANNELS (Plus Live Feed above them)
+  # ==========================================
+  - id: "tg-marketmate"
+    title: "YourMarketMate — Telegram Deals"
+    subtitle: "Instant loot deals, price drops & daily shopping offers on Telegram"
+    url: "https://t.me/your_market_mate"
+    category: "affiliate"
+    platform: "telegram"
+    size: "large"
+    icon: "send"
+    accent: "#06b6d4"
+    badge: "LIVE TELEGRAM"
+    skipUtm: true
+
+  - id: "x-marketmate"
+    title: "@YourMarketMate — X Deals Feed"
+    subtitle: "Real-time flash sale threads & curated discount alerts"
+    url: "https://x.com/YourMarketMate"
+    category: "affiliate"
+    platform: "x"
+    size: "medium"
+    icon: "twitter"
+    accent: "#38bdf8"
+    badge: "X DEALS"
+    skipUtm: true
+
+  - id: "tumblr-marketmate"
+    title: "YourMarketMate — Tumblr Deals"
+    subtitle: "Fashion, gadgets & daily curated product drops"
+    url: "https://yourmarketmate.tumblr.com"
+    category: "affiliate"
+    platform: "tumblr"
+    size: "medium"
+    icon: "shopping-bag"
+    accent: "#f97316"
+    badge: "TUMBLR DEALS"
+    skipUtm: true
+
+  - id: "tumblr-primepromo"
+    title: "PrimePromotions — Tumblr"
+    subtitle: "Top promotional picks & seasonal discount highlights"
+    url: "https://primepromotions.tumblr.com"
+    category: "affiliate"
+    platform: "tumblr"
+    size: "medium"
+    icon: "tag"
+    accent: "#eab308"
+    badge: "PROMOTIONS"
+    skipUtm: true
+
+  # Placeholder for future Telegram & WhatsApp channels (uncomment when ready)
+  # - id: "wa-channel"
+  #   title: "Join My WhatsApp Channel"
+  #   subtitle: "Direct updates on AI, tech & deals"
+  #   url: "https://whatsapp.com/channel/your-id"
+  #   category: "tech"
+  #   platform: "whatsapp"
+  #   size: "medium"
+  #   icon: "message-circle"
+  #   accent: "#22c55e"
+  #   badge: "WHATSAPP"

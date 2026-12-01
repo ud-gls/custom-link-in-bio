@@ -1,0 +1,154 @@
+name: Validate links.yaml
+
+on:
+  push:
+    paths:
+      - 'links.yaml'
+      - '.github/workflows/validate-yaml.yml'
+  pull_request:
+    paths:
+      - 'links.yaml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install js-yaml
+        run: npm install --no-save js-yaml
+
+      - name: Validate links.yaml schema and integrity
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const yaml = require('js-yaml');
+
+          const filePath = './links.yaml';
+          if (!fs.existsSync(filePath)) {
+            console.error('ERROR: links.yaml not found in repository root.');
+            process.exit(1);
+          }
+
+          let data;
+          try {
+            const raw = fs.readFileSync(filePath, 'utf8');
+            data = yaml.load(raw);
+          } catch (err) {
+            console.error(`YAML SYNTAX ERROR:\n${err.message}`);
+            process.exit(1);
+          }
+
+          const errors = [];
+          const warnings = [];
+
+          if (!data || typeof data !== 'object') {
+            errors.push('links.yaml parsed to an empty or invalid object.');
+          }
+
+          // 1. Profile checks
+          if (!data.profile || !data.profile.name) {
+            errors.push('Missing required field: profile.name');
+          }
+
+          // 2. Category checks
+          const categories = Array.isArray(data.categories) ? data.categories : [];
+          if (categories.length === 0) {
+            errors.push('categories must be a non-empty list.');
+          }
+          const validCatIds = new Set();
+          categories.forEach((cat, i) => {
+            if (!cat.id || !cat.label) {
+              errors.push(`categories[${i}] must have both "id" and "label".`);
+            } else {
+              validCatIds.add(cat.id);
+            }
+          });
+
+          // 3. Links checks
+          const links = Array.isArray(data.links) ? data.links : [];
+          if (links.length === 0) {
+            errors.push('links must be a non-empty list.');
+          }
+
+          const seenIds = new Set();
+          const urlPattern = /^(https?:\/\/|mailto:)/i;
+          const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+          links.forEach((link, i) => {
+            const prefix = `links[${i}] (${link?.id || link?.title || 'unnamed'})`;
+
+            if (!link || typeof link !== 'object') {
+              errors.push(`${prefix} is not a valid object.`);
+              return;
+            }
+            if (!link.id) {
+              errors.push(`${prefix} is missing required "id" (needed for click analytics).`);
+            } else if (seenIds.has(link.id)) {
+              errors.push(`${prefix} has duplicate id "${link.id}". Every link id must be unique.`);
+            } else {
+              seenIds.add(link.id);
+            }
+
+            if (!link.title) errors.push(`${prefix} is missing "title".`);
+            if (!link.url) {
+              errors.push(`${prefix} is missing "url".`);
+            } else if (!urlPattern.test(link.url.trim())) {
+              errors.push(`${prefix} has invalid URL "${link.url}" (must start with https://, http://, or mailto:).`);
+            }
+
+            if (!link.category) {
+              errors.push(`${prefix} is missing "category".`);
+            } else if (!validCatIds.has(link.category)) {
+              errors.push(`${prefix} uses category "${link.category}" which is not defined in categories[].`);
+            }
+
+            if (link.startsAt && !datePattern.test(link.startsAt)) {
+              errors.push(`${prefix} has invalid startsAt "${link.startsAt}" (use YYYY-MM-DD).`);
+            }
+            if (link.expiresAt && !datePattern.test(link.expiresAt)) {
+              errors.push(`${prefix} has invalid expiresAt "${link.expiresAt}" (use YYYY-MM-DD).`);
+            }
+          });
+
+          // 4. Avatar Pool checks
+          if (data.avatarPool && Array.isArray(data.avatarPool.sources)) {
+            const enabledAvatars = data.avatarPool.sources.filter(s => s && s.enabled !== false);
+            if (enabledAvatars.length === 0) {
+              warnings.push('No enabled sources in avatarPool.sources; fallback avatar will always be used.');
+            }
+          }
+
+          // 5. Featured Carousel checks
+          if (data.featuredCarousel?.enabled) {
+            const items = data.featuredCarousel.items || [];
+            if (items.length === 0) {
+              warnings.push('featuredCarousel is enabled but has 0 items.');
+            }
+            items.forEach((item, i) => {
+              if (!item.title || !item.url) {
+                errors.push(`featuredCarousel.items[${i}] must have "title" and "url".`);
+              }
+            });
+          }
+
+          if (warnings.length > 0) {
+            console.log('⚠️  WARNINGS:');
+            warnings.forEach(w => console.log(`  - ${w}`));
+          }
+
+          if (errors.length > 0) {
+            console.error('\n❌ VALIDATION FAILED:');
+            errors.forEach(e => console.error(`  - ${e}`));
+            process.exit(1);
+          }
+
+          console.log(`✅ links.yaml is valid! Checked ${links.length} links across ${categories.length} categories.`);
+          EOF

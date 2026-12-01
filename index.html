@@ -4,29 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- STATIC SEO TAGS (Update these 5 values once for WhatsApp/Instagram/X scrapers) -->
-  <title id="meta-title">Creator Hub — Official Links & Resources</title>
-  <meta id="meta-desc" name="description" content="Official social channels, technical guides, and curated creator gear." />
-  <meta id="meta-keywords" name="keywords" content="creator hub, links, tutorials, social media, tech" />
+  <!-- Static SEO & Social Preview Meta Tags -->
+  <title id="meta-title">Ujas Dubal — Tech Lead, AI Educator, Moto & Multi-Brand Creator</title>
+  <meta id="meta-desc" name="description" content="Official hub for Ujas Dubal: LinkedIn, Learn With UD, UjasVeil Moto, Decoded By Ujas, Comedy Fun Network, blogs, and live deals." />
+  <meta id="meta-keywords" name="keywords" content="Ujas Dubal, ujasveil, Learn With UD, Decoded By Ujas, Comedy Fun Network, YourMarketMate" />
   <meta id="meta-robots" name="robots" content="index, follow" />
-  <link id="meta-canonical" rel="canonical" href="https://yourusername.github.io/" />
+  <link id="meta-canonical" rel="canonical" href="https://ud-gls.github.io/custom-link-in-bio/" />
 
   <meta property="og:type" content="profile" />
-  <meta id="og-title" property="og:title" content="Creator Hub — Official Links" />
-  <meta id="og-desc" property="og:description" content="Official social channels, technical guides, and curated creator gear." />
-  <meta id="og-image" property="og:image" content="https://unavatar.io/github/torvalds" />
-  <meta id="og-url" property="og:url" content="https://yourusername.github.io/" />
+  <meta id="og-title" property="og:title" content="Ujas Dubal — Official Creator Hub" />
+  <meta id="og-desc" property="og:description" content="LinkedIn, YouTube channels, Instagram brands, technical blogs & live deal feeds." />
+  <meta id="og-image" property="og:image" content="https://unavatar.io/youtube/ujasveil" />
+  <meta id="og-url" property="og:url" content="https://ud-gls.github.io/custom-link-in-bio/" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="tw-site" name="twitter:site" content="@yourhandle" />
-  <meta id="tw-title" name="twitter:title" content="Creator Hub — Official Links" />
-  <meta id="tw-desc" name="twitter:description" content="Official social channels, technical guides, and curated creator gear." />
-  <meta id="tw-image" name="twitter:image" content="https://unavatar.io/github/torvalds" />
+  <meta id="tw-site" name="twitter:site" content="@UjasGrowth" />
+  <meta id="tw-title" name="twitter:title" content="Ujas Dubal — Official Creator Hub" />
+  <meta id="tw-desc" name="twitter:description" content="LinkedIn, YouTube channels, Instagram brands, technical blogs & live deal feeds." />
+  <meta id="tw-image" name="twitter:image" content="https://unavatar.io/youtube/ujasveil" />
 
-  <!-- Google Rich Snippet Schema.org JSON-LD -->
   <script id="schema-jsonld" type="application/ld+json">{}</script>
 
-  <!-- Tailwind CSS, Lucide Icons, js-yaml -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
@@ -83,7 +81,6 @@
       z-index: 0;
       transition: background 0.6s ease;
     }
-
     .orb-1 { width: 380px; height: 380px; background: var(--orb-1); top: -80px; left: -80px; animation: floatOrb 14s ease-in-out infinite alternate; }
     .orb-2 { width: 420px; height: 420px; background: var(--orb-2); bottom: -100px; right: -80px; animation: floatOrb 18s ease-in-out infinite alternate-reverse; }
     .orb-3 { width: 280px; height: 280px; background: var(--orb-3); top: 40%; left: 50%; transform: translate(-50%, -50%); animation: floatOrb 16s ease-in-out infinite alternate; }
@@ -102,21 +99,17 @@
       transform-style: preserve-3d;
       position: relative;
       overflow: hidden;
-      will-change: transform;
     }
-
     .bento-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--card-glow, rgba(6, 182, 212, 0.14)), transparent 60%);
+      background: radial-gradient(340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--card-glow, rgba(6, 182, 212, 0.14)), transparent 60%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
     }
-
     .bento-card:hover::before { opacity: 1; }
-
     .bento-card:hover {
       border-color: var(--card-accent, rgba(255, 255, 255, 0.28));
       box-shadow: 0 18px 40px -15px var(--card-glow, rgba(6, 182, 212, 0.25));
@@ -128,32 +121,34 @@
 </head>
 <body class="min-h-screen relative selection:bg-cyan-500 selection:text-black">
 
-  <!-- Background Orbs -->
   <div class="aurora-orb orb-1"></div>
   <div class="aurora-orb orb-2"></div>
   <div class="aurora-orb orb-3"></div>
 
-  <!-- In-App Browser Escape Banner (Auto-shown only inside Instagram/Facebook/LinkedIn WebViews) -->
+  <!-- In-App Browser Detector -->
   <div id="inapp-banner" class="hidden relative z-40 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-200 backdrop-blur-md">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-      <span class="text-left">Using an in-app browser? Tap <strong>•••</strong> and choose <strong>Open in Browser</strong> for smoother links & discounts.</span>
-      <button id="dismiss-inapp" class="p-1 rounded hover:bg-white/10 text-amber-300 shrink-0" aria-label="Dismiss">
-        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-      </button>
+      <span class="text-left">Inside an in-app browser? Tap <strong>•••</strong> → <strong>Open in Browser</strong> for faster links & deals.</span>
+      <button id="dismiss-inapp" class="p-1 rounded hover:bg-white/10 text-amber-300 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
     </div>
   </div>
 
-  <!-- Top Utility Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/35 border-b border-white/10">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/40 border-b border-white/10">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
-      <!-- Triple-click this status badge to unlock Stealth Admin YAML Editor -->
-      <button id="admin-secret-trigger" type="button" class="flex items-center gap-2 text-left cursor-default select-none" title="Hub Status">
+      <!-- Triple-click to unlock Stealth Admin YAML Editor -->
+      <button id="admin-secret-trigger" type="button" class="flex items-center gap-2 text-left cursor-default select-none">
         <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="source-indicator" class="font-mono-code text-slate-300">Connecting...</span>
+        <span id="source-indicator" class="font-mono-code text-slate-300">Loading...</span>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btn-share" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Share & QR Code">
+        <button id="btn-vcard" class="hidden px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Save Contact">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span class="hidden sm:inline">Save</span>
+        </button>
+
+        <button id="btn-share" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Share & QR">
           <i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-400"></i>
           <span class="hidden sm:inline">Share</span>
         </button>
@@ -163,12 +158,11 @@
           <span id="theme-label" class="capitalize hidden sm:inline">Cyberpunk</span>
         </button>
 
-        <button id="btn-analytics" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="View Live Stats">
+        <button id="btn-analytics" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Stats">
           <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-purple-400"></i>
           <span id="top-visitor-count" class="font-mono-code">1</span>
         </button>
 
-        <!-- Hidden by default for public visitors; shown with ?admin=1 or triple-click -->
         <button id="btn-config" class="hidden px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 flex items-center gap-1.5 font-medium transition">
           <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
           <span>YAML</span>
@@ -179,11 +173,16 @@
 
   <!-- Main Content -->
   <main class="relative z-10 max-w-2xl mx-auto px-4 pt-8 pb-20">
-    <section id="profile-section" class="text-center mb-7"></section>
-    <section id="socials-section" class="flex flex-wrap items-center justify-center gap-2.5 mb-7"></section>
-    <section id="featured-section" class="mb-7 hidden"></section>
+    <!-- Profile Header with Random Multi-Platform Avatar -->
+    <section id="profile-section" class="text-center mb-6"></section>
 
-    <!-- Search & Smart Conditional Category Tabs -->
+    <!-- Primary Umbrella Social Icons -->
+    <section id="socials-section" class="flex flex-wrap items-center justify-center gap-2 mb-7"></section>
+
+    <!-- Top-3 Multi-Platform Featured Carousel -->
+    <section id="carousel-section" class="mb-7 hidden"></section>
+
+    <!-- Dual-Layer Navigation: Pillar Tabs + Search + Platform Chips -->
     <section class="mb-6 space-y-3">
       <div id="category-tabs-wrapper" class="flex items-center justify-start gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
@@ -192,14 +191,19 @@
         <input
           id="search-input"
           type="text"
-          placeholder="Search channels, gear, blogs, or coupon codes..."
+          placeholder="Search 35+ channels, blogs, handles, or deals... (Press /)"
           class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white placeholder-slate-400 backdrop-blur-md transition"
         />
-        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="Clear search">
+        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+
+      <div id="platform-chips-wrapper" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
+
+    <!-- Live Affiliate Deals Feed (Auto-shown inside Affiliate tab) -->
+    <section id="live-affiliate-section" class="mb-6 hidden"></section>
 
     <!-- Dynamic Bento Grid -->
     <section id="bento-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></section>
@@ -210,44 +214,37 @@
         <p id="disclosure-text" class="text-xs text-amber-200/80 leading-relaxed"></p>
       </div>
       <p class="text-[11px] text-slate-500 font-mono-code">
-        Dynamic Bio Hub • GitHub Pages
+        Multi-Brand Creator OS • Powered by links.yaml on GitHub Pages
       </p>
     </footer>
   </main>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-xs text-cyan-200 shadow-2xl flex items-center gap-2 backdrop-blur-md">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
-    <span id="toast-message">Copied!</span>
+    <span id="toast-message">Done!</span>
   </div>
 
-  <!-- Share & QR Code Modal -->
+  <!-- Share & QR Modal -->
   <div id="share-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <h3 class="font-display font-bold text-base flex items-center gap-2">
           <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
-          <span>Share This Hub</span>
+          <span>Share Creator Hub</span>
         </h3>
-        <button data-close-modal="share-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button data-close-modal="share-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-
-      <div class="bg-white p-3 rounded-xl inline-block mx-auto shadow-inner">
+      <div class="bg-white p-3 rounded-xl inline-block mx-auto">
         <img id="qr-image" src="" alt="QR Code" class="w-44 h-44" />
       </div>
-
       <p id="share-url-display" class="text-xs font-mono-code text-slate-400 truncate px-2"></p>
-
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button id="btn-copy-page-url" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
-          <span>Copy Link</span>
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i><span>Copy Link</span>
         </button>
         <button id="btn-native-share" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-          <span>Share</span>
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share</span>
         </button>
       </div>
     </div>
@@ -261,11 +258,8 @@
           <i data-lucide="activity" class="w-5 h-5 text-purple-400"></i>
           <h3 class="font-display font-bold text-lg">Visitor & Click Analytics</h3>
         </div>
-        <button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-
       <div class="grid grid-cols-3 gap-3 text-center">
         <div class="p-3 rounded-xl bg-white/5 border border-white/10">
           <div id="stat-visitors" class="font-display text-2xl font-bold text-cyan-400">1</div>
@@ -280,10 +274,9 @@
           <div class="text-[11px] text-slate-400 mt-0.5">Click Rate</div>
         </div>
       </div>
-
       <div>
         <div class="text-xs font-medium text-slate-300 mb-2.5 flex items-center justify-between">
-          <span>Per-Button Click Breakdown</span>
+          <span>Top Clicked Links</span>
           <span id="analytics-mode-badge" class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300">Local Mode</span>
         </div>
         <div id="click-breakdown-list" class="space-y-2.5"></div>
@@ -291,7 +284,7 @@
     </div>
   </div>
 
-  <!-- Admin YAML Editor Modal -->
+  <!-- Admin YAML Modal -->
   <div id="config-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
@@ -300,30 +293,18 @@
             <i data-lucide="file-code" class="w-5 h-5 text-cyan-400"></i>
             <span>Admin YAML Sandbox</span>
           </h3>
-          <p class="text-xs text-slate-400 mt-0.5">Test changes live here, then copy and commit into <code class="text-cyan-300">links.yaml</code> on GitHub.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Test changes live here, then copy into <code class="text-cyan-300">links.yaml</code> on GitHub.</p>
         </div>
-        <button data-close-modal="config-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button data-close-modal="config-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-
-      <textarea
-        id="yaml-editor"
-        spellcheck="false"
-        class="w-full flex-1 min-h-[320px] p-3.5 rounded-xl bg-black/60 border border-white/15 font-mono-code text-xs text-cyan-100 focus:outline-none focus:border-cyan-400 resize-none leading-relaxed"
-      ></textarea>
-
+      <textarea id="yaml-editor" spellcheck="false" class="w-full flex-1 min-h-[320px] p-3.5 rounded-xl bg-black/60 border border-white/15 font-mono-code text-xs text-cyan-100 focus:outline-none focus:border-cyan-400 resize-none leading-relaxed"></textarea>
       <div id="yaml-error" class="hidden mt-2 text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2 font-mono-code"></div>
-
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-white/10">
         <button id="btn-copy-yaml" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center gap-1.5 transition">
-          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i>
-          <span>Copy links.yaml</span>
+          <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i><span>Copy links.yaml</span>
         </button>
-
         <button id="btn-apply-yaml" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center gap-1.5 transition">
-          <i data-lucide="play" class="w-3.5 h-3.5"></i>
-          <span>Apply Live Preview</span>
+          <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Apply Live Preview</span>
         </button>
       </div>
     </div>
@@ -334,41 +315,30 @@
     import { getFirestore, doc, getDoc, setDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
-    const DEFAULT_YAML = `profile:
-  name: "Your Name"
-  handle: "@yourhandle"
-  bio: "Tech Lead, AI Educator & Motorcycle Enthusiast"
-  avatarSource: "github"
-  avatarHandle: "torvalds"
-  avatarFallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
-  verified: true
-  location: "India"
-  status: "Create links.yaml in your repo to customize!"
-theme: "cyberpunk"
-categories:
-  - id: "all"
-    label: "All"
-  - id: "socials"
-    label: "Social Channels 🌐"
-links:
-  - id: "yt-main"
-    title: "Subscribe on YouTube"
-    subtitle: "Add your links.yaml file to populate your hub"
-    url: "https://youtube.com"
-    category: "socials"
-    size: "large"
-    icon: "youtube"
-    accent: "#ef4444"`;
-
     let appConfig = {};
     let activeCategory = "all";
+    let activePlatform = "all";
     let searchQuery = "";
     let statsData = { uniqueVisitors: 1, clicks: {} };
     let firestoreDb = null;
+
+    // Avatar Pool State
+    let activeAvatarPool = [];
+    let currentAvatarIndex = 0;
+
+    // Carousel State
+    let carouselIndex = 0;
+    let carouselTimer = null;
+    let carouselPaused = false;
+    let touchStartX = 0;
+
+    // Affiliate Live Feed Cache
+    let liveAffiliateItems = null;
+    let isFetchingFeeds = false;
+
     let secretTapCount = 0;
     let secretTapTimer = null;
 
-    // Safe HTML escaper to prevent XSS or broken DOM attributes
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -378,7 +348,6 @@ links:
         .replace(/'/g, "&#39;");
     }
 
-    // Safe Clipboard helper (Works in Instagram/Facebook WebViews where navigator.clipboard fails)
     async function safeCopy(text, successMsg) {
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -399,7 +368,7 @@ links:
         document.body.removeChild(ta);
         showToast(successMsg);
       } catch (err) {
-        showToast("Copy blocked by browser — please copy manually.");
+        showToast("Please copy manually.");
       }
     }
 
@@ -411,30 +380,20 @@ links:
       window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
     }
 
-    // Detect Instagram / Facebook / LinkedIn in-app browsers
     function detectInAppBrowser() {
-      const ua = navigator.userAgent || "";
-      if (/Instagram|FBAN|FBAV|LinkedInApp/i.test(ua)) {
+      if (/Instagram|FBAN|FBAV|LinkedInApp/i.test(navigator.userAgent || "")) {
         document.getElementById("inapp-banner").classList.remove("hidden");
       }
     }
 
-    // Check if scheduled link is currently active
     function isLinkActiveNow(item) {
       const now = Date.now();
-      if (item.startsAt) {
-        const start = Date.parse(item.startsAt);
-        if (!Number.isNaN(start) && now < start) return false;
-      }
-      if (item.expiresAt) {
-        const end = Date.parse(item.expiresAt + "T23:59:59");
-        if (!Number.isNaN(end) && now > end) return false;
-      }
+      if (item.startsAt && now < Date.parse(item.startsAt)) return false;
+      if (item.expiresAt && now > Date.parse(item.expiresAt + "T23:59:59")) return false;
       return true;
     }
 
-    // Safe URL normalizer + optional UTM builder
-    function buildOutboundUrl(rawUrl, item) {
+    function buildOutboundUrl(rawUrl, item = {}) {
       if (!rawUrl) return "#";
       let normalized = rawUrl.trim();
       if (!/^https?:\/\//i.test(normalized) && !normalized.startsWith("mailto:")) {
@@ -453,46 +412,374 @@ links:
       return normalized;
     }
 
-    function resolveLiveAvatarUrl(profile = {}) {
-      const source = (profile.avatarSource || "custom").toLowerCase().trim();
-      const handle = (profile.avatarHandle || "").replace(/^@/, "").trim();
-      const fallback = profile.avatarFallback || profile.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
-      if (!handle || source === "custom") return fallback;
-      if (source === "github") return `https://github.com/${encodeURIComponent(handle)}.png?size=300`;
-      return `https://unavatar.io/${encodeURIComponent(source)}/${encodeURIComponent(handle)}?fallback=${encodeURIComponent(fallback)}`;
+    // --- RANDOM MULTI-PLATFORM AVATAR ENGINE ---
+    function resolveSourceAvatarUrl(src) {
+      if (src.directUrl && src.directUrl.trim()) return src.directUrl.trim();
+      const p = (src.platform || "").toLowerCase().trim();
+      const h = (src.handle || "").replace(/^@/, "").trim();
+      if (!h) return "";
+      if (p === "github") return `https://github.com/${encodeURIComponent(h)}.png?size=300`;
+      // unavatar.io supports youtube, instagram, facebook, linkedin, x, twitter
+      return `https://unavatar.io/${encodeURIComponent(p)}/${encodeURIComponent(h)}?fallback=false`;
     }
 
+    function buildAvatarPool() {
+      const poolCfg = appConfig.avatarPool || {};
+      const enabled = (poolCfg.sources || []).filter(s => s && s.enabled !== false && (s.directUrl || s.handle));
+      activeAvatarPool = [...enabled];
+      if ((poolCfg.mode || "random") === "random" && activeAvatarPool.length > 1) {
+        for (let i = activeAvatarPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [activeAvatarPool[i], activeAvatarPool[j]] = [activeAvatarPool[j], activeAvatarPool[i]];
+        }
+      }
+      currentAvatarIndex = 0;
+    }
+
+    function renderProfile() {
+      const p = appConfig.profile || {};
+      const poolCfg = appConfig.avatarPool || {};
+      const fallback = poolCfg.fallback || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
+
+      const currentSrc = activeAvatarPool[currentAvatarIndex];
+      const imgUrl = currentSrc ? resolveSourceAvatarUrl(currentSrc) : fallback;
+      const srcLabel = currentSrc ? currentSrc.label : "Profile";
+
+      const section = document.getElementById("profile-section");
+      section.innerHTML = `
+        <div class="relative inline-block mb-3 group">
+          <img
+            id="profile-avatar-img"
+            src="${escapeHtml(imgUrl)}"
+            alt="${escapeHtml(p.name || 'Creator')}"
+            class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/60 shadow-xl mx-auto bg-slate-800 transition group-hover:scale-105"
+          />
+          ${p.verified ? `
+            <span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg" title="Verified">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+            </span>` : ""}
+          ${activeAvatarPool.length > 1 ? `
+            <button id="btn-shuffle-avatar" type="button" title="Switch Avatar Photo (${escapeHtml(srcLabel)})" class="absolute -top-1 -right-1 bg-slate-900/90 hover:bg-cyan-500 hover:text-black text-cyan-300 border border-white/20 p-1.5 rounded-full shadow-lg transition">
+              <i data-lucide="shuffle" class="w-3 h-3"></i>
+            </button>` : ""}
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">${escapeHtml(p.name || "")}</h1>
+        <p class="text-xs font-mono-code text-cyan-400 mt-0.5">
+          ${escapeHtml(p.handle || "")} ${p.location ? `• ${escapeHtml(p.location)}` : ""}
+        </p>
+        ${p.role ? `<p class="text-xs font-medium text-slate-300 mt-1">${escapeHtml(p.role)}</p>` : ""}
+        <p class="text-sm text-slate-300/90 max-w-md mx-auto mt-1.5 leading-relaxed">${escapeHtml(p.bio || "")}</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+          ${p.status ? `
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+              <span>${escapeHtml(p.status)}</span>
+            </div>` : ""}
+          ${poolCfg.showSourceBadge && currentSrc ? `
+            <span id="avatar-source-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono-code text-slate-400">
+              <i data-lucide="camera" class="w-3 h-3 text-cyan-400"></i>
+              <span>Photo: ${escapeHtml(srcLabel)}</span>
+            </span>` : ""}
+        </div>
+      `;
+
+      // Automatic failover chain if a social platform blocks live image fetch
+      const img = document.getElementById("profile-avatar-img");
+      let attempts = 0;
+      img.addEventListener("error", () => {
+        attempts++;
+        if (attempts < activeAvatarPool.length) {
+          currentAvatarIndex = (currentAvatarIndex + 1) % activeAvatarPool.length;
+          const nextSrc = activeAvatarPool[currentAvatarIndex];
+          img.src = resolveSourceAvatarUrl(nextSrc);
+          const pill = document.getElementById("avatar-source-pill");
+          if (pill) pill.innerHTML = `<i data-lucide="camera" class="w-3 h-3 text-cyan-400"></i><span>Photo: ${escapeHtml(nextSrc.label)}</span>`;
+          lucide.createIcons();
+        } else if (img.src !== fallback) {
+          img.src = fallback;
+        }
+      });
+
+      const shuffleBtn = document.getElementById("btn-shuffle-avatar");
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener("click", () => {
+          currentAvatarIndex = (currentAvatarIndex + 1) % activeAvatarPool.length;
+          renderProfile();
+          lucide.createIcons();
+        });
+      }
+
+      document.getElementById("btn-vcard").classList.toggle("hidden", !p.vcard?.enabled);
+    }
+
+    // --- TOP-3 MULTI-PLATFORM FEATURED CAROUSEL ---
+    function renderCarousel() {
+      const cfg = appConfig.featuredCarousel;
+      const section = document.getElementById("carousel-section");
+      const items = (cfg?.items || []).filter(i => i && i.title);
+      if (!cfg?.enabled || items.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      if (carouselIndex >= items.length) carouselIndex = 0;
+      const item = items[carouselIndex];
+      const accent = item.accent || "#06b6d4";
+      const hasYtEmbed = item.type === "youtube" && item.youtubeId;
+
+      section.innerHTML = `
+        <div id="carousel-card" class="bento-card rounded-2xl p-4 sm:p-5" style="--card-accent: ${escapeHtml(accent)}; --card-glow: ${escapeHtml(accent)}33;">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background: ${escapeHtml(accent)}25; color: ${escapeHtml(accent)}">
+                ${escapeHtml(item.badge || `FEATURED ${carouselIndex + 1}/${items.length}`)}
+              </span>
+              <span class="text-[11px] font-mono-code text-slate-400">${escapeHtml(item.platform || "")}</span>
+            </div>
+
+            ${items.length > 1 ? `
+              <div class="flex items-center gap-1">
+                <button id="carousel-prev" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 transition" aria-label="Previous slide">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button id="carousel-next" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 transition" aria-label="Next slide">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>` : ""}
+          </div>
+
+          <h2 class="font-display font-bold text-lg text-white leading-snug">${escapeHtml(item.title)}</h2>
+          <p class="text-xs text-slate-300 mt-1 mb-3.5 leading-relaxed">${escapeHtml(item.subtitle || "")}</p>
+
+          ${hasYtEmbed ? `
+            <div id="yt-lazy-box" class="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black mb-3.5 cursor-pointer group">
+              <img src="https://img.youtube.com/vi/${encodeURIComponent(item.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                <div class="w-14 h-14 rounded-full bg-red-600/90 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl transition">
+                  <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                </div>
+              </div>
+            </div>` : ""}
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-1.5">
+              ${items.map((_, idx) => `
+                <button data-slide-idx="${idx}" class="carousel-dot h-1.5 rounded-full transition-all ${idx === carouselIndex ? "w-6 bg-cyan-400" : "w-1.5 bg-white/25 hover:bg-white/50"}" aria-label="Slide ${idx + 1}"></button>
+              `).join("")}
+            </div>
+
+            <a
+              href="${escapeHtml(buildOutboundUrl(item.url, { id: item.id, skipUtm: true }))}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-id="${escapeHtml(item.id || `featured-${carouselIndex}`)}"
+              class="trackable-link px-3.5 py-1.5 rounded-xl text-xs font-semibold text-black flex items-center gap-1.5 transition"
+              style="background: ${escapeHtml(accent)}"
+            >
+              <span>${escapeHtml(item.cta || "Explore")}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      `;
+
+      // Wire Carousel Controls
+      const card = document.getElementById("carousel-card");
+      card.addEventListener("mouseenter", () => { carouselPaused = true; });
+      card.addEventListener("mouseleave", () => { carouselPaused = false; });
+      card.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      card.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          carouselIndex = (carouselIndex + (dx < 0 ? 1 : -1) + items.length) % items.length;
+          renderCarousel();
+        }
+      }, { passive: true });
+
+      const ytBox = document.getElementById("yt-lazy-box");
+      if (ytBox) {
+        ytBox.addEventListener("click", () => {
+          carouselPaused = true;
+          ytBox.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(item.youtubeId)}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        });
+      }
+
+      document.getElementById("carousel-prev")?.addEventListener("click", () => {
+        carouselIndex = (carouselIndex - 1 + items.length) % items.length;
+        renderCarousel();
+      });
+      document.getElementById("carousel-next")?.addEventListener("click", () => {
+        carouselIndex = (carouselIndex + 1) % items.length;
+        renderCarousel();
+      });
+      section.querySelectorAll(".carousel-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          carouselIndex = Number(dot.getAttribute("data-slide-idx"));
+          renderCarousel();
+        });
+      });
+
+      lucide.createIcons();
+      startCarouselAutoplay();
+    }
+
+    function startCarouselAutoplay() {
+      clearInterval(carouselTimer);
+      const cfg = appConfig.featuredCarousel;
+      const items = cfg?.items || [];
+      if (!cfg?.enabled || items.length <= 1) return;
+      carouselTimer = setInterval(() => {
+        if (!carouselPaused) {
+          carouselIndex = (carouselIndex + 1) % items.length;
+          renderCarousel();
+        }
+      }, cfg.autoPlayMs || 6500);
+    }
+
+    // --- LIVE AFFILIATE DEALS FEED (Tumblr / Blogger / Optional RSS) ---
+    async function loadLiveAffiliateFeeds() {
+      const section = document.getElementById("live-affiliate-section");
+      const cfg = appConfig.affiliateFeeds;
+      if (activeCategory !== "affiliate" || !cfg?.enabled) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+
+      if (liveAffiliateItems !== null) {
+        renderLiveAffiliateCards(liveAffiliateItems);
+        return;
+      }
+
+      // Check 10-min sessionStorage cache
+      try {
+        const cached = sessionStorage.getItem("affiliate_live_feed_v1");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed.ts < 600000) {
+            liveAffiliateItems = parsed.items;
+            renderLiveAffiliateCards(liveAffiliateItems);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      if (isFetchingFeeds) return;
+      isFetchingFeeds = true;
+
+      section.innerHTML = `
+        <div class="bento-card rounded-2xl p-4 text-xs text-slate-300 flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>Fetching latest live posts from YourMarketMate, PrimePromotions & Blogger...</span>
+        </div>`;
+
+      const rssSources = (cfg.sources || []).filter(s => s.rssUrl && s.rssUrl.trim());
+      const maxPer = cfg.maxItemsPerSource || 4;
+      const results = [];
+
+      await Promise.all(rssSources.map(async (src) => {
+        try {
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.rssUrl)}`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.status === "ok" && Array.isArray(data.items)) {
+            data.items.slice(0, maxPer).forEach(post => {
+              results.push({
+                title: post.title || "Latest Deal Post",
+                link: post.link,
+                pubDate: post.pubDate ? new Date(post.pubDate.replace(" ", "T")).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Latest",
+                sourceName: src.name,
+                accent: src.accent || "#f97316",
+                timestamp: post.pubDate ? Date.parse(post.pubDate.replace(" ", "T")) || 0 : 0
+              });
+            });
+          }
+        } catch (e) {}
+      }));
+
+      results.sort((a, b) => b.timestamp - a.timestamp);
+      liveAffiliateItems = results.slice(0, 6);
+      isFetchingFeeds = false;
+
+      try {
+        sessionStorage.setItem("affiliate_live_feed_v1", JSON.stringify({ ts: Date.now(), items: liveAffiliateItems }));
+      } catch (e) {}
+
+      renderLiveAffiliateCards(liveAffiliateItems);
+    }
+
+    function renderLiveAffiliateCards(items) {
+      const section = document.getElementById("live-affiliate-section");
+      if (!items || items.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.innerHTML = `
+        <div class="bento-card rounded-2xl p-4 space-y-3 border-amber-500/25">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <h3 class="font-display font-bold text-sm text-white">Latest Live Deals & Posts</h3>
+            </div>
+            <span class="text-[10px] font-mono-code text-slate-400">Auto-synced</span>
+          </div>
+
+          <div class="space-y-2">
+            ${items.map((post, idx) => `
+              <a
+                href="${escapeHtml(post.link)}"
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                data-track-id="live-deal-${idx}"
+                class="trackable-link flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-amber-400/40 transition group"
+              >
+                <div class="min-w-0">
+                  <div class="text-xs font-medium text-slate-100 group-hover:text-cyan-300 truncate">${escapeHtml(post.title)}</div>
+                  <div class="text-[10px] font-mono-code text-slate-400 mt-0.5 flex items-center gap-2">
+                    <span style="color: ${escapeHtml(post.accent)}">${escapeHtml(post.sourceName)}</span>
+                    <span>• ${escapeHtml(post.pubDate)}</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-cyan-300 shrink-0"></i>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // --- SEO ENTITY GRAPH (Auto-includes all 35+ links in sameAs) ---
     function applySEOConfig() {
       const seo = appConfig.seo || {};
       const profile = appConfig.profile || {};
-      const socials = appConfig.socials || [];
-      const liveAvatar = resolveLiveAvatarUrl(profile);
+      const allUrls = [
+        ...(appConfig.socials || []).map(s => s.url),
+        ...(appConfig.links || []).filter(l => l.category !== "affiliate").map(l => l.url)
+      ].filter(Boolean);
+      const uniqueSameAs = [...new Set(allUrls)];
 
       const pageTitle = seo.title || `${profile.name || "Creator"} — Official Links`;
-      const pageDesc = seo.description || profile.bio || "Official links and resources.";
+      const pageDesc = seo.description || profile.bio || "";
       const canonical = seo.canonicalUrl || window.location.origin + window.location.pathname;
-      const ogImage = seo.ogImage || liveAvatar;
 
       document.title = pageTitle;
-      const setMeta = (id, attr, val) => {
-        const el = document.getElementById(id);
-        if (el && val !== undefined) el.setAttribute(attr, val);
-      };
-
+      const setMeta = (id, attr, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.setAttribute(attr, val); };
       setMeta("meta-desc", "content", pageDesc);
       setMeta("meta-keywords", "content", seo.keywords || "");
       setMeta("meta-robots", "content", seo.robots || "index, follow");
       setMeta("meta-canonical", "href", canonical);
       setMeta("og-title", "content", pageTitle);
       setMeta("og-desc", "content", pageDesc);
-      setMeta("og-image", "content", ogImage);
       setMeta("og-url", "content", canonical);
-      setMeta("tw-site", "content", seo.twitterHandle || profile.handle || "");
-      setMeta("tw-title", "content", pageTitle);
-      setMeta("tw-desc", "content", pageDesc);
-      setMeta("tw-image", "content", ogImage);
 
-      const schemaPayload = {
+      document.getElementById("schema-jsonld").textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": canonical,
@@ -500,302 +787,154 @@ links:
         "description": pageDesc,
         "mainEntity": {
           "@type": "Person",
-          "name": profile.name || "Creator",
-          "alternateName": profile.handle || "",
+          "name": profile.name || "Ujas Dubal",
+          "alternateName": profile.handle || "@ujasveil",
           "description": profile.bio || "",
-          "image": liveAvatar,
           "url": canonical,
-          "sameAs": socials.map(s => s.url).filter(Boolean)
+          "sameAs": uniqueSameAs
         }
-      };
-      document.getElementById("schema-jsonld").textContent = JSON.stringify(schemaPayload, null, 2);
+      }, null, 2);
     }
 
-    function loadLocalStats() {
-      try {
-        const saved = localStorage.getItem("bento_hub_stats_v2");
-        if (saved) statsData = JSON.parse(saved);
-      } catch (e) {}
-      updateStatsUI();
-    }
-
-    function saveLocalStats() {
-      try {
-        localStorage.setItem("bento_hub_stats_v2", JSON.stringify(statsData));
-      } catch (e) {}
-      updateStatsUI();
-    }
-
-    async function initFirebaseIfConfigured(analyticsCfg) {
-      const badge = document.getElementById("analytics-mode-badge");
-      if (!analyticsCfg?.enabled || !analyticsCfg.firebaseConfig?.projectId) {
-        badge.textContent = "Local Storage Mode";
-        return;
-      }
-      try {
-        const app = initializeApp(analyticsCfg.firebaseConfig);
-        const auth = getAuth(app);
-        firestoreDb = getFirestore(app);
-        const cred = await signInAnonymously(auth);
-        badge.textContent = "Firebase Live";
-        badge.className = "font-mono-code text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300";
-
-        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
-        const visitorRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
-        const visitorSnap = await getDoc(visitorRef);
-        if (!visitorSnap.exists()) {
-          await setDoc(visitorRef, { firstSeen: Date.now() });
-          await setDoc(statsRef, { uniqueVisitors: increment(1) }, { merge: true });
-        }
-
-        onSnapshot(statsRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            statsData.uniqueVisitors = data.uniqueVisitors || 1;
-            statsData.clicks = data.clicks || {};
-            updateStatsUI();
-            renderBentoGrid();
-          }
-        });
-      } catch (err) {
-        console.warn("Firebase fallback:", err.message);
-      }
-    }
-
-    function recordClick(linkId) {
-      if (!linkId) return;
-      statsData.clicks[linkId] = (statsData.clicks[linkId] || 0) + 1;
-      saveLocalStats();
-      renderBentoGrid();
-
-      if (firestoreDb) {
-        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
-        setDoc(statsRef, { clicks: { [linkId]: increment(1) } }, { merge: true }).catch(() => {});
-      }
-    }
-
+    // --- CATEGORIES & PLATFORM CHIPS ---
     function getActiveLinks() {
       return (appConfig.links || []).filter(l => l && l.title && l.url && isLinkActiveNow(l));
     }
 
-    function applyTheme(themeName) {
-      document.documentElement.setAttribute("data-theme", themeName);
-      document.getElementById("theme-label").textContent = themeName;
-    }
-
-    function renderProfile() {
-      const p = appConfig.profile || {};
-      const liveAvatar = resolveLiveAvatarUrl(p);
-      const fallback = p.avatarFallback || p.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
-
-      const section = document.getElementById("profile-section");
-      section.innerHTML = `
-        <div class="relative inline-block mb-3 group">
-          <img
-            id="profile-avatar-img"
-            src="${escapeHtml(liveAvatar)}"
-            alt="${escapeHtml(p.name || 'Avatar')}"
-            class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/50 shadow-xl mx-auto bg-slate-800 transition group-hover:scale-105"
-          />
-          ${p.verified ? `
-            <span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg" title="Verified">
-              <i data-lucide="badge-check" class="w-4 h-4"></i>
-            </span>` : ""}
-        </div>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">${escapeHtml(p.name || "")}</h1>
-        <p class="text-xs font-mono-code text-cyan-400 mt-0.5">${escapeHtml(p.handle || "")} ${p.location ? `• ${escapeHtml(p.location)}` : ""}</p>
-        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2">${escapeHtml(p.bio || "")}</p>
-        ${p.status ? `
-          <div class="inline-flex items-center gap-2 mt-3 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
-            <span>${escapeHtml(p.status)}</span>
-          </div>` : ""}
-      `;
-
-      const img = document.getElementById("profile-avatar-img");
-      img.addEventListener("error", () => {
-        if (img.src !== fallback) img.src = fallback;
-      }, { once: true });
-    }
-
     function renderSocials() {
       const socials = appConfig.socials || [];
-      const container = document.getElementById("socials-section");
-      container.innerHTML = socials.map((s, idx) => {
-        const trackId = `social-${s.platform || idx}`;
-        return `
-          <a
-            href="${escapeHtml(buildOutboundUrl(s.url, { id: trackId, skipUtm: true }))}"
-            target="_blank"
-            rel="noopener noreferrer me"
-            data-track-id="${escapeHtml(trackId)}"
-            class="trackable-link px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-xs font-medium text-slate-200 flex items-center gap-2 transition"
-          >
-            <i data-lucide="${escapeHtml(s.platform || 'link')}" class="w-4 h-4 text-cyan-400"></i>
-            <span>${escapeHtml(s.label || s.platform)}</span>
-          </a>`;
-      }).join("");
-    }
-
-    function renderFeatured() {
-      const f = appConfig.featured;
-      const section = document.getElementById("featured-section");
-      if (!f || !f.enabled) {
-        section.classList.add("hidden");
-        return;
-      }
-      section.classList.remove("hidden");
-      section.innerHTML = `
-        <div class="bento-card rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold bg-red-500/20 text-red-300 border border-red-500/30">
-              ${escapeHtml(f.badge || "FEATURED")}
-            </span>
-            <a href="${escapeHtml(buildOutboundUrl(f.url, { id: 'featured-video', skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="featured-video" class="trackable-link text-xs text-cyan-400 hover:underline flex items-center gap-1">
-              <span>Watch on YouTube</span>
-              <i data-lucide="external-link" class="w-3 h-3"></i>
-            </a>
-          </div>
-          <h2 class="font-display font-bold text-base sm:text-lg text-white">${escapeHtml(f.title || "")}</h2>
-          <p class="text-xs text-slate-400 mb-3">${escapeHtml(f.subtitle || "")}</p>
-          ${f.youtubeId ? `
-            <div class="aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black">
-              <iframe
-                class="w-full h-full"
-                src="https://www.youtube.com/embed/${encodeURIComponent(f.youtubeId)}"
-                title="${escapeHtml(f.title || 'Featured Video')}"
-                loading="lazy"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>` : ""}
-        </div>`;
+      document.getElementById("socials-section").innerHTML = socials.map((s, idx) => `
+        <a
+          href="${escapeHtml(buildOutboundUrl(s.url, { id: `social-${idx}`, skipUtm: true }))}"
+          target="_blank"
+          rel="noopener noreferrer me"
+          data-track-id="social-${escapeHtml(s.platform || idx)}"
+          class="trackable-link px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition"
+        >
+          <i data-lucide="${escapeHtml(s.platform || 'link')}" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>${escapeHtml(s.label || s.platform)}</span>
+        </a>
+      `).join("");
     }
 
     function renderCategories() {
       const allLinks = getActiveLinks();
-      const rawCats = appConfig.categories || [
-        { id: "all", label: "All" },
-        { id: "socials", label: "Social Channels 🌐" },
-        { id: "affiliate", label: "Affiliate Gear 🛒" },
-        { id: "blog", label: "Blogs & Guides ✍️" }
-      ];
-
-      const sortedCats = [...rawCats].sort((a, b) => {
-        const rank = (id) => id === "all" ? 0 : id === "socials" ? 1 : 2;
-        return rank(a.id) - rank(b.id);
-      });
-
-      const availableCats = sortedCats.filter(cat =>
+      const rawCats = appConfig.categories || [{ id: "all", label: "All" }];
+      const available = rawCats.filter(cat =>
         cat.id === "all" ? allLinks.length > 0 : allLinks.some(l => l.category === cat.id)
       );
 
-      if (!availableCats.some(c => c.id === activeCategory)) {
-        activeCategory = "all";
-      }
+      if (!available.some(c => c.id === activeCategory)) activeCategory = "all";
 
       const wrapper = document.getElementById("category-tabs-wrapper");
-      if (availableCats.length <= 2) {
+      if (available.length <= 2) {
         wrapper.classList.add("hidden");
         wrapper.innerHTML = "";
         return;
       }
 
       wrapper.classList.remove("hidden");
-      wrapper.innerHTML = availableCats.map(cat => {
+      wrapper.innerHTML = available.map(cat => {
         const count = cat.id === "all" ? allLinks.length : allLinks.filter(l => l.category === cat.id).length;
         const isActive = activeCategory === cat.id;
         return `
-          <button
-            data-cat-id="${escapeHtml(cat.id)}"
-            class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition ${
-              isActive
-                ? "bg-cyan-500 text-black font-semibold shadow-lg shadow-cyan-500/20"
-                : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
-            }"
-          >
+          <button data-cat-id="${escapeHtml(cat.id)}" class="cat-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 transition ${
+            isActive ? "bg-cyan-500 text-black font-semibold shadow-lg shadow-cyan-500/20" : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
+          }">
             <span>${escapeHtml(cat.label)}</span>
             <span class="text-[10px] px-1.5 rounded-full ${isActive ? "bg-black/20 text-black" : "bg-white/10 text-slate-400"}">${count}</span>
           </button>`;
       }).join("");
     }
 
-    function renderBentoGrid() {
-      const rawLinks = getActiveLinks();
-      const ordered = [...rawLinks].sort((a, b) => {
-        if (activeCategory !== "all") return 0;
-        const rank = (cat) => cat === "socials" ? 0 : 1;
-        return rank(a.category) - rank(b.category);
-      });
+    function renderPlatformChips() {
+      const linksInCat = getActiveLinks().filter(l => activeCategory === "all" || l.category === activeCategory);
+      const platforms = [...new Set(linksInCat.map(l => (l.platform || "").toLowerCase()).filter(Boolean))];
+      const wrapper = document.getElementById("platform-chips-wrapper");
 
-      const filtered = ordered.filter(item => {
-        const matchesCat = activeCategory === "all" || item.category === activeCategory;
-        const q = searchQuery;
-        const matchesQuery = !q ||
-          (item.title && item.title.toLowerCase().includes(q)) ||
-          (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
-          (item.coupon && item.coupon.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
-      });
-
-      const grid = document.getElementById("bento-grid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No matching links found.</div>`;
+      if (platforms.length <= 1) {
+        activePlatform = "all";
+        wrapper.classList.add("hidden");
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
+      if (activePlatform !== "all" && !platforms.includes(activePlatform)) activePlatform = "all";
+      wrapper.classList.remove("hidden");
+
+      const allChips = ["all", ...platforms];
+      wrapper.innerHTML = allChips.map(p => {
+        const isActive = activePlatform === p;
+        const label = p === "all" ? "All Platforms" : p.charAt(0).toUpperCase() + p.slice(1);
+        return `
+          <button data-platform-id="${escapeHtml(p)}" class="platform-chip-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code whitespace-nowrap transition ${
+            isActive ? "bg-white/20 text-white border border-cyan-400/50" : "bg-white/5 hover:bg-white/10 text-slate-400 border border-white/5"
+          }">
+            ${escapeHtml(label)}
+          </button>`;
+      }).join("");
+    }
+
+    function renderBentoGrid() {
+      const links = getActiveLinks().filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchPlat = activePlatform === "all" || (item.platform || "").toLowerCase() === activePlatform;
+        const q = searchQuery;
+        const matchQ = !q ||
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.subtitle || "").toLowerCase().includes(q) ||
+          (item.badge || "").toLowerCase().includes(q) ||
+          (item.platform || "").toLowerCase().includes(q);
+        return matchCat && matchPlat && matchQ;
+      });
+
+      const grid = document.getElementById("bento-grid");
+      if (links.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No matching accounts or links found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = links.map(item => {
         const isLarge = item.size === "large";
         const clicks = statsData.clicks[item.id] || 0;
         const accent = item.accent || "#06b6d4";
         const isAffiliate = item.category === "affiliate";
-        const href = buildOutboundUrl(item.url, item);
 
         return `
           <a
-            href="${escapeHtml(href)}"
+            href="${escapeHtml(buildOutboundUrl(item.url, item))}"
             target="_blank"
             rel="${isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}"
             data-track-id="${escapeHtml(item.id)}"
             style="--card-accent: ${escapeHtml(accent)}; --card-glow: ${escapeHtml(accent)}33;"
-            class="trackable-link tilt-card bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group ${isLarge ? "sm:col-span-2" : "col-span-1"}"
+            class="trackable-link tilt-card bento-card rounded-2xl p-4 flex flex-col justify-between group ${isLarge ? "sm:col-span-2" : "col-span-1"}"
           >
             <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15" style="background: ${escapeHtml(accent)}22; color: ${escapeHtml(accent)}">
-                  <i data-lucide="${escapeHtml(item.icon || 'link')}" class="w-5 h-5"></i>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/15 shrink-0" style="background: ${escapeHtml(accent)}22; color: ${escapeHtml(accent)}">
+                  <i data-lucide="${escapeHtml(item.icon || 'link')}" class="w-4 h-4"></i>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
                   ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background: ${escapeHtml(accent)}25; color: ${escapeHtml(accent)}">${escapeHtml(item.badge)}</span>` : ""}
                   ${item.price ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(item.price)}</span>` : ""}
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-mono-code bg-white/5 text-slate-300 border border-white/10">🔥 ${clicks}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code bg-white/5 text-slate-400 border border-white/10">🔥 ${clicks}</span>
                 </div>
               </div>
 
-              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
+              <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
                 <span>${escapeHtml(item.title)}</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0"></i>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0"></i>
               </h3>
-              <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(item.subtitle || "")}</p>
+              <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">${escapeHtml(item.subtitle || "")}</p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-              <div class="flex items-center gap-2">
-                ${item.readTime ? `<span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${escapeHtml(item.readTime)}</span>` : ""}
-                ${item.date ? `<span>• ${escapeHtml(item.date)}</span>` : ""}
-                ${!item.readTime && !item.date ? `<span class="capitalize">${escapeHtml(item.category || "link")}</span>` : ""}
-              </div>
-              ${item.coupon ? `
-                <button
-                  type="button"
-                  data-coupon="${escapeHtml(item.coupon)}"
-                  class="coupon-btn px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-300 font-mono-code text-[11px] flex items-center gap-1 transition"
-                >
-                  <i data-lucide="ticket" class="w-3 h-3"></i>
-                  <span>Code: ${escapeHtml(item.coupon)}</span>
-                </button>` : ""}
-            </div>
+            ${(item.readTime || item.coupon) ? `
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                <span>${escapeHtml(item.readTime || "")}</span>
+                ${item.coupon ? `
+                  <button type="button" data-coupon="${escapeHtml(item.coupon)}" class="coupon-btn px-2 py-0.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-300 font-mono-code text-[11px]">
+                    Code: ${escapeHtml(item.coupon)}
+                  </button>` : ""}
+              </div>` : ""}
           </a>`;
       }).join("");
 
@@ -803,30 +942,24 @@ links:
       attachDesktopTilt();
     }
 
-    // 3D Cursor Tilt & Spotlight (Desktop pointer devices only)
     function attachDesktopTilt() {
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       document.querySelectorAll(".tilt-card").forEach(card => {
         card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const rotateX = ((y / rect.height) - 0.5) * -6;
-          const rotateY = ((x / rect.width) - 0.5) * 6;
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
           card.style.setProperty("--mouse-x", `${x}px`);
           card.style.setProperty("--mouse-y", `${y}px`);
-          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+          card.style.transform = `perspective(700px) rotateX(${((y / r.height) - 0.5) * -5}deg) rotateY(${((x / r.width) - 0.5) * 5}deg) translateY(-2px)`;
         });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
       });
     }
 
     function renderConditionalAffiliateFooter() {
-      const hasAffiliates = getActiveLinks().some(l => (l.category || "").toLowerCase() === "affiliate");
+      const hasAffiliates = getActiveLinks().some(l => l.category === "affiliate");
       const box = document.getElementById("disclosure-box");
-      const text = appConfig.profile?.disclosure || "FTC Disclosure: Some links on this page are affiliate links. I may earn a small commission at no extra cost to you.";
+      const text = appConfig.profile?.disclosure || "";
       if (hasAffiliates && text) {
         document.getElementById("disclosure-text").textContent = text;
         box.classList.remove("hidden");
@@ -835,124 +968,189 @@ links:
       }
     }
 
+    // --- ANALYTICS (Local + Optional Firebase) ---
+    function loadLocalStats() {
+      try {
+        const saved = localStorage.getItem("bento_hub_stats_v3");
+        if (saved) statsData = JSON.parse(saved);
+      } catch (e) {}
+      updateStatsUI();
+    }
+
+    function recordClick(id) {
+      if (!id) return;
+      statsData.clicks[id] = (statsData.clicks[id] || 0) + 1;
+      try { localStorage.setItem("bento_hub_stats_v3", JSON.stringify(statsData)); } catch (e) {}
+      updateStatsUI();
+      renderBentoGrid();
+      if (firestoreDb) {
+        setDoc(doc(firestoreDb, "bento_analytics", "global_stats"), { clicks: { [id]: increment(1) } }, { merge: true }).catch(() => {});
+      }
+    }
+
+    async function initFirebaseIfConfigured(cfg) {
+      const badge = document.getElementById("analytics-mode-badge");
+      if (!cfg?.enabled || !cfg.firebaseConfig?.projectId) {
+        badge.textContent = "Local Mode";
+        return;
+      }
+      try {
+        const app = initializeApp(cfg.firebaseConfig);
+        const cred = await signInAnonymously(getAuth(app));
+        firestoreDb = getFirestore(app);
+        badge.textContent = "Firebase Live";
+        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
+        const visitorRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
+        if (!(await getDoc(visitorRef)).exists()) {
+          await setDoc(visitorRef, { firstSeen: Date.now() });
+          await setDoc(statsRef, { uniqueVisitors: increment(1) }, { merge: true });
+        }
+        onSnapshot(statsRef, (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            statsData.uniqueVisitors = d.uniqueVisitors || 1;
+            statsData.clicks = d.clicks || {};
+            updateStatsUI();
+            renderBentoGrid();
+          }
+        });
+      } catch (e) {}
+    }
+
     function updateStatsUI() {
-      const totalVisitors = statsData.uniqueVisitors || 1;
-      const totalClicks = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
-      const ctr = Math.min(100, Math.round((totalClicks / totalVisitors) * 100));
+      const v = statsData.uniqueVisitors || 1;
+      const c = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
+      document.getElementById("top-visitor-count").textContent = v;
+      document.getElementById("stat-visitors").textContent = v;
+      document.getElementById("stat-clicks").textContent = c;
+      document.getElementById("stat-ctr").textContent = `${Math.min(100, Math.round((c / v) * 100))}%`;
 
-      document.getElementById("top-visitor-count").textContent = totalVisitors;
-      document.getElementById("stat-visitors").textContent = totalVisitors;
-      document.getElementById("stat-clicks").textContent = totalClicks;
-      document.getElementById("stat-ctr").textContent = `${ctr}%`;
+      const ranked = getActiveLinks()
+        .map(l => ({ title: l.title, clicks: statsData.clicks[l.id] || 0 }))
+        .sort((a, b) => b.clicks - a.clicks)
+        .slice(0, 10);
+      const max = Math.max(1, ...ranked.map(r => r.clicks));
 
-      // Unified breakdown: Bento links + Social pills + Featured video
-      const items = [
-        ...getActiveLinks().map(l => ({ id: l.id, title: l.title })),
-        ...(appConfig.socials || []).map((s, idx) => ({ id: `social-${s.platform || idx}`, title: `Social Pill: ${s.label || s.platform}` })),
-        ...(appConfig.featured?.enabled ? [{ id: "featured-video", title: `Featured: ${appConfig.featured.title || "Video"}` }] : [])
-      ];
+      document.getElementById("click-breakdown-list").innerHTML = ranked.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-200 truncate pr-2">${escapeHtml(r.title)}</span>
+            <span class="font-mono-code text-cyan-400 shrink-0">${r.clicks}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" style="width: ${Math.round((r.clicks / max) * 100)}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      const maxClicks = Math.max(1, ...items.map(i => statsData.clicks[i.id] || 0));
-      document.getElementById("click-breakdown-list").innerHTML = items.map(item => {
-        const c = statsData.clicks[item.id] || 0;
-        const pct = Math.round((c / maxClicks) * 100);
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-200 font-medium truncate pr-2">${escapeHtml(item.title)}</span>
-              <span class="font-mono-code text-cyan-400 shrink-0">${c} clicks</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-            </div>
-          </div>`;
-      }).join("");
+    function downloadVCard() {
+      const vc = appConfig.profile?.vcard;
+      if (!vc) return;
+      const content = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${vc.fullName || appConfig.profile?.name || "Ujas Dubal"}`,
+        `ORG:${vc.org || ""}`,
+        `TITLE:${vc.title || ""}`,
+        `URL:${vc.website || window.location.href}`,
+        vc.linkedin ? `URL;type=LinkedIn:${vc.linkedin}` : "",
+        "END:VCARD"
+      ].filter(Boolean).join("\n");
+      const blob = new Blob([content], { type: "text/vcard" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Ujas_Dubal.vcf";
+      a.click();
+      showToast("Contact card saved!");
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("theme-label").textContent = t;
+    }
+
+    function renderAll() {
+      applyTheme(appConfig.theme || "cyberpunk");
+      applySEOConfig();
+      buildAvatarPool();
+      renderProfile();
+      renderSocials();
+      renderCarousel();
+      renderCategories();
+      renderPlatformChips();
+      renderBentoGrid();
+      loadLiveAffiliateFeeds();
+      renderConditionalAffiliateFooter();
+      updateStatsUI();
+      lucide.createIcons();
     }
 
     function openModal(id) {
       document.getElementById(id).classList.remove("hidden");
       if (id === "analytics-modal") updateStatsUI();
       if (id === "share-modal") {
-        const shareUrl = window.location.href.split("?")[0];
-        document.getElementById("share-url-display").textContent = shareUrl;
-        document.getElementById("qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(shareUrl)}`;
+        const url = window.location.href.split("?")[0];
+        document.getElementById("share-url-display").textContent = url;
+        document.getElementById("qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
       }
       lucide.createIcons();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
-    }
-
-    function renderAll() {
-      applyTheme(appConfig.theme || "cyberpunk");
-      applySEOConfig();
-      renderProfile();
-      renderSocials();
-      renderFeatured();
-      renderCategories();
-      renderBentoGrid();
-      renderConditionalAffiliateFooter();
-      updateStatsUI();
-      lucide.createIcons();
-    }
-
-    // Delegated Global Event Listeners
+    // Event Delegation
     document.addEventListener("click", (e) => {
-      const couponBtn = e.target.closest(".coupon-btn");
-      if (couponBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        const code = couponBtn.getAttribute("data-coupon");
-        safeCopy(code, `Coupon "${code}" copied!`);
+      const coupon = e.target.closest(".coupon-btn");
+      if (coupon) {
+        e.preventDefault(); e.stopPropagation();
+        safeCopy(coupon.getAttribute("data-coupon"), `Coupon "${coupon.getAttribute("data-coupon")}" copied!`);
         return;
       }
-
-      const trackLink = e.target.closest(".trackable-link");
-      if (trackLink) {
-        recordClick(trackLink.getAttribute("data-track-id"));
-        return;
-      }
+      const track = e.target.closest(".trackable-link");
+      if (track) { recordClick(track.getAttribute("data-track-id")); return; }
 
       const catBtn = e.target.closest(".cat-tab-btn");
       if (catBtn) {
         activeCategory = catBtn.getAttribute("data-cat-id");
+        activePlatform = "all";
         renderCategories();
+        renderPlatformChips();
+        renderBentoGrid();
+        loadLiveAffiliateFeeds();
+        return;
+      }
+      const platBtn = e.target.closest(".platform-chip-btn");
+      if (platBtn) {
+        activePlatform = platBtn.getAttribute("data-platform-id");
+        renderPlatformChips();
         renderBentoGrid();
         return;
       }
-
       const closeBtn = e.target.closest("[data-close-modal]");
-      if (closeBtn) {
-        closeModal(closeBtn.getAttribute("data-close-modal"));
-        return;
-      }
-
-      if (e.target.classList.contains("modal-backdrop")) {
-        e.target.classList.add("hidden");
-      }
+      if (closeBtn) { document.getElementById(closeBtn.getAttribute("data-close-modal")).classList.add("hidden"); return; }
+      if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden");
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
+      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        document.getElementById("search-input").focus();
       }
     });
 
+    document.getElementById("btn-vcard").addEventListener("click", downloadVCard);
     document.getElementById("btn-share").addEventListener("click", () => openModal("share-modal"));
     document.getElementById("btn-analytics").addEventListener("click", () => openModal("analytics-modal"));
     document.getElementById("btn-config").addEventListener("click", () => openModal("config-modal"));
     document.getElementById("dismiss-inapp").addEventListener("click", () => document.getElementById("inapp-banner").classList.add("hidden"));
 
     document.getElementById("btn-theme").addEventListener("click", () => {
-      const themes = ["cyberpunk", "sunset", "minimal"];
-      const current = document.documentElement.getAttribute("data-theme") || "cyberpunk";
-      const next = themes[(themes.indexOf(current) + 1) % themes.length];
+      const list = ["cyberpunk", "sunset", "minimal"];
+      const next = list[(list.indexOf(document.documentElement.getAttribute("data-theme") || "cyberpunk") + 1) % list.length];
       appConfig.theme = next;
       applyTheme(next);
     });
 
-    // Stealth Admin Trigger (Triple-click top-left status dot)
     document.getElementById("admin-secret-trigger").addEventListener("click", () => {
       secretTapCount++;
       clearTimeout(secretTapTimer);
@@ -965,96 +1163,67 @@ links:
       }
     });
 
-    // Search Input + Clear Button
     const searchInput = document.getElementById("search-input");
-    const clearSearch = document.getElementById("clear-search");
+    const clearBtn = document.getElementById("clear-search");
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value.trim().toLowerCase();
-      clearSearch.classList.toggle("hidden", !searchQuery);
+      clearBtn.classList.toggle("hidden", !searchQuery);
       renderBentoGrid();
     });
-    clearSearch.addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      clearSearch.classList.add("hidden");
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = ""; searchQuery = "";
+      clearBtn.classList.add("hidden");
       renderBentoGrid();
-      searchInput.focus();
     });
 
-    // Share Actions
-    document.getElementById("btn-copy-page-url").addEventListener("click", () => {
-      safeCopy(window.location.href.split("?")[0], "Hub URL copied to clipboard!");
-    });
+    document.getElementById("btn-copy-page-url").addEventListener("click", () => safeCopy(window.location.href.split("?")[0], "URL copied!"));
     document.getElementById("btn-native-share").addEventListener("click", async () => {
       const url = window.location.href.split("?")[0];
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: document.title, text: appConfig.profile?.bio || "", url });
-        } catch (e) {}
-      } else {
-        safeCopy(url, "Link copied — ready to share!");
-      }
+      if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (e) {} }
+      else safeCopy(url, "Link copied!");
     });
-
-    // YAML Modal Actions
-    document.getElementById("btn-copy-yaml").addEventListener("click", () => {
-      safeCopy(document.getElementById("yaml-editor").value, "links.yaml copied!");
-    });
+    document.getElementById("btn-copy-yaml").addEventListener("click", () => safeCopy(document.getElementById("yaml-editor").value, "links.yaml copied!"));
     document.getElementById("btn-apply-yaml").addEventListener("click", () => {
-      const raw = document.getElementById("yaml-editor").value;
       const errBox = document.getElementById("yaml-error");
       try {
-        const parsed = jsyaml.load(raw);
-        if (!parsed || typeof parsed !== "object") throw new Error("YAML document is empty.");
+        const parsed = jsyaml.load(document.getElementById("yaml-editor").value);
+        if (!parsed || typeof parsed !== "object") throw new Error("Empty YAML.");
         appConfig = parsed;
+        liveAffiliateItems = null;
         errBox.classList.add("hidden");
         renderAll();
-        closeModal("config-modal");
+        document.getElementById("config-modal").classList.add("hidden");
         showToast("Live preview updated!");
       } catch (e) {
-        errBox.textContent = `YAML Syntax Error: ${e.message}`;
+        errBox.textContent = `YAML Error: ${e.message}`;
         errBox.classList.remove("hidden");
       }
     });
 
-    // Bootstrap Application
-    async function initApp() {
+    async function init() {
       detectInAppBrowser();
       loadLocalStats();
-
-      // URL Params: ?admin=1 unlocks YAML editor; ?tab=affiliate deep-links category
       const params = new URLSearchParams(window.location.search);
-      if (params.get("admin") === "1") {
-        document.getElementById("btn-config").classList.remove("hidden");
-      }
-      if (params.get("tab")) {
-        activeCategory = params.get("tab").toLowerCase();
-      }
+      if (params.get("admin") === "1") document.getElementById("btn-config").classList.remove("hidden");
+      if (params.get("tab")) activeCategory = params.get("tab").toLowerCase();
 
       const indicator = document.getElementById("source-indicator");
       try {
         const res = await fetch(`./links.yaml?t=${Date.now()}`);
         if (res.ok) {
           const text = await res.text();
-          const parsed = jsyaml.load(text);
-          if (parsed && typeof parsed === "object") {
-            appConfig = parsed;
-            document.getElementById("yaml-editor").value = text;
-            indicator.textContent = "Live";
-            renderAll();
-            initFirebaseIfConfigured(appConfig.analytics);
-            return;
-          }
+          appConfig = jsyaml.load(text);
+          document.getElementById("yaml-editor").value = text;
+          indicator.textContent = "Live";
+          renderAll();
+          initFirebaseIfConfigured(appConfig.analytics);
+          return;
         }
       } catch (e) {}
-
-      appConfig = jsyaml.load(DEFAULT_YAML);
-      document.getElementById("yaml-editor").value = DEFAULT_YAML;
-      indicator.textContent = "Default Mode";
-      renderAll();
+      indicator.textContent = "Add links.yaml";
     }
 
-    initApp();
+    init();
   </script>
 </body>
 </html>
