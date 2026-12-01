@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="{{THEME}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Per-Page Static SEO & Social Preview Meta Tags (Baked at Build Time) -->
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESC}}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{CANONICAL_URL}}" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="{{SEO_TITLE}}" />
+  <meta property="og:description" content="{{SEO_DESC}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:url" content="{{CANONICAL_URL}}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="{{TWITTER_HANDLE}}" />
+  <meta name="twitter:title" content="{{SEO_TITLE}}" />
+  <meta name="twitter:description" content="{{SEO_DESC}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+  <script type="application/ld+json">{{SCHEMA_JSON}}</script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --bg-primary: #06070a; --card-bg: rgba(18, 21, 30, 0.68); --card-border: rgba(255, 255, 255, 0.09); --orb-1: #06b6d4; --orb-2: #a855f7; --orb-3: #ec4899; }
+    [data-theme="sunset"] { --bg-primary: #0f070a; --card-bg: rgba(31, 16, 22, 0.72); --card-border: rgba(251, 146, 60, 0.16); --orb-1: #f97316; --orb-2: #ec4899; --orb-3: #eab308; }
+    [data-theme="minimal"] { --bg-primary: #09090b; --card-bg: rgba(24, 24, 27, 0.82); --card-border: rgba(255, 255, 255, 0.12); --orb-1: #52525b; --orb-2: #3f3f46; --orb-3: #71717a; }
+    body { background-color: var(--bg-primary); color: #f8fafc; font-family: 'Inter', sans-serif; overflow-x: hidden; transition: background-color 0.4s ease; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .aurora-orb { position: fixed; border-radius: 9999px; filter: blur(110px); opacity: 0.24; pointer-events: none; z-index: 0; transition: background 0.6s ease; }
+    .orb-1 { width: 380px; height: 380px; background: var(--orb-1); top: -80px; left: -80px; animation: floatOrb 14s ease-in-out infinite alternate; }
+    .orb-2 { width: 420px; height: 420px; background: var(--orb-2); bottom: -100px; right: -80px; animation: floatOrb 18s ease-in-out infinite alternate-reverse; }
+    .orb-3 { width: 280px; height: 280px; background: var(--orb-3); top: 40%; left: 50%; transform: translate(-50%, -50%); animation: floatOrb 16s ease-in-out infinite alternate; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.08); } }
+    .bento-card { background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease; position: relative; overflow: hidden; }
+    .bento-card:hover { border-color: var(--card-accent, rgba(255, 255, 255, 0.28)); box-shadow: 0 18px 40px -15px var(--card-glow, rgba(6, 182, 212, 0.25)); transform: translateY(-2px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-cyan-500 selection:text-black">
+
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+  <div class="aurora-orb orb-3"></div>
+
+  <!-- In-App Browser Banner -->
+  <div id="inapp-banner" class="hidden relative z-40 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-200 backdrop-blur-md">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <span class="text-left">Using an in-app browser? Tap <strong>•••</strong> → <strong>Open in Browser</strong> for smoother links.</span>
+      <button id="dismiss-inapp" class="p-1 rounded hover:bg-white/10 text-amber-300 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-black/40 border-b border-white/10">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between text-xs">
+      <div id="header-left" class="flex items-center gap-2"></div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-vcard" class="hidden px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Save Contact">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-400"></i><span class="hidden sm:inline">Save</span>
+        </button>
+        <button id="btn-share" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Share & QR">
+          <i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-400"></i><span class="hidden sm:inline">Share</span>
+        </button>
+        <button id="btn-theme" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Switch Theme">
+          <i data-lucide="palette" class="w-3.5 h-3.5 text-amber-400"></i><span id="theme-label" class="capitalize hidden sm:inline">Theme</span>
+        </button>
+        <button id="btn-analytics" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 flex items-center gap-1.5 transition" title="Stats">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-purple-400"></i><span id="top-visitor-count" class="font-mono-code">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-2xl mx-auto px-4 pt-8 pb-20">
+    <!-- Profile / Brand Header -->
+    <section id="profile-section" class="text-center mb-6"></section>
+
+    <!-- Umbrella Social Pills (Main Page) -->
+    <section id="socials-section" class="flex flex-wrap items-center justify-center gap-2 mb-7 hidden"></section>
+
+    <!-- Featured Top-3 Carousel (Main Page) -->
+    <section id="carousel-section" class="mb-7 hidden"></section>
+
+    <!-- Niche Hub Directory (Main Page Only) -->
+    <section id="hub-directory-section" class="mb-8 hidden"></section>
+
+    <!-- Search & Platform Filter Chips -->
+    <section class="mb-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="links-section-heading" class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">Accounts & Links</h2>
+        <span id="links-count-badge" class="text-[11px] font-mono-code text-slate-500"></span>
+      </div>
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="search-input" type="text" placeholder="Search accounts, handles, or topics..." class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white placeholder-slate-400 backdrop-blur-md transition" />
+        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="platform-chips-wrapper" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 hidden"></div>
+    </section>
+
+    <!-- Live Niche Feed (RSS from Medium / Blogger / Tumblr) -->
+    <section id="live-feed-section" class="mb-6 hidden"></section>
+
+    <!-- Dynamic Bento Grid -->
+    <section id="bento-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></section>
+
+    <!-- Quick Cross-Hub Switcher Footer on Sub-pages -->
+    <section id="subpage-switcher" class="mt-10 pt-6 border-t border-white/10 hidden"></section>
+
+    <!-- Footer & Automatic Affiliate Disclosure -->
+    <footer class="mt-10 pt-6 border-t border-white/10 text-center space-y-3">
+      <div id="disclosure-box" class="hidden px-4 py-2.5 rounded-xl bg-amber-500/5 border border-amber-500/20 max-w-lg mx-auto">
+        <p id="disclosure-text" class="text-xs text-amber-200/80 leading-relaxed"></p>
+      </div>
+      <p class="text-[11px] text-slate-500 font-mono-code">Ujas Dubal • Multi-Brand Hub on GitHub Pages</p>
+    </footer>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-xs text-cyan-200 shadow-2xl flex items-center gap-2 backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i><span id="toast-message">Copied!</span>
+  </div>
+
+  <!-- Share & QR Modal -->
+  <div id="share-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-display font-bold text-base flex items-center gap-2"><i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i><span>Share This Page</span></h3>
+        <button data-close-modal="share-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="bg-white p-3 rounded-xl inline-block mx-auto"><img id="qr-image" src="" alt="QR Code" class="w-44 h-44" /></div>
+      <p id="share-url-display" class="text-xs font-mono-code text-slate-400 truncate px-2"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-copy-page-url" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-400"></i><span>Copy Link</span></button>
+        <button id="btn-native-share" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div id="analytics-modal" class="modal-backdrop fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-white/15 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-2"><i data-lucide="activity" class="w-5 h-5 text-purple-400"></i><h3 class="font-display font-bold text-lg">Visitor & Click Stats</h3></div>
+        <button data-close-modal="analytics-modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div id="stat-visitors" class="font-display text-2xl font-bold text-cyan-400">1</div><div class="text-[11px] text-slate-400">Visitors</div></div>
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div id="stat-clicks" class="font-display text-2xl font-bold text-purple-400">0</div><div class="text-[11px] text-slate-400">Clicks</div></div>
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div id="stat-ctr" class="font-display text-2xl font-bold text-emerald-400">0%</div><div class="text-[11px] text-slate-400">CTR</div></div>
+      </div>
+      <div id="click-breakdown-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__PAGE_KEY__ = "{{PAGE_KEY}}";
+    window.__BASE_PATH__ = "{{BASE_PATH}}";
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const PAGE_KEY = window.__PAGE_KEY__ || "home";
+    const BASE_PATH = window.__BASE_PATH__ || "./";
+    const IS_HOME = PAGE_KEY === "home";
+
+    let appConfig = {};
+    let pageCfg = {};
+    let activePlatform = "all";
+    let searchQuery = "";
+    let statsData = { uniqueVisitors: 1, clicks: {} };
+    let firestoreDb = null;
+    let activeAvatarPool = [];
+    let currentAvatarIndex = 0;
+    let carouselIndex = 0;
+    let carouselTimer = null;
+    let carouselPaused = false;
+
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+    async function safeCopy(text, msg) {
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); showToast(msg); return; } } catch (e) {}
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(msg); } catch (e) { showToast("Please copy manually."); }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.add("hidden"), 2400);
+    }
+
+    function buildUrl(rawUrl, item = {}) {
+      if (!rawUrl) return "#";
+      let u = rawUrl.trim();
+      if (!/^https?:\/\//i.test(u) && !u.startsWith("mailto:")) u = "https://" + u;
+      if (appConfig.utm?.enabled && !item.skipUtm && /^https?:\/\//i.test(u)) {
+        try {
+          const parsed = new URL(u);
+          if (!parsed.searchParams.has("utm_source")) parsed.searchParams.set("utm_source", appConfig.utm.source || "biohub");
+          if (!parsed.searchParams.has("utm_medium")) parsed.searchParams.set("utm_medium", PAGE_KEY);
+          if (!parsed.searchParams.has("utm_campaign") && item.id) parsed.searchParams.set("utm_campaign", item.id);
+          return parsed.toString();
+        } catch (e) {}
+      }
+      return u;
+    }
+
+    function getPageLinks() {
+      const allowedCats = pageCfg.includeCategories || ["personal"];
+      const now = Date.now();
+      return (appConfig.links || []).filter(l => {
+        if (!l || !l.title || !l.url) return false;
+        if (!allowedCats.includes(l.category)) return false;
+        if (l.startsAt && now < Date.parse(l.startsAt)) return false;
+        if (l.expiresAt && now > Date.parse(l.expiresAt + "T23:59:59")) return false;
+        return true;
+      });
+    }
+
+    function renderHeaderLeft() {
+      const el = document.getElementById("header-left");
+      if (IS_HOME) {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="font-mono-code text-slate-300">Official Hub</span>`;
+      } else {
+        el.innerHTML = `
+          <a href="${BASE_PATH}" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-black text-slate-100 font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Main Profile</span>
+          </a>`;
+      }
+    }
+
+    function resolveAvatar(src) {
+      if (src.directUrl && src.directUrl.trim()) return src.directUrl.trim();
+      const p = (src.platform || "").toLowerCase(), h = (src.handle || "").replace(/^@/, "");
+      if (p === "github") return `https://github.com/${encodeURIComponent(h)}.png?size=300`;
+      return `https://unavatar.io/${encodeURIComponent(p)}/${encodeURIComponent(h)}?fallback=false`;
+    }
+
+    function initAvatarPool() {
+      const pool = appConfig.avatarPool || {};
+      activeAvatarPool = (pool.sources || []).filter(s => s && s.enabled !== false && (s.directUrl || s.handle));
+      if ((pool.mode || "random") === "random" && activeAvatarPool.length > 1) {
+        for (let i = activeAvatarPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [activeAvatarPool[i], activeAvatarPool[j]] = [activeAvatarPool[j], activeAvatarPool[i]];
+        }
+      }
+      currentAvatarIndex = 0;
+    }
+
+    function renderProfile() {
+      const p = appConfig.profile || {};
+      const pool = appConfig.avatarPool || {};
+      const fallback = pool.fallback || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80";
+      const src = activeAvatarPool[currentAvatarIndex];
+      const imgUrl = IS_HOME ? (src ? resolveAvatar(src) : fallback) : (pageCfg.ogImage || (src ? resolveAvatar(src) : fallback));
+
+      document.getElementById("profile-section").innerHTML = `
+        <div class="relative inline-block mb-3 group">
+          <img id="profile-avatar-img" src="${esc(imgUrl)}" alt="${esc(pageCfg.heading || p.name)}" class="w-24 h-24 rounded-full object-cover border-2 border-cyan-400/60 shadow-xl mx-auto bg-slate-800" />
+          ${p.verified ? `<span class="absolute bottom-0 right-0 bg-cyan-500 text-black p-1 rounded-full shadow-lg"><i data-lucide="badge-check" class="w-4 h-4"></i></span>` : ""}
+          ${IS_HOME && activeAvatarPool.length > 1 ? `<button id="btn-shuffle-avatar" type="button" title="Shuffle Photo" class="absolute -top-1 -right-1 bg-slate-900/90 hover:bg-cyan-500 hover:text-black text-cyan-300 border border-white/20 p-1.5 rounded-full shadow-lg transition"><i data-lucide="shuffle" class="w-3 h-3"></i></button>` : ""}
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">${esc(pageCfg.heading || p.name)}</h1>
+        <p class="text-xs font-mono-code text-cyan-400 mt-0.5">${esc(p.handle || "")} ${p.location ? `• ${esc(p.location)}` : ""}</p>
+        <p class="text-sm text-slate-300 max-w-md mx-auto mt-2 leading-relaxed">${esc(pageCfg.subHeading || p.bio || "")}</p>
+        ${IS_HOME && pool.showSourceBadge && src ? `
+          <div class="mt-2.5"><span id="avatar-source-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono-code text-slate-400"><i data-lucide="camera" class="w-3 h-3 text-cyan-400"></i><span>Photo: ${esc(src.label)}</span></span></div>` : ""}
+      `;
+
+      const img = document.getElementById("profile-avatar-img");
+      let tries = 0;
+      img.addEventListener("error", () => {
+        tries++;
+        if (tries < activeAvatarPool.length) {
+          currentAvatarIndex = (currentAvatarIndex + 1) % activeAvatarPool.length;
+          img.src = resolveAvatar(activeAvatarPool[currentAvatarIndex]);
+        } else if (img.src !== fallback) {
+          img.src = fallback;
+        }
+      });
+
+      document.getElementById("btn-shuffle-avatar")?.addEventListener("click", () => {
+        currentAvatarIndex = (currentAvatarIndex + 1) % activeAvatarPool.length;
+        renderProfile(); lucide.createIcons();
+      });
+
+      document.getElementById("btn-vcard").classList.toggle("hidden", !p.vcard?.enabled);
+    }
+
+    function renderSocials() {
+      const sec = document.getElementById("socials-section");
+      if (!IS_HOME || !(appConfig.socials || []).length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      sec.innerHTML = appConfig.socials.map((s, i) => `
+        <a href="${esc(buildUrl(s.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer me" data-track-id="top-${esc(s.platform || i)}" class="trackable-link px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+          <i data-lucide="${esc(s.platform || 'link')}" class="w-3.5 h-3.5 text-cyan-400"></i><span>${esc(s.label)}</span>
+        </a>`).join("");
+    }
+
+    function renderCarousel() {
+      const cfg = appConfig.featuredCarousel;
+      const sec = document.getElementById("carousel-section");
+      const items = (cfg?.items || []).filter(i => i && i.title);
+      if (!pageCfg.showCarousel || !cfg?.enabled || !items.length) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      const item = items[carouselIndex % items.length];
+      const accent = item.accent || "#06b6d4";
+
+      sec.innerHTML = `
+        <div id="carousel-card" class="bento-card rounded-2xl p-4 sm:p-5" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(accent)}25;color:${esc(accent)}">${esc(item.badge || "FEATURED")}</span>
+              <span class="text-[11px] font-mono-code text-slate-400">${esc(item.platform || "")}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="c-prev" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <button id="c-next" class="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <h2 class="font-display font-bold text-lg text-white">${esc(item.title)}</h2>
+          <p class="text-xs text-slate-300 mt-1 mb-3.5">${esc(item.subtitle || "")}</p>
+          ${item.type === "youtube" && item.youtubeId ? `
+            <div id="yt-lazy" class="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10 bg-black mb-3.5 cursor-pointer group">
+              <img src="https://img.youtube.com/vi/${encodeURIComponent(item.youtubeId)}/hqdefault.jpg" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 flex items-center justify-center bg-black/30"><div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 fill-current"></i></div></div>
+            </div>` : ""}
+          <div class="flex items-center justify-between">
+            <div class="flex gap-1.5">${items.map((_, idx) => `<button data-sidx="${idx}" class="c-dot h-1.5 rounded-full transition-all ${idx === carouselIndex ? "w-6 bg-cyan-400" : "w-1.5 bg-white/25"}"></button>`).join("")}</div>
+            <a href="${esc(buildUrl(item.url, { skipUtm: true }))}" target="_blank" rel="noopener noreferrer" data-track-id="${esc(item.id)}" class="trackable-link px-3.5 py-1.5 rounded-xl text-xs font-semibold text-black flex items-center gap-1" style="background:${esc(accent)}">
+              <span>${esc(item.cta || "Open")}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>`;
+
+      document.getElementById("c-prev")?.addEventListener("click", () => { carouselIndex = (carouselIndex - 1 + items.length) % items.length; renderCarousel(); });
+      document.getElementById("c-next")?.addEventListener("click", () => { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); });
+      sec.querySelectorAll(".c-dot").forEach(d => d.addEventListener("click", () => { carouselIndex = Number(d.dataset.sidx); renderCarousel(); }));
+      document.getElementById("yt-lazy")?.addEventListener("click", (e) => {
+        carouselPaused = true;
+        e.currentTarget.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${encodeURIComponent(item.youtubeId)}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      });
+      lucide.createIcons();
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => { if (!carouselPaused) { carouselIndex = (carouselIndex + 1) % items.length; renderCarousel(); } }, cfg.autoPlayMs || 6500);
+    }
+
+    function renderHubDirectory() {
+      const sec = document.getElementById("hub-directory-section");
+      const subPages = Object.entries(appConfig.pages || {}).filter(([k, v]) => k !== "home" && v.slug);
+      if (!pageCfg.showHubDirectory || !subPages.length) { sec.classList.add("hidden"); return; }
+
+      sec.classList.remove("hidden");
+      sec.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400">Explore My Brand Hubs</h2>
+          <span class="text-[11px] font-mono-code text-cyan-400">${subPages.length} Dedicated Pages</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${subPages.map(([k, p]) => {
+            const accent = p.accent || "#06b6d4";
+            return `
+              <a href="${BASE_PATH}${esc(p.slug)}/" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;" class="bento-card rounded-2xl p-4 flex items-center gap-3.5 group">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15 shrink-0" style="background:${esc(accent)}22;color:${esc(accent)}">
+                  <i data-lucide="${esc(p.icon || 'layers')}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="font-display font-bold text-sm text-white group-hover:text-cyan-300 flex items-center justify-between">
+                    <span class="truncate">${esc(p.navTitle)}</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition shrink-0"></i>
+                  </div>
+                  <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(p.shortDesc || "")}</p>
+                </div>
+              </a>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function renderSubpageSwitcher() {
+      const sec = document.getElementById("subpage-switcher");
+      if (IS_HOME) { sec.classList.add("hidden"); return; }
+      const others = Object.entries(appConfig.pages || {}).filter(([k]) => k !== PAGE_KEY);
+      sec.classList.remove("hidden");
+      sec.innerHTML = `
+        <div class="text-xs font-mono-code text-slate-400 mb-3 text-center">Switch to another hub</div>
+        <div class="flex flex-wrap justify-center gap-2">
+          ${others.map(([k, p]) => `
+            <a href="${k === 'home' ? BASE_PATH : BASE_PATH + esc(p.slug) + '/'}" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs text-slate-200 flex items-center gap-1.5 transition">
+              <i data-lucide="${esc(p.icon || 'link')}" class="w-3.5 h-3.5" style="color:${esc(p.accent || '#06b6d4')}"></i>
+              <span>${esc(p.navTitle)}</span>
+            </a>`).join("")}
+        </div>`;
+    }
+
+    function renderPlatformChips() {
+      const links = getPageLinks();
+      const platforms = [...new Set(links.map(l => (l.platform || "").toLowerCase()).filter(Boolean))];
+      const w = document.getElementById("platform-chips-wrapper");
+      if (platforms.length <= 1) { activePlatform = "all"; w.classList.add("hidden"); return; }
+      w.classList.remove("hidden");
+      w.innerHTML = ["all", ...platforms].map(p => `
+        <button data-pid="${esc(p)}" class="plat-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code whitespace-nowrap transition ${
+          activePlatform === p ? "bg-cyan-500 text-black font-semibold" : "bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
+        }">${esc(p === "all" ? "All Platforms" : p.charAt(0).toUpperCase() + p.slice(1))}</button>
+      `).join("");
+    }
+
+    function renderBentoGrid() {
+      const all = getPageLinks();
+      document.getElementById("links-section-heading").textContent = IS_HOME ? "My Personal Accounts" : `${pageCfg.navTitle || "Hub"} Accounts`;
+      const filtered = all.filter(item => {
+        const matchP = activePlatform === "all" || (item.platform || "").toLowerCase() === activePlatform;
+        const q = searchQuery;
+        const matchQ = !q || (item.title || "").toLowerCase().includes(q) || (item.subtitle || "").toLowerCase().includes(q) || (item.badge || "").toLowerCase().includes(q);
+        return matchP && matchQ;
+      });
+      document.getElementById("links-count-badge").textContent = `${filtered.length} link${filtered.length === 1 ? "" : "s"}`;
+
+      const grid = document.getElementById("bento-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-sm">No matching links found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const accent = item.accent || "#06b6d4";
+        const clicks = statsData.clicks[item.id] || 0;
+        const isAff = item.category === "affiliate";
+        return `
+          <a href="${esc(buildUrl(item.url, item))}" target="_blank" rel="${isAff ? "noopener noreferrer sponsored" : "noopener noreferrer"}" data-track-id="${esc(item.id)}" style="--card-accent:${esc(accent)};--card-glow:${esc(accent)}33;" class="trackable-link bento-card rounded-2xl p-4 flex flex-col justify-between group ${item.size === "large" ? "sm:col-span-2" : "col-span-1"}">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center border border-white/15 shrink-0" style="background:${esc(accent)}22;color:${esc(accent)}"><i data-lucide="${esc(item.icon || 'link')}" class="w-4 h-4"></i></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code font-semibold border border-white/15" style="background:${esc(accent)}25;color:${esc(accent)}">${esc(item.badge)}</span>` : ""}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code bg-white/5 text-slate-400 border border-white/10">🔥 ${clicks}</span>
+                </div>
+              </div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition flex items-center gap-1.5">
+                <span>${esc(item.title)}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 shrink-0"></i>
+              </h3>
+              <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">${esc(item.subtitle || "")}</p>
+            </div>
+          </a>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    async function loadLiveFeeds() {
+      const feeds = (pageCfg.feeds || []).filter(f => f && f.rssUrl);
+      const sec = document.getElementById("live-feed-section");
+      if (!feeds.length) { sec.classList.add("hidden"); return; }
+
+      sec.classList.remove("hidden");
+      sec.innerHTML = `<div class="bento-card rounded-2xl p-4 text-xs text-slate-300 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span><span>Loading latest live posts...</span></div>`;
+
+      const items = [];
+      await Promise.all(feeds.map(async (f) => {
+        try {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.rssUrl)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.status === "ok" && Array.isArray(data.items)) {
+            data.items.slice(0, 3).forEach(post => {
+              items.push({
+                title: post.title || "Latest Post",
+                link: post.link,
+                source: f.name,
+                accent: f.accent || "#06b6d4",
+                date: post.pubDate ? new Date(post.pubDate.replace(" ", "T")).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Latest",
+                ts: post.pubDate ? Date.parse(post.pubDate.replace(" ", "T")) || 0 : 0
+              });
+            });
+          }
+        } catch (e) {}
+      }));
+
+      items.sort((a, b) => b.ts - a.ts);
+      const top = items.slice(0, 6);
+      if (!top.length) { sec.classList.add("hidden"); return; }
+
+      sec.innerHTML = `
+        <div class="bento-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><h3 class="font-display font-bold text-sm text-white">Latest Live Posts</h3></div>
+            <span class="text-[10px] font-mono-code text-slate-400">Auto-synced</span>
+          </div>
+          <div class="space-y-2">
+            ${top.map((p, i) => `
+              <a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" data-track-id="feed-${PAGE_KEY}-${i}" class="trackable-link flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition group">
+                <div class="min-w-0">
+                  <div class="text-xs font-medium text-slate-100 group-hover:text-cyan-300 truncate">${esc(p.title)}</div>
+                  <div class="text-[10px] font-mono-code text-slate-400 mt-0.5"><span style="color:${esc(p.accent)}">${esc(p.source)}</span> • ${esc(p.date)}</div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              </a>`).join("")}
+          </div>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    function renderAffiliateDisclosure() {
+      const hasAff = getPageLinks().some(l => l.category === "affiliate");
+      const box = document.getElementById("disclosure-box");
+      if (hasAff && appConfig.profile?.disclosure) {
+        document.getElementById("disclosure-text").textContent = appConfig.profile.disclosure;
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function recordClick(id) {
+      if (!id) return;
+      statsData.clicks[id] = (statsData.clicks[id] || 0) + 1;
+      try { localStorage.setItem("bento_hub_stats_v4", JSON.stringify(statsData)); } catch (e) {}
+      updateStatsUI();
+      renderBentoGrid();
+      if (firestoreDb) setDoc(doc(firestoreDb, "bento_analytics", "global_stats"), { clicks: { [id]: increment(1) } }, { merge: true }).catch(() => {});
+    }
+
+    function updateStatsUI() {
+      const v = statsData.uniqueVisitors || 1;
+      const c = Object.values(statsData.clicks).reduce((a, b) => a + b, 0);
+      document.getElementById("top-visitor-count").textContent = v;
+      document.getElementById("stat-visitors").textContent = v;
+      document.getElementById("stat-clicks").textContent = c;
+      document.getElementById("stat-ctr").textContent = `${Math.min(100, Math.round((c / v) * 100))}%`;
+      const ranked = getPageLinks().map(l => ({ title: l.title, clicks: statsData.clicks[l.id] || 0 })).sort((a, b) => b.clicks - a.clicks);
+      const max = Math.max(1, ...ranked.map(r => r.clicks));
+      document.getElementById("click-breakdown-list").innerHTML = ranked.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs"><span class="text-slate-200 truncate pr-2">${esc(r.title)}</span><span class="font-mono-code text-cyan-400">${r.clicks}</span></div>
+          <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" style="width:${Math.round((r.clicks / max) * 100)}%"></div></div>
+        </div>`).join("");
+    }
+
+    async function initFirebase(cfg) {
+      if (!cfg?.enabled || !cfg.firebaseConfig?.projectId) return;
+      try {
+        const app = initializeApp(cfg.firebaseConfig);
+        const cred = await signInAnonymously(getAuth(app));
+        firestoreDb = getFirestore(app);
+        const statsRef = doc(firestoreDb, "bento_analytics", "global_stats");
+        const vRef = doc(firestoreDb, "bento_visitors", cred.user.uid);
+        if (!(await getDoc(vRef)).exists()) {
+          await setDoc(vRef, { firstSeen: Date.now() });
+          await setDoc(statsRef, { uniqueVisitors: increment(1) }, { merge: true });
+        }
+        onSnapshot(statsRef, (snap) => {
+          if (snap.exists()) { statsData.uniqueVisitors = snap.data().uniqueVisitors || 1; statsData.clicks = snap.data().clicks || {}; updateStatsUI(); renderBentoGrid(); }
+        });
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", (e) => {
+      const track = e.target.closest(".trackable-link");
+      if (track) recordClick(track.dataset.trackId);
+      const plat = e.target.closest(".plat-btn");
+      if (plat) { activePlatform = plat.dataset.pid; renderPlatformChips(); renderBentoGrid(); }
+      const close = e.target.closest("[data-close-modal]");
+      if (close) document.getElementById(close.dataset.closeModal).classList.add("hidden");
+      if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden");
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const list = ["cyberpunk", "sunset", "minimal"];
+      const next = list[(list.indexOf(document.documentElement.getAttribute("data-theme") || "cyberpunk") + 1) % list.length];
+      document.documentElement.setAttribute("data-theme", next);
+      document.getElementById("theme-label").textContent = next;
+    });
+    document.getElementById("btn-analytics").addEventListener("click", () => { updateStatsUI(); document.getElementById("analytics-modal").classList.remove("hidden"); lucide.createIcons(); });
+    document.getElementById("btn-share").addEventListener("click", () => {
+      const url = window.location.href.split("?")[0];
+      document.getElementById("share-url-display").textContent = url;
+      document.getElementById("qr-image").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
+      document.getElementById("share-modal").classList.remove("hidden");
+      lucide.createIcons();
+    });
+    document.getElementById("btn-copy-page-url").addEventListener("click", () => safeCopy(window.location.href.split("?")[0], "Page URL copied!"));
+    document.getElementById("btn-native-share").addEventListener("click", async () => {
+      const url = window.location.href.split("?")[0];
+      if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (e) {} } else safeCopy(url, "Link copied!");
+    });
+    document.getElementById("btn-vcard").addEventListener("click", () => {
+      const vc = appConfig.profile?.vcard; if (!vc) return;
+      const blob = new Blob([`BEGIN:VCARD\nVERSION:3.0\nFN:${vc.fullName}\nORG:${vc.org}\nTITLE:${vc.title}\nURL:${vc.website}\nEND:VCARD`], { type: "text/vcard" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Ujas_Dubal.vcf"; a.click(); showToast("Contact saved!");
+    });
+    document.getElementById("dismiss-inapp").addEventListener("click", () => document.getElementById("inapp-banner").classList.add("hidden"));
+
+    const sInput = document.getElementById("search-input"), cBtn = document.getElementById("clear-search");
+    sInput.addEventListener("input", (e) => { searchQuery = e.target.value.trim().toLowerCase(); cBtn.classList.toggle("hidden", !searchQuery); renderBentoGrid(); });
+    cBtn.addEventListener("click", () => { sInput.value = ""; searchQuery = ""; cBtn.classList.add("hidden"); renderBentoGrid(); });
+
+    async function boot() {
+      if (/Instagram|FBAN|FBAV|LinkedInApp/i.test(navigator.userAgent || "")) document.getElementById("inapp-banner").classList.remove("hidden");
+      try { const saved = localStorage.getItem("bento_hub_stats_v4"); if (saved) statsData = JSON.parse(saved); } catch (e) {}
+
+      const res = await fetch(`${BASE_PATH}links.yaml?t=${Date.now()}`);
+      appConfig = jsyaml.load(await res.text());
+      pageCfg = (appConfig.pages && appConfig.pages[PAGE_KEY]) || appConfig.pages.home;
+
+      const theme = pageCfg.theme || "cyberpunk";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("theme-label").textContent = theme;
+
+      initAvatarPool();
+      renderHeaderLeft();
+      renderProfile();
+      renderSocials();
+      renderCarousel();
+      renderHubDirectory();
+      renderPlatformChips();
+      renderBentoGrid();
+      renderSubpageSwitcher();
+      renderAffiliateDisclosure();
+      updateStatsUI();
+      loadLiveFeeds();
+      initFirebase(appConfig.analytics);
+      lucide.createIcons();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
