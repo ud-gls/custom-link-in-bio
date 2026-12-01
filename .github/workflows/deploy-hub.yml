@@ -1,8 +1,11 @@
-name: Build, Validate & Deploy Multi-Brand Hub
+name: Build, Fetch Live Feeds & Deploy Multi-Brand Hub
 
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Automatically refreshes Telegram, YouTube, Blogger, Medium & Tumblr feeds every 6 hours
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +36,7 @@ jobs:
       - name: Install js-yaml
         run: npm install --no-save js-yaml
 
-      - name: Validate links.yaml & generate all pages
+      - name: Validate YAML, fetch live feeds & build all pages
         run: node scripts/build.js
 
       - name: Setup Pages
