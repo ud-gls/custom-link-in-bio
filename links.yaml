@@ -3,6 +3,95 @@ site:
   twitterHandle: "@UjasGrowth"
   deepLinking: true
 
+# MARKETING & RETARGETING PIXELS (Leave blank to disable — zero script overhead when empty)
+tracking:
+  ga4Id: ""         # e.g. "G-XXXXXXXXXX"
+  metaPixelId: ""   # e.g. "123456789012345"
+  clarityId: ""     # e.g. "abcdefghij"
+
+# NATIVE SUBSTACK EMAIL CAPTURE BOX
+newsletter:
+  enabled: true
+  showOnPages: ["blogs", "tech"]
+  badge: "FREE NEWSLETTER"
+  heading: "Subscribe to CodeCashMindset"
+  subtitle: "1 actionable breakdown every week on AI systems, SQL, software careers & creator growth."
+  embedUrl: "https://codecashmindset.substack.com/embed"
+  fallbackUrl: "https://substack.com/@codecashmindset"
+
+# INDIA-NATIVE UPI TIPPING ("BUY ME A CHAI")
+# Set enabled: true and enter your real UPI ID (vpa) to show the Chai/Tip button
+upi:
+  enabled: false
+  vpa: "" # e.g. "yourhandle@okaxis" or "yourname@ybl"
+  payeeName: "Ujas Dubal"
+  note: "Support Ujas Dubal Creator Hub"
+  buttonLabel: "Chai"
+  heading: "Buy Me a Chai ☕"
+  subtitle: "If my free SQL guides, AI tools, or moto reels helped you, support my work via any UPI app (0% fees)."
+  presets: [50, 100, 250, 500]
+  showOnPages: ["home", "tech", "moto", "blogs"]
+
+# FREEBIE / LEAD MAGNET VAULT
+freebies:
+  enabled: true
+  heading: "Freebie & Resource Vault"
+  items:
+    - id: "fb-sql-sheet"
+      title: "45-Day SQL Coding Challenge Cheat Sheet"
+      subtitle: "Window functions, joins, aggregation patterns & interview-ready queries."
+      format: "Cheat Sheet"
+      badge: "FREE DOWNLOAD"
+      accent: "#06b6d4"
+      url: "https://www.youtube.com/@Learn_With_UD" # Replace with your Google Drive / GitHub PDF link
+      softGate: true # Shows a quick newsletter prompt + instant unlock button
+      pages: ["tech", "blogs"]
+
+    - id: "fb-ai-prompts"
+      title: "Multi-Agent AI & Creator Prompt Pack"
+      subtitle: "Battle-tested prompts for AI workflows, thumbnails, SEO titles & LinkedIn posts."
+      format: "Prompt Pack"
+      badge: "AI PACK"
+      accent: "#a855f7"
+      url: "https://substack.com/@codecashmindset" # Replace with your Notion / PDF link
+      softGate: true
+      pages: ["tech", "growth", "blogs"]
+
+    - id: "fb-moto-checklist"
+      title: "Gujarat Ride & Guerrilla 450 Prep Checklist"
+      subtitle: "Pre-ride inspection, night ride gear & engine care essentials."
+      format: "Checklist"
+      badge: "MOTO GUIDE"
+      accent: "#f97316"
+      url: "https://www.instagram.com/ujasveil" # Replace with your checklist link
+      softGate: false
+      pages: ["moto"]
+
+# "SUGGEST MY NEXT VIDEO / TOPIC" DRAWER
+topicRequest:
+  enabled: true
+  showOnPages: ["tech", "psychology", "moto", "comedy", "blogs"]
+  heading: "Suggest My Next Video or Article"
+  subtitle: "Have a SQL problem, AI tool, mindset topic, or ride route you want me to cover? Drop it below."
+  email: "ujasdevelopment@gmail.com"
+  googleFormUrl: "" # Optional: paste a Google Form URL to show a direct Form button
+  pageDefaults:
+    tech:
+      placeholder: "e.g. SQL window function challenge, n8n multi-agent setup, or AI tool review..."
+      platforms: ["YouTube (Learn With UD)", "Substack / Medium", "LinkedIn Post"]
+    psychology:
+      placeholder: "e.g. Behavioral psychology pattern, dark mind trigger, or habit guide..."
+      platforms: ["Instagram (@decodedbyujas)", "YouTube (@DarkMindTriggers)", "Better Life Skills"]
+    moto:
+      placeholder: "e.g. Ahmedabad night ride route, Guerrilla 450 mod, or Gujarat highway vlog..."
+      platforms: ["YouTube (@ujasveil)", "Instagram Reel (@ujasveil)"]
+    comedy:
+      placeholder: "e.g. Relatable office skit, viral meme idea, or Shayari theme..."
+      platforms: ["YouTube (Comedy Fun Network)", "Instagram Reel"]
+    blogs:
+      placeholder: "e.g. Deep-dive engineering essay or CodeCashMindset newsletter topic..."
+      platforms: ["Substack (CodeCashMindset)", "Medium", "TechBit Hub"]
+
 pwa:
   name: "Ujas Dubal — Creator Hub"
   shortName: "Ujas Hub"
@@ -11,7 +100,7 @@ pwa:
 
 linkAudit:
   enabled: true
-  autoHideBrokenAffiliates: true # Auto-hides 404/410 affiliate links before visitors click them
+  autoHideBrokenAffiliates: true
 
 utm:
   enabled: true
@@ -34,7 +123,6 @@ profile:
     website: "https://ud-gls.github.io/custom-link-in-bio/"
     linkedin: "https://www.linkedin.com/in/ujasdubal"
 
-# FEATURE: AUTO-UPDATED CREATOR MEDIA KIT (/mediakit/)
 mediaKit:
   enabled: true
   tagline: "Multi-Niche Digital Creator • Technical Lead • Ahmedabad, India"
@@ -72,7 +160,6 @@ mediaKit:
     - title: "SEO & Brand Promotion Campaign"
       desc: "Cross-platform visibility via @UjasGrowth, PrimePromotions & multi-blog placements."
 
-# FEATURE: NICHE DAILY DROP WIDGET (Rotates automatically every 24h)
 dailyDrops:
   tech:
     title: "SQL / AI One-Liner of the Day"
@@ -278,7 +365,7 @@ pages:
     ogImage: "https://unavatar.io/youtube/ujasveil"
     heading: "Ujas Dubal"
     subHeading: "Personal accounts & gateway to all my creator hubs"
-    voiceIntro: "" # Optional: drop a 15s mp3 at assets/audio/home.mp3 and set "assets/audio/home.mp3"
+    voiceIntro: ""
     handles:
       - label: "in/ujasdubal"
         platform: "linkedin"
@@ -321,6 +408,12 @@ pages:
         name: "Learn With UD"
         handle: "@Learn_With_UD"
         accent: "#ef4444"
+      - type: "rss"
+        name: "CodeCashMindset (Substack)"
+        platform: "substack"
+        rssUrl: "https://codecashmindset.substack.com/feed"
+        accent: "#ff6719"
+        limit: 5
       - type: "rss"
         name: "Medium (@ujasdevelopment)"
         platform: "medium"
@@ -375,7 +468,6 @@ pages:
     heading: "UjasVeil • Moto Hub"
     subHeading: "Apex Black Guerrilla 450 • Ahmedabad Biker • Gujarat Moto Rides"
     voiceIntro: ""
-    # Optional EN / ગુજરાતી toggle for Moto Hub
     gu:
       heading: "UjasVeil • ગુજરાત મોટો રાઇડ"
       subHeading: "એપેક્સ બ્લેક ગેરિલા 450 • અમદાવાદ બાઇકર • નાઇટ રાઇડ્સ અને રોડ સ્ટોરીઝ"
@@ -499,7 +591,7 @@ pages:
     seoDescription: "Read CodeCashMindset on Substack, Medium essays, TechBit Hub, and Techno News Trends."
     ogImage: "https://unavatar.io/youtube/ujasveil"
     heading: "Tech Blogs & Newsletters"
-    subHeading: "Substack • Medium • Blogger • Tumblr — Auto-synced latest articles"
+    subHeading: "Substack • Medium • Blogger • Tumblr — Auto-synced with Quick Read"
     voiceIntro: ""
     handles:
       - label: "@codecashmindset"
@@ -515,25 +607,37 @@ pages:
     showCarousel: false
     feeds:
       - type: "rss"
+        name: "CodeCashMindset (Substack)"
+        platform: "substack"
+        rssUrl: "https://codecashmindset.substack.com/feed"
+        accent: "#ff6719"
+        limit: 8
+      - type: "rss"
         name: "Medium (@ujasdevelopment)"
         platform: "medium"
         rssUrl: "https://medium.com/feed/@ujasdevelopment"
         accent: "#10b981"
+        limit: 6
       - type: "rss"
         name: "TechBit Hub"
         platform: "blogger"
         rssUrl: "https://techbit-hub.blogspot.com/feeds/posts/default?alt=rss"
         accent: "#06b6d4"
+        limit: 6
       - type: "rss"
         name: "Techno News Trends"
         platform: "blogger"
         rssUrl: "https://technonewstrends.blogspot.com/feeds/posts/default?alt=rss"
         accent: "#3b82f6"
+        limit: 6
       - type: "rss"
         name: "NewsTechnoTrends (Tumblr)"
         platform: "tumblr"
         rssUrl: "https://newstechnotrends.tumblr.com/rss"
         accent: "#0ea5e9"
+        limit: 4
+    # Optional: Pin top Substack Notes here (since Substack Notes has no native RSS)
+    featuredMedia: []
 
   deals:
     slug: "deals"
